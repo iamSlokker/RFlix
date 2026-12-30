@@ -9,6 +9,7 @@ A skin for RealFin on Android TV that looks and feels like a big streaming servi
 - **Home:** one big film on top, then Continue Watching with each series only once, Next Up, everything trending, your streaming services with their logos, and your genres, each in its own colour. All other libraries get a row of their own.
 - **Film, series and actor pages,** an info card, a library with a moving wall of posters, and a search page that already shows what's trending.
 - **Player:** the details on pause, chapters, Skip Intro, and the next episode in a small card. With the X-Ray add-on, pause also shows who is in the scene.
+- **MDBList:** with the MDBList Integration add-on turned on, its button appears on film and series pages, in the player and in the menu you get by holding OK.
 - No add-on needed. In English, French, German, Hindi, Italian, Portuguese and Spanish.
 
 ## Install

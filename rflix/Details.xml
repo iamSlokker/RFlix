@@ -272,6 +272,14 @@
             <param name="shown" value="Page.IsLoaded"/>
             <onclick>About</onclick>
           </include>
+          <!-- Scores, comments and ratings from the add-on MDBList Integration. Only there while that add-on is on. -->
+          <include content="FilmIcon">
+            <param name="id" value="309"/>
+            <param name="icon" value="star"/>
+            <param name="name" value="MDBList"/>
+            <param name="shown" value="Page.IsLoaded + !String.IsEmpty(Addon.Info(mdblist.ready))"/>
+            <onclick>RunScript(mdblist.title,$INFO[Page.Id])</onclick>
+          </include>
         </control>
         <!-- How far you are, in red. -->
         <control type="progress">

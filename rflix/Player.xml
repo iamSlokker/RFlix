@@ -256,6 +256,14 @@
             <onclick condition="Player.IsPaused + String.IsEqual(Addon.Info(xray.over),scene) + String.Contains(Container(650).ListItem.Id,scene:) + !String.Contains(Container(650).ListItem.Id,scene:only)">SetFocus(650)</onclick>
             <onclick condition="![Player.IsPaused + String.IsEqual(Addon.Info(xray.over),scene) + String.Contains(Container(650).ListItem.Id,scene:) + !String.Contains(Container(650).ListItem.Id,scene:only)]">RunScript(xray.here)</onclick>
           </include>
+          <!-- The add-on MDBList Integration, if it is on. Not for a video an add-on plays from the web: MDBList knows nothing about those. -->
+          <include content="PlayerSign">
+            <param name="id" value="613"/>
+            <param name="sign" value="star"/>
+            <param name="name" value="MDBList"/>
+            <param name="shown" value="!String.IsEmpty(Addon.Info(mdblist.ready)) + Player.IsLibraryItem"/>
+            <onclick>RunScript(mdblist.title,$INFO[Page.Id])</onclick>
+          </include>
           <include content="PlayerSign">
             <param name="id" value="607"/>
             <param name="sign" value="info"/>

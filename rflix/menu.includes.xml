@@ -18,6 +18,8 @@
     <value condition="String.IsEqual(ListItem.Label,Window.Property(fav))">heart</value>
     <value condition="String.IsEqual(ListItem.Label,Window.Property(unfav))">heartfilled</value>
     <value condition="String.IsEqual(ListItem.Label,Window.Property(uncw))">close</value>
+    <!-- The entry of the add-on MDBList Integration: the same star as its button on the film page and in the player. -->
+    <value condition="String.IsEqual(ListItem.Label,MDBList)">star</value>
     <value>dot</value>
   </variable>
 
