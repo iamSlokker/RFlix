@@ -1,0 +1,215 @@
+<includes>
+  <!-- Pieces of the source list (Streams.xml). -->
+  <!-- 4K, from the name of the version. -->
+  <variable name="Quality">
+    <value condition="String.Contains(ListItem.Label,4K) | String.Contains(ListItem.Label,2160)">4K</value>
+    <value condition="String.Contains(ListItem.Label,1440)">1440p</value>
+    <value condition="String.Contains(ListItem.Label,1080)">1080p</value>
+    <value condition="String.Contains(ListItem.Label,720)">720p</value>
+    <value condition="String.Contains(ListItem.Label,576) | String.Contains(ListItem.Label,480)">SD</value>
+    <value/>
+  </variable>
+  <!-- A film has only its year there, an episode "S4 E2". -->
+  <variable name="SourceKind">
+    <value condition="String.IsEmpty(Page.Subtitle) | Integer.IsGreater(Page.Subtitle,1800)">$LOCALIZE[kindfilm]</value>
+    <value>$LOCALIZE[kindseries]</value>
+  </variable>
+  <variable name="SourceCount">
+    <value condition="Integer.IsEqual(Container(50).NumItems,1)">$LOCALIZE[version]</value>
+    <value>$LOCALIZE[versions]</value>
+  </variable>
+
+  <!-- Dark ground for the words on the left. -->
+  <include name="SourceGround">
+    <definition>
+      <control type="gradient">
+        <width>1000</width>
+        <direction>right</direction>
+        <from>filmside</from>
+        <to>clear</to>
+      </control>
+      <control type="gradient">
+        <top>400</top>
+        <height>680</height>
+        <direction>down</direction>
+        <from>clear</from>
+        <to>filmground</to>
+      </control>
+    </definition>
+  </include>
+  <!-- Dark ground for the list on the right. The two parts must not overlap, or a line shows while they fade. -->
+  <include name="ListGround">
+    <definition>
+      <control type="gradient">
+        <left>480</left>
+        <width>640</width>
+        <direction>right</direction>
+        <from>clear</from>
+        <to>background</to>
+      </control>
+      <control type="image">
+        <left>1120</left>
+        <width>800</width>
+        <color>background</color>
+      </control>
+    </definition>
+  </include>
+
+  <include name="SourceMark">
+    <param name="kind"/>
+    <param name="shown" default="true"/>
+    <definition>
+      <control type="group">
+        <width>860</width>
+        <height>34</height>
+        <visible>$PARAM[shown]</visible>
+        <control type="image">
+          <top>3</top>
+          <width>6</width>
+          <height>28</height>
+          <radius>3</radius>
+          <color>accent</color>
+        </control>
+        <control type="label">
+          <left>20</left>
+          <width>800</width>
+          <height>34</height>
+          <aligny>center</aligny>
+          <font>smallbold</font>
+          <textcolor>text</textcolor>
+          <label>$PARAM[kind]</label>
+        </control>
+      </control>
+    </definition>
+  </include>
+  <include name="SourceStatus">
+    <param name="text"/>
+    <param name="shown"/>
+    <definition>
+      <control type="grouplist">
+        <width>860</width>
+        <height>40</height>
+        <orientation>horizontal</orientation>
+        <itemgap>18</itemgap>
+        <visible>$PARAM[shown]</visible>
+        <control type="spinner">
+          <top>4</top>
+          <width>32</width>
+          <height>32</height>
+        </control>
+        <control type="label">
+          <width>auto</width>
+          <height>40</height>
+          <aligny>center</aligny>
+          <font>info</font>
+          <textcolor>soft</textcolor>
+          <label>$PARAM[text]</label>
+        </control>
+      </control>
+    </definition>
+  </include>
+
+  <!-- The quality on a grey plate, or a play sign when it isn't known. -->
+  <include name="SourceTile">
+    <param name="top"/>
+    <definition>
+      <control type="group">
+        <left>16</left>
+        <top>$PARAM[top]</top>
+        <width>96</width>
+        <height>60</height>
+        <control type="image">
+          <radius>10</radius>
+          <color>menufocus</color>
+        </control>
+        <control type="label">
+          <width>96</width>
+          <height>60</height>
+          <align>center</align>
+          <aligny>center</aligny>
+          <font>infobold</font>
+          <textcolor>text</textcolor>
+          <label>$VAR[Quality]</label>
+          <visible>[String.Contains(ListItem.Label,4K) | String.Contains(ListItem.Label,2160) | String.Contains(ListItem.Label,1440) | String.Contains(ListItem.Label,1080) | String.Contains(ListItem.Label,720) | String.Contains(ListItem.Label,576) | String.Contains(ListItem.Label,480)]</visible>
+        </control>
+        <control type="icon">
+          <left>34</left>
+          <top>16</top>
+          <width>28</width>
+          <height>28</height>
+          <icon size="28">play</icon>
+          <color>text</color>
+          <visible>![String.Contains(ListItem.Label,4K) | String.Contains(ListItem.Label,2160) | String.Contains(ListItem.Label,1440) | String.Contains(ListItem.Label,1080) | String.Contains(ListItem.Label,720) | String.Contains(ListItem.Label,576) | String.Contains(ListItem.Label,480)]</visible>
+        </control>
+      </control>
+    </definition>
+  </include>
+  <!-- Its name, then what is worth knowing at a glance, found in its text. -->
+  <include name="SourceName">
+    <param name="top"/>
+    <definition>
+      <control type="grouplist">
+        <left>130</left>
+        <top>$PARAM[top]</top>
+        <width>690</width>
+        <height>40</height>
+        <orientation>horizontal</orientation>
+        <itemgap>10</itemgap>
+        <control type="label">
+          <width>auto</width>
+          <height>40</height>
+          <aligny>center</aligny>
+          <font>bodybold</font>
+          <textcolor>text</textcolor>
+          <label>$INFO[ListItem.Label]</label>
+          <visible>![String.Contains(ListItem.Label,❯) | String.Contains(ListItem.Plot,ListItem.Label)]</visible>
+        </control>
+        <!-- No quality known: then the name is the whole text, and that is shown below anyway. -->
+        <control type="label">
+          <width>auto</width>
+          <height>40</height>
+          <aligny>center</aligny>
+          <font>bodybold</font>
+          <textcolor>text</textcolor>
+          <label>$LOCALIZE[version]</label>
+          <visible>[String.Contains(ListItem.Label,❯) | String.Contains(ListItem.Plot,ListItem.Label)]</visible>
+        </control>
+        <include content="SourceSign"><param name="text" value="Dolby Vision"/><param name="shown" value="[String.Contains(ListItem.Plot,• DV) | String.Contains(ListItem.Label,• DV) | String.Contains(ListItem.Plot,Dolby Vision) | String.Contains(ListItem.Label,Dolby Vision) | String.Contains(ListItem.Plot,DoVi) | String.Contains(ListItem.Label,DoVi)] + ![String.Contains(ListItem.Plot,• DVD) | String.Contains(ListItem.Label,• DVD)]"/></include>
+        <include content="SourceSign"><param name="text" value="HDR10+"/><param name="shown" value="[String.Contains(ListItem.Plot,HDR10+) | String.Contains(ListItem.Label,HDR10+)]"/></include>
+        <include content="SourceSign"><param name="text" value="HDR"/><param name="shown" value="[String.Contains(ListItem.Plot,HDR) | String.Contains(ListItem.Label,HDR)] + ![String.Contains(ListItem.Plot,HDR10+) | String.Contains(ListItem.Label,HDR10+)] + ![[String.Contains(ListItem.Plot,• DV) | String.Contains(ListItem.Label,• DV) | String.Contains(ListItem.Plot,Dolby Vision) | String.Contains(ListItem.Label,Dolby Vision) | String.Contains(ListItem.Plot,DoVi) | String.Contains(ListItem.Label,DoVi)] + ![String.Contains(ListItem.Plot,• DVD) | String.Contains(ListItem.Label,• DVD)]]"/></include>
+        <include content="SourceSign"><param name="text" value="Atmos"/><param name="shown" value="[String.Contains(ListItem.Plot,Atmos) | String.Contains(ListItem.Label,Atmos)]"/></include>
+        <include content="SourceSign"><param name="text" value="TrueHD"/><param name="shown" value="[String.Contains(ListItem.Plot,TrueHD) | String.Contains(ListItem.Label,TrueHD)] + ![String.Contains(ListItem.Plot,Atmos) | String.Contains(ListItem.Label,Atmos)]"/></include>
+        <include content="SourceSign"><param name="text" value="DTS-HD"/><param name="shown" value="[String.Contains(ListItem.Plot,DTS-HD) | String.Contains(ListItem.Label,DTS-HD) | String.Contains(ListItem.Plot,DTS:X) | String.Contains(ListItem.Label,DTS:X)]"/></include>
+        <include content="SourceSign"><param name="text" value="7.1"/><param name="shown" value="[String.Contains(ListItem.Plot,• 7.1) | String.Contains(ListItem.Label,• 7.1)]"/></include>
+        <include content="SourceSign"><param name="text" value="5.1"/><param name="shown" value="[String.Contains(ListItem.Plot,• 5.1) | String.Contains(ListItem.Label,• 5.1)]"/></include>
+        <include content="SourceSign"><param name="text" value="Remux"/><param name="shown" value="[String.Contains(ListItem.Plot,Remux) | String.Contains(ListItem.Label,Remux)]"/></include>
+        <include content="SourceSign"><param name="text" value="BluRay"/><param name="shown" value="[String.Contains(ListItem.Plot,BluRay) | String.Contains(ListItem.Label,BluRay) | String.Contains(ListItem.Plot,Blu-Ray) | String.Contains(ListItem.Label,Blu-Ray)] + ![String.Contains(ListItem.Plot,Remux) | String.Contains(ListItem.Label,Remux)]"/></include>
+        <include content="SourceSign"><param name="text" value="WEB-DL"/><param name="shown" value="[String.Contains(ListItem.Plot,WEB-DL) | String.Contains(ListItem.Label,WEB-DL) | String.Contains(ListItem.Plot,WEBDL) | String.Contains(ListItem.Label,WEBDL)]"/></include>
+      </control>
+    </definition>
+  </include>
+  <include name="SourceSign">
+    <param name="text"/>
+    <param name="shown"/>
+    <definition>
+      <control type="grouplist">
+        <top>4</top>
+        <width>auto</width>
+        <height>32</height>
+        <radius>7</radius>
+        <border size="2">menufocus</border>
+        <orientation>horizontal</orientation>
+        <padding start="10" end="10"/>
+        <visible>$PARAM[shown]</visible>
+        <control type="label">
+          <width>auto</width>
+          <height>32</height>
+          <aligny>center</aligny>
+          <font>tag</font>
+          <textcolor>text</textcolor>
+          <label>$PARAM[text]</label>
+        </control>
+      </control>
+    </definition>
+  </include>
+</includes>

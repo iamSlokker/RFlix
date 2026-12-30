@@ -1,0 +1,61 @@
+<colors>
+  <color name="background">FF000000</color>
+  <color name="clear">00000000</color>
+  <color name="none">00000000</color>
+  <color name="veil">99000000</color>
+  <color name="shade">B3000000</color>
+  <color name="playerpanel">CC000000</color>
+  <color name="text">FFFFFFFF</color>
+  <color name="soft">FFE5E5E5</color>
+  <color name="grey">FFB3B3B3</color>
+  <color name="dim">FF808080</color>
+  <color name="match">FF46D369</color>
+  <color name="accent">FFE50914</color>
+  <color name="focus">FFFFFFFF</color>
+  <color name="onfocus">FF000000</color>
+  <color name="fill">CC707070</color>
+  <color name="row">FF262626</color>
+  <color name="rowkept">FF333333</color>
+  <color name="age">FF414141</color>
+  <color name="card">FF232323</color>
+  <color name="panel">FF141414</color>
+  <color name="line">FF404040</color>
+  <color name="track">FF5A5A5A</color>
+  <color name="danger">FFFF5C5C</color>
+  <color name="dangerfocus">FFB20710</color>
+  <!-- The new home page. -->
+  <color name="menutext">FFCFCFCF</color>
+  <color name="menufocus">40FFFFFF</color>
+  <color name="washtop">85000000</color>
+  <color name="washbottom">D1000000</color>
+  <color name="rest">73000000</color>
+  <!-- The film page. -->
+  <color name="filmside">D9000000</color>
+  <color name="filmground">F2000000</color>
+  <color name="imdb">FFF5C518</color>
+  <color name="dusk">FF666666</color>
+  <!-- The card of the info page. shade-info.png has this colour too. -->
+  <color name="sheet">FF181818</color>
+  <color name="rowkeptclear">00333333</color>
+  <!-- Plates of the search page. -->
+  <color name="infocard">59000000</color>
+  <!-- Thin lines between the entries of the hold menu. -->
+  <color name="menuline">26FFFFFF</color>
+  <!-- The player: the picture gets darker, the line, buttons with words, the boxes. -->
+  <color name="playdim">80000000</color>
+  <color name="playtrack">66FFFFFF</color>
+  <color name="playpill">B3383838</color>
+  <color name="playbox">E60F0F0F</color>
+  <!-- The plate of "Add Profile" and "Add Server". -->
+  <color name="plate">21FFFFFF</color>
+  <!-- The faint light behind "Add Profile". -->
+  <color name="roomlight">FF7A7A7A</color>
+  <!-- Over the colours of the servers page: only a hint of them. -->
+  <color name="calmtop">B8000000</color>
+  <color name="calmbottom">F2000000</color>
+  <!-- The library page: posters on the wall, the ground below, the shadow under a lifted picture. -->
+  <color name="walltint">FFCFCFCF</color>
+  <color name="wallplate">FF191919</color>
+  <color name="gridbottom">D1000000</color>
+  <color name="postershade">CC000000</color>
+</colors>

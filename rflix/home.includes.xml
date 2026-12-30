@@ -1,0 +1,758 @@
+<includes>
+  <!-- One entry of the menu at the top. fill and text: white and black for the page you're on, which gets paler while another one is selected. -->
+  <include name="MenuItem">
+    <param name="id"/>
+    <param name="fill" default="none"/>
+    <param name="text" default="menutext"/>
+    <param name="here" default="false"/>
+    <definition>
+      <control type="button" id="$PARAM[id]">
+        <onfocus condition="!String.IsEmpty(Skin.String(holdat))">Skin.Reset(holdat)</onfocus>
+        <width>auto</width>
+        <height>56</height>
+        <radius>28</radius>
+        <textoffsetx>26</textoffsetx>
+        <font>bodybold</font>
+        <color>$PARAM[fill]</color>
+        <textcolor>$PARAM[text]</textcolor>
+        <focuscolor>focus</focuscolor>
+        <focusedcolor>onfocus</focusedcolor>
+        <animation type="Conditional" condition="$PARAM[here] + ControlGroup(900).HasFocus + !Control.HasFocus($PARAM[id])" effect="fade" start="100" end="60" time="150"/>
+        <nested/>
+      </control>
+    </definition>
+  </include>
+
+  <!-- The menu at the top: profile on the left, pages in the middle, clock on the right. -->
+  <include name="TopMenu">
+    <param name="search" default="false"/>
+    <param name="searchfill" default="none"/>
+    <param name="searchtext" default="menutext"/>
+    <param name="home" default="false"/>
+    <param name="homefill" default="none"/>
+    <param name="hometext" default="menutext"/>
+    <param name="library" default="false"/>
+    <param name="libraryfill" default="none"/>
+    <param name="librarytext" default="menutext"/>
+    <param name="watchlist" default="false"/>
+    <param name="watchlistfill" default="none"/>
+    <param name="watchlisttext" default="menutext"/>
+    <param name="servers" default="false"/>
+    <param name="serversfill" default="none"/>
+    <param name="serverstext" default="menutext"/>
+    <param name="first"/>
+    <param name="content"/>
+    <param name="back"/>
+    <definition>
+      <control type="group" id="900">
+        <onup>noop</onup>
+        <ondown>$PARAM[content]</ondown>
+        <onback>$PARAM[back]</onback>
+        <control type="image">
+          <left>90</left>
+          <top>36</top>
+          <width>56</width>
+          <height>56</height>
+          <radius>28</radius>
+          <color>card</color>
+          <texture>$INFO[User.Image]</texture>
+          <aspectratio>scale</aspectratio>
+        </control>
+        <control type="icon">
+          <left>104</left>
+          <top>50</top>
+          <width>28</width>
+          <height>28</height>
+          <icon size="28">user</icon>
+          <color>text</color>
+          <visible>String.IsEmpty(User.Image)</visible>
+        </control>
+        <control type="image">
+          <left>83</left>
+          <top>29</top>
+          <width>70</width>
+          <height>70</height>
+          <radius>35</radius>
+          <border size="4">focus</border>
+          <visible>Control.HasFocus(910)</visible>
+        </control>
+        <!-- The big picture of the profiles page and its background, fetched unseen, so that they are there when you press OK. -->
+        <control type="group">
+          <visible>Control.HasFocus(910)</visible>
+          <control type="image">
+            <width>400</width>
+            <height>400</height>
+            <texture>$INFO[User.Image]</texture>
+            <aspectratio>scale</aspectratio>
+            <colordiffuse>clear</colordiffuse>
+          </control>
+          <control type="image">
+            <width>1920</width>
+            <height>1080</height>
+            <texture>$INFO[User.Image]</texture>
+            <aspectratio>scale</aspectratio>
+            <blur>90</blur>
+            <colordiffuse>clear</colordiffuse>
+          </control>
+        </control>
+        <control type="label">
+          <left>166</left>
+          <top>36</top>
+          <width>300</width>
+          <height>56</height>
+          <aligny>center</aligny>
+          <font>smallbold</font>
+          <label>$INFO[User.Name]</label>
+          <visible>Control.HasFocus(910)</visible>
+        </control>
+        <control type="button" id="910">
+          <left>90</left>
+          <top>36</top>
+          <width>56</width>
+          <height>56</height>
+          <color>none</color>
+          <onleft>noop</onleft>
+          <onright>SetFocus($PARAM[first])</onright>
+          <onclick>ActivateWindow(profiles)</onclick>
+          <onclick>$PARAM[content]</onclick>
+        </control>
+        <control type="grouplist" id="899">
+          <left>260</left>
+          <top>36</top>
+          <width>1400</width>
+          <height>56</height>
+          <orientation>horizontal</orientation>
+          <align>center</align>
+          <itemgap>6</itemgap>
+          <onleft>SetFocus(910)</onleft>
+          <onright>noop</onright>
+          <include content="MenuItem">
+            <param name="id" value="901"/>
+            <param name="here" value="$PARAM[search]"/>
+            <param name="fill" value="$PARAM[searchfill]"/>
+            <param name="text" value="$PARAM[searchtext]"/>
+            <icon size="30">search</icon>
+            <onclick>ActivateWindow(search)</onclick>
+            <onclick>$PARAM[content]</onclick>
+          </include>
+          <include content="MenuItem">
+            <param name="id" value="902"/>
+            <param name="here" value="$PARAM[home]"/>
+            <param name="fill" value="$PARAM[homefill]"/>
+            <param name="text" value="$PARAM[hometext]"/>
+            <label>$LOCALIZE[Home]</label>
+            <onclick>ActivateWindow(home)</onclick>
+            <onclick>$PARAM[content]</onclick>
+          </include>
+          <include content="MenuItem">
+            <param name="id" value="903"/>
+            <param name="here" value="$PARAM[library]"/>
+            <param name="fill" value="$PARAM[libraryfill]"/>
+            <param name="text" value="$PARAM[librarytext]"/>
+            <label>$LOCALIZE[Library]</label>
+            <onclick>ActivateWindow(library)</onclick>
+            <onclick>$PARAM[content]</onclick>
+          </include>
+          <include content="MenuItem">
+            <param name="id" value="904"/>
+            <param name="here" value="$PARAM[watchlist]"/>
+            <param name="fill" value="$PARAM[watchlistfill]"/>
+            <param name="text" value="$PARAM[watchlisttext]"/>
+            <label>$LOCALIZE[mylist]</label>
+            <onclick>ActivateWindow(watchlist)</onclick>
+            <onclick>$PARAM[content]</onclick>
+          </include>
+          <include content="MenuItem">
+            <param name="id" value="905"/>
+            <param name="here" value="$PARAM[servers]"/>
+            <param name="fill" value="$PARAM[serversfill]"/>
+            <param name="text" value="$PARAM[serverstext]"/>
+            <label>$LOCALIZE[Servers]</label>
+            <onclick>ActivateWindow(servers)</onclick>
+            <onclick>$PARAM[content]</onclick>
+          </include>
+          <include content="MenuItem">
+            <param name="id" value="907"/>
+            <label>$INFO[Addon.Info(addons.1)]</label>
+            <onclick>ActivateWindow(addons.1)</onclick>
+            <onclick>$PARAM[content]</onclick>
+            <visible>!String.IsEmpty(Addon.Info(addons.1))</visible>
+          </include>
+          <include content="MenuItem">
+            <param name="id" value="908"/>
+            <label>$INFO[Addon.Info(addons.2)]</label>
+            <onclick>ActivateWindow(addons.2)</onclick>
+            <onclick>$PARAM[content]</onclick>
+            <visible>!String.IsEmpty(Addon.Info(addons.2))</visible>
+          </include>
+          <include content="MenuItem">
+            <param name="id" value="909"/>
+            <label>$INFO[Addon.Info(addons.3)]</label>
+            <onclick>ActivateWindow(addons.3)</onclick>
+            <onclick>$PARAM[content]</onclick>
+            <visible>!String.IsEmpty(Addon.Info(addons.3))</visible>
+          </include>
+          <include content="MenuItem">
+            <param name="id" value="906"/>
+            <icon size="30">settings</icon>
+            <onclick>ActivateWindow(settings)</onclick>
+            <onclick>$PARAM[content]</onclick>
+          </include>
+        </control>
+        <control type="label">
+          <right>90</right>
+          <top>36</top>
+          <width>240</width>
+          <height>56</height>
+          <align>right</align>
+          <aligny>center</aligny>
+          <font>bodybold</font>
+          <label>$INFO[System.Time]</label>
+        </control>
+      </control>
+    </definition>
+  </include>
+
+  <!-- What an opened card shows: the picture of the episode, or the film's own wide one. -->
+  <variable name="OpenArt">
+    <value condition="!String.IsEmpty(ListItem.EpisodeNumber) + !String.IsEmpty(ListItem.Art(thumb))">$INFO[ListItem.Art(thumb)]</value>
+    <value condition="!String.IsEmpty(ListItem.Art(fanart))">$INFO[ListItem.Art(fanart)]</value>
+    <value>$INFO[ListItem.Art(thumb)]</value>
+  </variable>
+
+  <!-- A poster in a row, 200 x 300. Eight of them, or one open card and five, fill the row exactly, so none is ever cut. -->
+  <include name="RowPoster">
+    <definition>
+      <include content="NextPicture"/>
+      <control type="group">
+        <left>8</left>
+        <top>8</top>
+        <width>200</width>
+        <height>300</height>
+        <control type="image">
+          <radius>14</radius>
+          <color>card</color>
+          <texture>$INFO[ListItem.Art(poster)]</texture>
+          <aspectratio>scale</aspectratio>
+          <fadetime>200</fadetime>
+        </control>
+        <control type="textbox">
+          <left>14</left>
+          <width>172</width>
+          <height>300</height>
+          <align>center</align>
+          <aligny>center</aligny>
+          <font>infobold</font>
+          <textcolor>text</textcolor>
+          <maxlines>4</maxlines>
+          <label>$INFO[ListItem.Title]</label>
+          <visible>String.IsEmpty(ListItem.Art(poster)) | ListItem.IsSeeAll</visible>
+        </control>
+        <include content="CardProgress"><param name="width" value="172"/></include>
+      </control>
+    </definition>
+  </include>
+
+  <include name="CardProgress">
+    <param name="width"/>
+    <param name="top" default="291"/>
+    <definition>
+      <control type="progress">
+        <left>14</left>
+        <top>$PARAM[top]</top>
+        <width>$PARAM[width]</width>
+        <height>5</height>
+        <radius>3</radius>
+        <color>accent</color>
+        <trackcolor>track</trackcolor>
+        <info>ListItem.PercentPlayed</info>
+        <visible>!String.IsEmpty(ListItem.PercentPlayed)</visible>
+      </control>
+    </definition>
+  </include>
+
+  <!-- The wide picture of a poster, not seen: it is only here so that the open card has it at once,
+       also when you come from the big card. Drawn tiny: in full size eight of them made every third picture late on the TV. -->
+  <include name="NextPicture">
+    <definition>
+      <control type="image">
+        <width>640</width>
+        <height>300</height>
+        <texture>$VAR[OpenArt]</texture>
+        <aspectratio>scale</aspectratio>
+        <colordiffuse>clear</colordiffuse>
+        <visible>Row.HasFocus | String.IsEqual(Window.Property(place),top)</visible>
+        <animation type="Conditional" condition="true" effect="zoom" start="1" end="1" time="0"/>
+      </control>
+      <control type="image">
+        <width>270</width>
+        <height>88</height>
+        <texture>$INFO[ListItem.Art(clearlogo)]</texture>
+        <aspectratio>keep</aspectratio>
+        <colordiffuse>clear</colordiffuse>
+        <visible>Row.HasFocus | String.IsEqual(Window.Property(place),top)</visible>
+        <animation type="Conditional" condition="true" effect="zoom" start="1" end="1" time="0"/>
+      </control>
+    </definition>
+  </include>
+
+  <!-- The poster of the selected one, behind the open card. -->
+  <include name="BehindCard">
+    <definition>
+      <control type="image">
+        <left>8</left>
+        <top>8</top>
+        <width>200</width>
+        <height>300</height>
+        <radius>14</radius>
+        <color>card</color>
+        <texture>$INFO[ListItem.Art(poster)]</texture>
+        <aspectratio>scale</aspectratio>
+      </control>
+    </definition>
+  </include>
+
+  <!-- Continue Watching and Next Up: nothing on the poster, the red bar and the episode are under it. -->
+  <variable name="Under">
+    <value condition="!String.IsEmpty(ListItem.EpisodeNumber)">S$INFO[ListItem.SeasonNumber] E$INFO[ListItem.EpisodeNumber]</value>
+    <value>$INFO[ListItem.Length]</value>
+  </variable>
+
+  <variable name="UnderMore">
+    <value condition="!String.IsEmpty(ListItem.EpisodeTitle)">$INFO[ListItem.EpisodeTitle]$INFO[ListItem.Length, · ,]</value>
+    <value>$INFO[ListItem.Year]</value>
+  </variable>
+
+  <!-- Under a row: the title with its facts in one line, then two lines about it. -->
+  <include name="RowWords">
+    <param name="top"/>
+    <param name="left" default="90"/>
+    <param name="of" default="Container"/>
+    <param name="shown" default="Row.HasFocus"/>
+    <definition>
+      <control type="group">
+        <left>$PARAM[left]</left>
+        <top>$PARAM[top]</top>
+        <width>1500</width>
+        <height>136</height>
+        <visible>$PARAM[shown] + !$PARAM[of].ListItem.IsSeeAll + !String.IsEqual($PARAM[of].ListItem.Badge,all)</visible>
+        <animation type="Visible" effect="fade" start="0" end="100" delay="150" time="250"/>
+        <animation type="Hidden" effect="fade" start="100" end="0" time="120"/>
+        <control type="grouplist">
+          <width>1500</width>
+          <height>40</height>
+          <orientation>horizontal</orientation>
+          <itemgap>18</itemgap>
+          <control type="label">
+            <width>auto</width>
+            <height>36</height>
+            <aligny>center</aligny>
+            <font>line</font>
+            <label>$INFO[$PARAM[of].ListItem.Title]</label>
+          </control>
+          <include content="Facts"><param name="of" value="$PARAM[of].ListItem"/></include>
+        </control>
+        <control type="textbox">
+          <top>48</top>
+          <width>1140</width>
+          <maxlines>2</maxlines>
+          <label>$INFO[$PARAM[of].ListItem.Plot]</label>
+        </control>
+      </control>
+    </definition>
+  </include>
+
+  <!-- The open card for a row that is built differently: where it stands, when it is open, when it has the white frame. -->
+  <include name="OpenCardAt">
+    <param name="id"/>
+    <param name="left" default="90"/>
+    <param name="top" default="60"/>
+    <param name="open" default="Row.HasFocus"/>
+    <param name="framed" default="Row.HasFocus"/>
+    <definition>
+      <control type="group">
+        <left>$PARAM[left]</left>
+        <top>$PARAM[top]</top>
+        <width>640</width>
+        <height>300</height>
+        <animation type="Conditional" condition="![$PARAM[open]]">
+          <effect type="fade" start="100" end="0" delay="180" time="100"/>
+          <effect type="zoom" start="100,100" end="31,100" center="$PARAM[left],150" time="280" tween="cubic" easing="in"/>
+        </animation>
+        <!-- The same picture twice, the lower one without fading: the card would be grey while it opens for the first time. -->
+        <control type="image">
+          <radius>14</radius>
+          <color>card</color>
+          <texture>$INFO[Container($PARAM[id]).ListItem.Art(fanart)]</texture>
+          <aspectratio>scale</aspectratio>
+        </control>
+        <control type="image">
+          <radius>14</radius>
+          <texture>$INFO[Container($PARAM[id]).ListItem.Art(fanart)]</texture>
+          <aspectratio>scale</aspectratio>
+          <fadetime>220</fadetime>
+        </control>
+        <!-- No wide picture: the middle of the poster. -->
+        <control type="image">
+          <radius>14</radius>
+          <texture>$INFO[Container($PARAM[id]).ListItem.Art(poster)]</texture>
+          <aspectratio>scale</aspectratio>
+          <fadetime>220</fadetime>
+          <visible>String.IsEmpty(Container($PARAM[id]).ListItem.Art(fanart)) + !String.IsEmpty(Container($PARAM[id]).ListItem.Art(poster))</visible>
+        </control>
+        <control type="image">
+          <radius>14</radius>
+          <texture>shade-open.png</texture>
+        </control>
+        <control type="image">
+          <left>26</left>
+          <top>186</top>
+          <width>270</width>
+          <height>88</height>
+          <texture>$INFO[Container($PARAM[id]).ListItem.Art(clearlogo)]</texture>
+          <aspectratio>keep</aspectratio>
+          <align>left</align>
+          <aligny>bottom</aligny>
+          <fadetime>220</fadetime>
+          <visible>!String.IsEmpty(Container($PARAM[id]).ListItem.Art(clearlogo)) + !Container($PARAM[id]).ListItem.IsSeeAll</visible>
+        </control>
+        <control type="textbox">
+          <left>26</left>
+          <top>190</top>
+          <width>588</width>
+          <height>84</height>
+          <aligny>bottom</aligny>
+          <font>heading</font>
+          <textcolor>text</textcolor>
+          <maxlines>2</maxlines>
+          <label>$INFO[Container($PARAM[id]).ListItem.Title]</label>
+          <visible>String.IsEmpty(Container($PARAM[id]).ListItem.Art(clearlogo)) | Container($PARAM[id]).ListItem.IsSeeAll</visible>
+        </control>
+        <include content="SweepCard"><param name="id" value="$PARAM[id]"/><param name="on" value="$PARAM[framed]"/></include>
+        <control type="image">
+          <left>-7</left>
+          <top>-7</top>
+          <width>654</width>
+          <height>314</height>
+          <radius>20</radius>
+          <border size="4">focus</border>
+          <visible>$PARAM[framed]</visible>
+        </control>
+      </control>
+    </definition>
+  </include>
+
+  <!-- A poster in a row of the home page, 200 x 300. Eight of them, or one open card and five, fill the row exactly, so none is ever cut.
+       near: when the wide picture is fetched. -->
+  <include name="HomePoster">
+    <param name="near"/>
+    <definition>
+      <include content="SoonThere"><param name="art" value="$VAR[OpenArt]"/><param name="logo" value="$INFO[ListItem.Art(clearlogo)]"/><param name="near" value="$PARAM[near]"/></include>
+      <control type="image">
+        <left>8</left>
+        <top>8</top>
+        <width>200</width>
+        <height>300</height>
+        <radius>14</radius>
+        <color>card</color>
+        <texture>$INFO[ListItem.Art(poster)]</texture>
+        <aspectratio>scale</aspectratio>
+        <fadetime>200</fadetime>
+      </control>
+      <control type="textbox">
+        <left>22</left>
+        <top>8</top>
+        <width>172</width>
+        <height>300</height>
+        <align>center</align>
+        <aligny>center</aligny>
+        <font>infobold</font>
+        <textcolor>text</textcolor>
+        <maxlines>4</maxlines>
+        <label>$INFO[ListItem.Title]</label>
+        <visible>String.IsEmpty(ListItem.Art(poster)) | ListItem.IsSeeAll</visible>
+      </control>
+      <control type="progress">
+        <left>22</left>
+        <top>299</top>
+        <width>172</width>
+        <height>5</height>
+        <radius>3</radius>
+        <color>accent</color>
+        <trackcolor>track</trackcolor>
+        <info>ListItem.PercentPlayed</info>
+        <visible>!String.IsEmpty(ListItem.PercentPlayed)</visible>
+      </control>
+    </definition>
+  </include>
+
+  <!-- The open card, 640 x 300. It stays where it is and changes its picture, the posters slide in behind it. An opening layout
+       inside the list is see-through for a moment, and you look at two posters. odd: true for the 1st, 3rd, 5th title. -->
+  <include name="HomeCard">
+    <param name="top" default="60"/>
+    <param name="art"/>
+    <param name="logo"/>
+    <param name="haslogo"/>
+    <param name="name"/>
+    <param name="open"/>
+    <param name="framed"/>
+    <param name="odd"/>
+    <definition>
+      <control type="group">
+        <left>90</left>
+        <top>$PARAM[top]</top>
+        <width>640</width>
+        <height>300</height>
+        <!-- Out of sight instead of hidden: its picture is there before you get to the row. It opens from the poster's width. 1 and not 0 percent:
+             RealFin fetches no pictures for what can't be seen at all. -->
+        <animation type="Conditional" condition="![$PARAM[open]]">
+          <effect type="fade" start="100" end="1" delay="180" time="100"/>
+          <effect type="zoom" start="100,100" end="31,100" center="90,150" time="280" tween="cubic" easing="in"/>
+        </animation>
+        <!-- The same picture twice, the lower one without fading: the card would be grey while it opens for the first time. -->
+        <control type="image">
+          <radius>14</radius>
+          <color>card</color>
+          <texture>$PARAM[art]</texture>
+          <aspectratio>scale</aspectratio>
+        </control>
+        <control type="image">
+          <radius>14</radius>
+          <texture>$PARAM[art]</texture>
+          <aspectratio>scale</aspectratio>
+          <fadetime>220</fadetime>
+        </control>
+        <control type="image">
+          <radius>14</radius>
+          <texture>shade-open.png</texture>
+        </control>
+        <control type="image">
+          <left>26</left>
+          <top>186</top>
+          <width>270</width>
+          <height>88</height>
+          <texture>$PARAM[logo]</texture>
+          <aspectratio>keep</aspectratio>
+          <align>left</align>
+          <aligny>bottom</aligny>
+          <fadetime>220</fadetime>
+          <visible>$PARAM[haslogo]</visible>
+        </control>
+        <control type="textbox">
+          <left>26</left>
+          <top>190</top>
+          <width>588</width>
+          <height>84</height>
+          <aligny>bottom</aligny>
+          <font>heading</font>
+          <textcolor>text</textcolor>
+          <maxlines>2</maxlines>
+          <label>$PARAM[name]</label>
+          <visible>![$PARAM[haslogo]]</visible>
+        </control>
+        <include content="SweepTurns"><param name="odd" value="$PARAM[odd]"/><param name="on" value="$PARAM[framed]"/></include>
+        <control type="image">
+          <left>-7</left>
+          <top>-7</top>
+          <width>654</width>
+          <height>314</height>
+          <radius>20</radius>
+          <border size="4">focus</border>
+          <visible>$PARAM[framed]</visible>
+        </control>
+      </control>
+    </definition>
+  </include>
+
+  <!-- A catalog that is neither trending nor a service nor a genre: a row of its own. -->
+  <include name="OtherRow">
+    <param name="k"/>
+    <param name="at"/>
+    <param name="near"/>
+    <definition>
+      <control type="group" id="52$PARAM[k]">
+        <height>560</height>
+        <visible>String.IsEqual(Window.Property(is$PARAM[k]),other) + Integer.IsGreater(Container(55$PARAM[k]).NumItems,0)</visible>
+        <control type="group">
+          <visible>$PARAM[near]</visible>
+          <animation type="Hidden" effect="fade" start="100" end="100" time="520"/>
+          <animation type="Conditional" condition="Integer.IsGreater(Window.Property(at),$PARAM[at])" effect="fade" start="100" end="0" delay="480" time="10"/>
+          <animation type="Conditional" condition="!ControlGroup(52$PARAM[k]).HasFocus + String.IsEqual(Window.Property(place),rows)" effect="fade" start="100" end="55" time="300"/>
+          <control type="label">
+            <left>90</left>
+            <width>1500</width>
+            <height>42</height>
+            <aligny>center</aligny>
+            <font>heading</font>
+            <label>$INFO[Container(80$PARAM[k]).ListItem.Title]</label>
+          </control>
+          <control type="list" id="55$PARAM[k]">
+            <left>82</left>
+            <top>52</top>
+            <width>1760</width>
+            <height>316</height>
+            <content>home.library($PARAM[k])</content>
+            <focusposition>0</focusposition>
+            <padding start="0" end="1100"/>
+            <scrolltime>280</scrolltime>
+            <onfocus condition="!String.IsEqual(Skin.String(holdat),card)">Skin.SetString(holdat,card)</onfocus>
+            <onfocus>SetProperty(place,rows)</onfocus>
+            <onfocus>ClearProperty(row)</onfocus>
+            <onfocus>SetProperty(at,$PARAM[at])</onfocus>
+            <onfocus>ClearProperty(on)</onfocus>
+            <onleft>noop</onleft>
+            <onright>noop</onright>
+            <itemlayout width="220" height="316">
+              <include content="HomePoster"><param name="near" value="ControlGroup(52$PARAM[k]).HasFocus"/></include>
+            </itemlayout>
+            <focusedlayout width="660" height="316">
+              <include content="BehindCard"/>
+            </focusedlayout>
+          </control>
+          <include content="HomeCard">
+            <param name="art" value="$VAR[Other$PARAM[k]Wide]"/>
+            <param name="logo" value="$INFO[Container(55$PARAM[k]).ListItem.Art(clearlogo)]"/>
+            <param name="haslogo" value="!String.IsEmpty(Container(55$PARAM[k]).ListItem.Art(clearlogo)) + !Container(55$PARAM[k]).ListItem.IsSeeAll"/>
+            <param name="name" value="$INFO[Container(55$PARAM[k]).ListItem.Title]"/>
+            <param name="open" value="ControlGroup(52$PARAM[k]).HasFocus"/>
+            <param name="framed" value="ControlGroup(52$PARAM[k]).HasFocus"/>
+            <param name="odd" value="[Integer.IsEqual(Container(55$PARAM[k]).CurrentItem,1) | Integer.IsEqual(Container(55$PARAM[k]).CurrentItem,3) | Integer.IsEqual(Container(55$PARAM[k]).CurrentItem,5) | Integer.IsEqual(Container(55$PARAM[k]).CurrentItem,7) | Integer.IsEqual(Container(55$PARAM[k]).CurrentItem,9) | Integer.IsEqual(Container(55$PARAM[k]).CurrentItem,11) | Integer.IsEqual(Container(55$PARAM[k]).CurrentItem,13) | Integer.IsEqual(Container(55$PARAM[k]).CurrentItem,15) | Integer.IsEqual(Container(55$PARAM[k]).CurrentItem,17) | Integer.IsEqual(Container(55$PARAM[k]).CurrentItem,19) | Integer.IsEqual(Container(55$PARAM[k]).CurrentItem,21)]"/>
+          </include>
+          <include content="RowWords"><param name="top" value="386"/><param name="of" value="Container(55$PARAM[k])"/><param name="shown" value="ControlGroup(52$PARAM[k]).HasFocus"/></include>
+        </control>
+      </control>
+    </definition>
+  </include>
+  <variable name="Other1Wide">
+    <value condition="!String.IsEmpty(Container(551).ListItem.Art(fanart))">$INFO[Container(551).ListItem.Art(fanart)]</value>
+    <value>$INFO[Container(551).ListItem.Art(poster)]</value>
+  </variable>
+  <variable name="Other2Wide">
+    <value condition="!String.IsEmpty(Container(552).ListItem.Art(fanart))">$INFO[Container(552).ListItem.Art(fanart)]</value>
+    <value>$INFO[Container(552).ListItem.Art(poster)]</value>
+  </variable>
+  <variable name="Other3Wide">
+    <value condition="!String.IsEmpty(Container(553).ListItem.Art(fanart))">$INFO[Container(553).ListItem.Art(fanart)]</value>
+    <value>$INFO[Container(553).ListItem.Art(poster)]</value>
+  </variable>
+  <variable name="Other4Wide">
+    <value condition="!String.IsEmpty(Container(554).ListItem.Art(fanart))">$INFO[Container(554).ListItem.Art(fanart)]</value>
+    <value>$INFO[Container(554).ListItem.Art(poster)]</value>
+  </variable>
+  <variable name="Other5Wide">
+    <value condition="!String.IsEmpty(Container(555).ListItem.Art(fanart))">$INFO[Container(555).ListItem.Art(fanart)]</value>
+    <value>$INFO[Container(555).ListItem.Art(poster)]</value>
+  </variable>
+  <variable name="Other6Wide">
+    <value condition="!String.IsEmpty(Container(556).ListItem.Art(fanart))">$INFO[Container(556).ListItem.Art(fanart)]</value>
+    <value>$INFO[Container(556).ListItem.Art(poster)]</value>
+  </variable>
+  <variable name="Other7Wide">
+    <value condition="!String.IsEmpty(Container(557).ListItem.Art(fanart))">$INFO[Container(557).ListItem.Art(fanart)]</value>
+    <value>$INFO[Container(557).ListItem.Art(poster)]</value>
+  </variable>
+  <variable name="Other8Wide">
+    <value condition="!String.IsEmpty(Container(558).ListItem.Art(fanart))">$INFO[Container(558).ListItem.Art(fanart)]</value>
+    <value>$INFO[Container(558).ListItem.Art(poster)]</value>
+  </variable>
+  <variable name="Other9Wide">
+    <value condition="!String.IsEmpty(Container(559).ListItem.Art(fanart))">$INFO[Container(559).ListItem.Art(fanart)]</value>
+    <value>$INFO[Container(559).ListItem.Art(poster)]</value>
+  </variable>
+  <variable name="Other10Wide">
+    <value condition="!String.IsEmpty(Container(5510).ListItem.Art(fanart))">$INFO[Container(5510).ListItem.Art(fanart)]</value>
+    <value>$INFO[Container(5510).ListItem.Art(poster)]</value>
+  </variable>
+  <variable name="Other11Wide">
+    <value condition="!String.IsEmpty(Container(5511).ListItem.Art(fanart))">$INFO[Container(5511).ListItem.Art(fanart)]</value>
+    <value>$INFO[Container(5511).ListItem.Art(poster)]</value>
+  </variable>
+  <variable name="Other12Wide">
+    <value condition="!String.IsEmpty(Container(5512).ListItem.Art(fanart))">$INFO[Container(5512).ListItem.Art(fanart)]</value>
+    <value>$INFO[Container(5512).ListItem.Art(poster)]</value>
+  </variable>
+  <variable name="Other13Wide">
+    <value condition="!String.IsEmpty(Container(5513).ListItem.Art(fanart))">$INFO[Container(5513).ListItem.Art(fanart)]</value>
+    <value>$INFO[Container(5513).ListItem.Art(poster)]</value>
+  </variable>
+  <variable name="Other14Wide">
+    <value condition="!String.IsEmpty(Container(5514).ListItem.Art(fanart))">$INFO[Container(5514).ListItem.Art(fanart)]</value>
+    <value>$INFO[Container(5514).ListItem.Art(poster)]</value>
+  </variable>
+  <variable name="Other15Wide">
+    <value condition="!String.IsEmpty(Container(5515).ListItem.Art(fanart))">$INFO[Container(5515).ListItem.Art(fanart)]</value>
+    <value>$INFO[Container(5515).ListItem.Art(poster)]</value>
+  </variable>
+  <variable name="Other16Wide">
+    <value condition="!String.IsEmpty(Container(5516).ListItem.Art(fanart))">$INFO[Container(5516).ListItem.Art(fanart)]</value>
+    <value>$INFO[Container(5516).ListItem.Art(poster)]</value>
+  </variable>
+  <variable name="Other17Wide">
+    <value condition="!String.IsEmpty(Container(5517).ListItem.Art(fanart))">$INFO[Container(5517).ListItem.Art(fanart)]</value>
+    <value>$INFO[Container(5517).ListItem.Art(poster)]</value>
+  </variable>
+  <variable name="Other18Wide">
+    <value condition="!String.IsEmpty(Container(5518).ListItem.Art(fanart))">$INFO[Container(5518).ListItem.Art(fanart)]</value>
+    <value>$INFO[Container(5518).ListItem.Art(poster)]</value>
+  </variable>
+  <variable name="Other19Wide">
+    <value condition="!String.IsEmpty(Container(5519).ListItem.Art(fanart))">$INFO[Container(5519).ListItem.Art(fanart)]</value>
+    <value>$INFO[Container(5519).ListItem.Art(poster)]</value>
+  </variable>
+  <variable name="Other20Wide">
+    <value condition="!String.IsEmpty(Container(5520).ListItem.Art(fanart))">$INFO[Container(5520).ListItem.Art(fanart)]</value>
+    <value>$INFO[Container(5520).ListItem.Art(poster)]</value>
+  </variable>
+  <variable name="Other21Wide">
+    <value condition="!String.IsEmpty(Container(5521).ListItem.Art(fanart))">$INFO[Container(5521).ListItem.Art(fanart)]</value>
+    <value>$INFO[Container(5521).ListItem.Art(poster)]</value>
+  </variable>
+  <variable name="Other22Wide">
+    <value condition="!String.IsEmpty(Container(5522).ListItem.Art(fanart))">$INFO[Container(5522).ListItem.Art(fanart)]</value>
+    <value>$INFO[Container(5522).ListItem.Art(poster)]</value>
+  </variable>
+  <variable name="Other23Wide">
+    <value condition="!String.IsEmpty(Container(5523).ListItem.Art(fanart))">$INFO[Container(5523).ListItem.Art(fanart)]</value>
+    <value>$INFO[Container(5523).ListItem.Art(poster)]</value>
+  </variable>
+  <variable name="Other24Wide">
+    <value condition="!String.IsEmpty(Container(5524).ListItem.Art(fanart))">$INFO[Container(5524).ListItem.Art(fanart)]</value>
+    <value>$INFO[Container(5524).ListItem.Art(poster)]</value>
+  </variable>
+  <variable name="Other25Wide">
+    <value condition="!String.IsEmpty(Container(5525).ListItem.Art(fanart))">$INFO[Container(5525).ListItem.Art(fanart)]</value>
+    <value>$INFO[Container(5525).ListItem.Art(poster)]</value>
+  </variable>
+  <variable name="Other26Wide">
+    <value condition="!String.IsEmpty(Container(5526).ListItem.Art(fanart))">$INFO[Container(5526).ListItem.Art(fanart)]</value>
+    <value>$INFO[Container(5526).ListItem.Art(poster)]</value>
+  </variable>
+  <variable name="Other27Wide">
+    <value condition="!String.IsEmpty(Container(5527).ListItem.Art(fanart))">$INFO[Container(5527).ListItem.Art(fanart)]</value>
+    <value>$INFO[Container(5527).ListItem.Art(poster)]</value>
+  </variable>
+  <variable name="Other28Wide">
+    <value condition="!String.IsEmpty(Container(5528).ListItem.Art(fanart))">$INFO[Container(5528).ListItem.Art(fanart)]</value>
+    <value>$INFO[Container(5528).ListItem.Art(poster)]</value>
+  </variable>
+  <variable name="Other29Wide">
+    <value condition="!String.IsEmpty(Container(5529).ListItem.Art(fanart))">$INFO[Container(5529).ListItem.Art(fanart)]</value>
+    <value>$INFO[Container(5529).ListItem.Art(poster)]</value>
+  </variable>
+  <variable name="Other30Wide">
+    <value condition="!String.IsEmpty(Container(5530).ListItem.Art(fanart))">$INFO[Container(5530).ListItem.Art(fanart)]</value>
+    <value>$INFO[Container(5530).ListItem.Art(poster)]</value>
+  </variable>
+  <variable name="Other31Wide">
+    <value condition="!String.IsEmpty(Container(5531).ListItem.Art(fanart))">$INFO[Container(5531).ListItem.Art(fanart)]</value>
+    <value>$INFO[Container(5531).ListItem.Art(poster)]</value>
+  </variable>
+  <variable name="Other32Wide">
+    <value condition="!String.IsEmpty(Container(5532).ListItem.Art(fanart))">$INFO[Container(5532).ListItem.Art(fanart)]</value>
+    <value>$INFO[Container(5532).ListItem.Art(poster)]</value>
+  </variable>
+  <variable name="Other33Wide">
+    <value condition="!String.IsEmpty(Container(5533).ListItem.Art(fanart))">$INFO[Container(5533).ListItem.Art(fanart)]</value>
+    <value>$INFO[Container(5533).ListItem.Art(poster)]</value>
+  </variable>
+</includes>

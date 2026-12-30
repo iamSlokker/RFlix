@@ -1,0 +1,24 @@
+<fonts>
+  <font name="initial" size="84" weight="bold"/>
+  <font name="hero" size="85" weight="bold"/>
+  <font name="title" size="60" weight="bold"/>
+  <font name="headline" size="40" weight="bold"/>
+  <font name="menu" size="34" weight="regular"/>
+  <font name="menubold" size="34" weight="bold"/>
+  <font name="heading" size="31" weight="bold"/>
+  <font name="button" size="30" weight="bold"/>
+  <font name="line" size="29" weight="bold"/>
+  <font name="plot" size="29" weight="regular"/>
+  <font name="body" size="28" weight="regular"/>
+  <font name="bodybold" size="28" weight="bold"/>
+  <font name="info" size="26" weight="regular"/>
+  <font name="infobold" size="26" weight="bold"/>
+  <font name="small" size="24" weight="regular"/>
+  <font name="smallbold" size="24" weight="bold"/>
+  <font name="tag" size="20" weight="bold"/>
+  <font name="tiny" size="22" weight="regular"/>
+  <font name="tinybold" size="22" weight="bold"/>
+  <font name="room" size="36" weight="bold"/>
+  <font name="profile" size="76" weight="bold"/>
+  <font name="letter" size="184" weight="bold"/>
+</fonts>

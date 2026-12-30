@@ -1,0 +1,326 @@
+<includes>
+  <variable name="PlayerClock">
+    <value condition="Player.IsSeeking">$INFO[Player.Time]$INFO[Player.Chapter, · ]$INFO[Player.SeekOffset,   ]</value>
+    <value>$INFO[Player.Time]$INFO[Player.Chapter, · ]</value>
+  </variable>
+
+  <variable name="PlayerKind">
+    <value condition="!String.IsEmpty(Page.Subtitle)">$LOCALIZE[kindseries]</value>
+    <value>$LOCALIZE[kindfilm]</value>
+  </variable>
+
+  <!-- RealFin only says "Show  S2 E7" in one piece. Season and episode alone are known when it was started from its own page (playid). -->
+  <variable name="PlayerEpisode">
+    <value condition="!String.IsEmpty(Skin.String(playcode)) + String.IsEqual(Skin.String(playid),Page.Id)">$INFO[Skin.String(playcode)]</value>
+    <value>$INFO[Page.Subtitle]</value>
+  </variable>
+
+  <!-- A small sign, white when you're on it, its name below. -->
+  <include name="PlayerSign">
+    <param name="id"/>
+    <param name="sign"/>
+    <param name="name"/>
+    <param name="shown"/>
+    <definition>
+      <control type="group">
+        <width>64</width>
+        <height>104</height>
+        <visible>$PARAM[shown]</visible>
+        <control type="button" id="$PARAM[id]">
+          <width>64</width>
+          <height>64</height>
+          <radius>32</radius>
+          <textoffsetx>14</textoffsetx>
+          <icon size="36">$PARAM[sign]</icon>
+          <color>none</color>
+          <focuscolor>focus</focuscolor>
+          <textcolor>text</textcolor>
+          <focusedcolor>onfocus</focusedcolor>
+          <nested/>
+        </control>
+        <control type="label">
+          <left>-168</left>
+          <top>66</top>
+          <width>400</width>
+          <height>34</height>
+          <align>center</align>
+          <aligny>center</aligny>
+          <font>smallbold</font>
+          <label>$PARAM[name]</label>
+          <visible>Control.HasFocus($PARAM[id])</visible>
+        </control>
+      </control>
+    </definition>
+  </include>
+
+  <!-- A button with words: Skip Intro, Play, Cancel. -->
+  <include name="PlayerPill">
+    <param name="id"/>
+    <param name="label"/>
+    <param name="icon" default=""/>
+    <definition>
+      <control type="button" id="$PARAM[id]">
+        <width>auto</width>
+        <height>64</height>
+        <radius>32</radius>
+        <textoffsetx>32</textoffsetx>
+        <icon size="28" gap="12">$PARAM[icon]</icon>
+        <font>bodybold</font>
+        <color>playpill</color>
+        <focuscolor>focus</focuscolor>
+        <textcolor>text</textcolor>
+        <focusedcolor>onfocus</focusedcolor>
+        <label>$PARAM[label]</label>
+        <nested/>
+      </control>
+    </definition>
+  </include>
+
+  <!-- Red mark, logo or name, the episode, a few lines about it. It stands on the signs. -->
+  <include name="PlayerTitle">
+    <param name="height"/>
+    <param name="logo"/>
+    <param name="font"/>
+    <param name="lines"/>
+    <param name="about"/>
+    <definition>
+      <control type="grouplist">
+        <width>960</width>
+        <height>$PARAM[height]</height>
+        <orientation>vertical</orientation>
+        <aligny>bottom</aligny>
+        <itemgap>12</itemgap>
+        <control type="group">
+          <width>600</width>
+          <height>32</height>
+          <control type="image">
+            <top>2</top>
+            <width>6</width>
+            <height>26</height>
+            <radius>3</radius>
+            <color>accent</color>
+          </control>
+          <control type="label">
+            <left>18</left>
+            <width>560</width>
+            <height>32</height>
+            <aligny>center</aligny>
+            <font>tag</font>
+            <textcolor>soft</textcolor>
+            <label>$VAR[PlayerKind]</label>
+          </control>
+        </control>
+        <control type="image">
+          <width>700</width>
+          <height>$PARAM[logo]</height>
+          <texture>$INFO[Page.Art(clearlogo)]</texture>
+          <aspectratio>keep</aspectratio>
+          <align>left</align>
+          <aligny>bottom</aligny>
+          <visible>!String.IsEmpty(Page.Art(clearlogo))</visible>
+        </control>
+        <control type="textbox">
+          <width>960</width>
+          <maxlines>3</maxlines>
+          <font>title</font>
+          <linespacing>-4</linespacing>
+          <textcolor>text</textcolor>
+          <label>$INFO[Page.Title]</label>
+          <visible>String.IsEmpty(Page.Art(clearlogo))</visible>
+        </control>
+        <control type="grouplist">
+          <width>960</width>
+          <height>42</height>
+          <orientation>horizontal</orientation>
+          <itemgap>16</itemgap>
+          <visible>!String.IsEmpty(Page.Subtitle)</visible>
+          <control type="label">
+            <width>auto</width>
+            <height>42</height>
+            <aligny>center</aligny>
+            <font>$PARAM[font]</font>
+            <textcolor>text</textcolor>
+            <label>$INFO[Page.Title]</label>
+            <visible>!String.IsEmpty(Page.Art(clearlogo))</visible>
+          </control>
+          <control type="label">
+            <width>auto</width>
+            <height>42</height>
+            <aligny>center</aligny>
+            <font>info</font>
+            <textcolor>grey</textcolor>
+            <label>$VAR[PlayerEpisode]</label>
+          </control>
+        </control>
+        <!-- A film has no line with the episode between its logo and the text. -->
+        <control type="group">
+          <width>10</width>
+          <height>2</height>
+          <visible>String.IsEmpty(Page.Subtitle) + $PARAM[about]</visible>
+        </control>
+        <control type="textbox">
+          <width>900</width>
+          <maxlines>$PARAM[lines]</maxlines>
+          <label>$INFO[Skin.String(playplot)]</label>
+          <visible>$PARAM[about]</visible>
+        </control>
+      </control>
+    </definition>
+  </include>
+
+  <!-- A small box: only what is on now, and the whole list when you're in it. -->
+  <include name="PlayerBox">
+    <param name="id"/>
+    <param name="list"/>
+    <param name="title"/>
+    <param name="now"/>
+    <param name="left"/>
+    <param name="right"/>
+    <definition>
+      <control type="group">
+        <width>440</width>
+        <height>900</height>
+        <visible>Integer.IsGreater(Container($PARAM[id]).NumItems,0)</visible>
+        <!-- Out of sight instead of hidden, or you couldn't get in. -->
+        <control type="grouplist">
+          <width>440</width>
+          <height>900</height>
+          <orientation>vertical</orientation>
+          <aligny>bottom</aligny>
+          <animation type="Conditional" condition="!Container($PARAM[id]).HasFocus" effect="fade" start="100" end="0" time="120"/>
+          <control type="grouplist">
+            <width>440</width>
+            <height>auto</height>
+            <maxheight>620</maxheight>
+            <radius>18</radius>
+            <color>playbox</color>
+            <border size="2">playtrack</border>
+            <orientation>vertical</orientation>
+            <padding start="6" end="10"/>
+            <control type="label">
+              <left>56</left>
+              <width>370</width>
+              <height>48</height>
+              <aligny>center</aligny>
+              <font>smallbold</font>
+              <textcolor>grey</textcolor>
+              <label>$PARAM[title]</label>
+            </control>
+            <control type="image">
+              <left>16</left>
+              <width>408</width>
+              <height>2</height>
+              <color>menuline</color>
+            </control>
+            <control type="group">
+              <height>8</height>
+            </control>
+            <control type="list" id="$PARAM[id]">
+              <left>10</left>
+              <width>420</width>
+              <height>auto</height>
+              <maxheight>420</maxheight>
+              <orientation>vertical</orientation>
+              <focusposition>300</focusposition>
+              <content>$PARAM[list]</content>
+              <scrolltime>180</scrolltime>
+              <onup>noop</onup>
+              <ondown>noop</ondown>
+              <onleft>$PARAM[left]</onleft>
+              <onright>$PARAM[right]</onright>
+              <itemlayout height="60">
+                <control type="image">
+                  <radius>12</radius>
+                  <color>focus</color>
+                  <visible>ListItem.HasFocus</visible>
+                </control>
+                <control type="icon">
+                  <left>12</left>
+                  <width>26</width>
+                  <height>60</height>
+                  <icon size="26">check</icon>
+                  <color>text</color>
+                  <visible>ListItem.IsChecked + !ListItem.HasFocus</visible>
+                </control>
+                <control type="icon">
+                  <left>12</left>
+                  <width>26</width>
+                  <height>60</height>
+                  <icon size="26">check</icon>
+                  <color>onfocus</color>
+                  <visible>ListItem.IsChecked + ListItem.HasFocus</visible>
+                </control>
+                <control type="label">
+                  <left>50</left>
+                  <right>14</right>
+                  <height>60</height>
+                  <aligny>center</aligny>
+                  <font>infobold</font>
+                  <textcolor>soft</textcolor>
+                  <focusedcolor>onfocus</focusedcolor>
+                  <scroll>true</scroll>
+                  <label>$INFO[ListItem.Label]</label>
+                </control>
+              </itemlayout>
+            </control>
+          </control>
+        </control>
+        <control type="group">
+          <top>776</top>
+          <width>440</width>
+          <height>124</height>
+          <visible>!Container($PARAM[id]).HasFocus</visible>
+          <control type="image">
+            <radius>18</radius>
+            <color>playbox</color>
+          </control>
+          <control type="label">
+            <left>56</left>
+            <top>6</top>
+            <width>370</width>
+            <height>48</height>
+            <aligny>center</aligny>
+            <font>smallbold</font>
+            <textcolor>grey</textcolor>
+            <label>$PARAM[title]</label>
+          </control>
+          <control type="image">
+            <left>10</left>
+            <top>54</top>
+            <width>420</width>
+            <height>60</height>
+            <radius>12</radius>
+            <color>rowkept</color>
+          </control>
+          <control type="label">
+            <left>60</left>
+            <top>54</top>
+            <width>356</width>
+            <height>60</height>
+            <aligny>center</aligny>
+            <font>infobold</font>
+            <textcolor>soft</textcolor>
+            <label>$PARAM[now]</label>
+          </control>
+        </control>
+      </control>
+    </definition>
+  </include>
+
+  <!-- Skip Intro and the next episode, over the film. An episode without a name shows "Show  S2 E8" instead. -->
+  <variable name="PromptNext">
+    <value condition="!String.IsEmpty(Page.NextTitle)">$INFO[Page.NextTitle]</value>
+    <value>$INFO[Page.NextSubtitle]</value>
+  </variable>
+
+  <!-- Up from below and away the same way. "Visible" doesn't play when the page opens with it already there, that's what the first one is for. -->
+  <include name="PromptComes">
+    <definition>
+      <animation type="WindowOpen" effect="slide" start="0,40" end="0,0" time="380" tween="cubic" easing="out"/>
+      <animation type="Visible">
+        <effect type="fade" start="0" end="100" time="220"/>
+        <effect type="slide" start="0,40" end="0,0" time="380" tween="cubic" easing="out"/>
+      </animation>
+    </definition>
+  </include>
+</includes>

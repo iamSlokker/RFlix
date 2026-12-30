@@ -1,0 +1,647 @@
+<window name="details">
+  <defaultcontrol>301</defaultcontrol>
+  <trailers>yes</trailers>
+  <onload>ClearProperty(part)</onload>
+  <onload>ClearProperty(play)</onload>
+  <!-- Where the hold menu stands depends on the row you are in (holdat). This page changes that, so it puts it back when you leave. -->
+  <onload>Skin.SetString(holdwas2,$INFO[Skin.String(holdwas)])</onload>
+  <onload>Skin.SetString(holdwas,$INFO[Skin.String(holdat)])</onload>
+  <onload>Skin.Reset(holdat)</onload>
+  <onback>Skin.SetString(holdat,$INFO[Skin.String(holdwas)])</onback>
+  <onback>Skin.SetString(holdwas,$INFO[Skin.String(holdwas2)])</onback>
+  <onback>Back</onback>
+
+  <!-- The picture comes slowly closer while you're on the page, from its top edge, so that no head is cut off. A trailer plays in its place. -->
+  <background>
+    <control type="image">
+      <color>background</color>
+    </control>
+    <!-- Its colours, which the page before had too: until the picture has been loaded. -->
+    <control type="image">
+      <texture>$INFO[Page.Art(fanart)]</texture>
+      <aspectratio>scale</aspectratio>
+      <blur>90</blur>
+      <colordiffuse>dusk</colordiffuse>
+      <animation type="WindowOpen" effect="fade" start="100" end="0" delay="30000" time="500"/>
+    </control>
+    <control type="image">
+      <texture>$INFO[Page.Art(fanart)]</texture>
+      <aspectratio>scale</aspectratio>
+      <fadetime>600</fadetime>
+      <animation type="WindowOpen" effect="zoom" start="100" end="110" center="1100,0" time="30000" tween="linear"/>
+    </control>
+  </background>
+
+  <controls>
+    <!-- Dark ground for the words. While a trailer plays most of it goes. -->
+    <control type="group">
+      <visible>!String.IsEqual(Window.Property(part),more)</visible>
+      <animation type="Visible" effect="fade" start="0" end="100" time="300"/>
+      <animation type="Hidden" effect="fade" start="100" end="0" time="300"/>
+      <control type="gradient">
+        <width>1300</width>
+        <direction>right</direction>
+        <from>filmside</from>
+        <to>clear</to>
+        <animation type="Conditional" condition="Page.IsTrailerPlaying + Control.HasFocus(301)" effect="fade" start="100" end="30" delay="1500" time="700"/>
+      </control>
+      <control type="gradient">
+        <top>400</top>
+        <height>680</height>
+        <direction>down</direction>
+        <from>clear</from>
+        <to>filmground</to>
+      </control>
+    </control>
+
+    <!-- The lower part has a ground of its own: the picture of what you're on, very blurred. -->
+    <control type="group">
+      <visible>String.IsEqual(Window.Property(part),more)</visible>
+      <animation type="Visible" effect="fade" start="0" end="100" time="400"/>
+      <animation type="Hidden" effect="fade" start="100" end="0" time="400"/>
+      <control type="image">
+        <color>background</color>
+        <texture>$VAR[FilmColours]</texture>
+        <aspectratio>scale</aspectratio>
+        <blur>90</blur>
+        <fadetime wait="300">500</fadetime>
+      </control>
+      <control type="gradient">
+        <direction>down</direction>
+        <from>washtop</from>
+        <to>washbottom</to>
+      </control>
+    </control>
+
+    <!-- The upper part. -->
+    <control type="group">
+      <visible>!String.IsEqual(Window.Property(part),more)</visible>
+      <animation type="Visible">
+        <effect type="fade" start="0" end="100" delay="90" time="250"/>
+        <effect type="slide" start="0,-260" end="0,0" time="350" tween="quadratic" easing="out"/>
+      </animation>
+      <animation type="Hidden">
+        <effect type="fade" start="100" end="0" time="110"/>
+        <effect type="slide" start="0,0" end="0,-260" time="300" tween="quadratic" easing="out"/>
+      </animation>
+
+      <!-- They come one after the other. When a trailer plays they make room for it, until you go to another button. -->
+      <control type="grouplist">
+        <left>90</left>
+        <top>120</top>
+        <width>1400</width>
+        <height>760</height>
+        <orientation>vertical</orientation>
+        <aligny>bottom</aligny>
+        <itemgap>12</itemgap>
+        <animation type="Conditional" condition="Page.IsTrailerPlaying + Control.HasFocus(301)">
+          <effect type="fade" start="100" end="0" delay="1500" time="400"/>
+          <effect type="slide" start="0,0" end="0,90" delay="1500" time="600" tween="cubic" easing="in"/>
+        </animation>
+        <control type="group">
+          <width>900</width>
+          <height>34</height>
+          <visible>Page.IsLoaded</visible>
+          <animation type="WindowOpen" effect="fade" start="0" end="100" delay="150" time="400"/>
+          <control type="image">
+            <top>3</top>
+            <width>6</width>
+            <height>28</height>
+            <radius>3</radius>
+            <color>accent</color>
+          </control>
+          <control type="label">
+            <left>20</left>
+            <width>800</width>
+            <height>34</height>
+            <aligny>center</aligny>
+            <font>smallbold</font>
+            <textcolor>soft</textcolor>
+            <label>$VAR[FilmKind]</label>
+          </control>
+        </control>
+        <control type="image">
+          <width>640</width>
+          <height>165</height>
+          <texture>$INFO[Page.Art(clearlogo)]</texture>
+          <aspectratio>keep</aspectratio>
+          <align>left</align>
+          <aligny>bottom</aligny>
+          <fadetime>300</fadetime>
+          <visible>!String.IsEmpty(Page.Art(clearlogo))</visible>
+          <animation type="WindowOpen">
+            <effect type="fade" start="0" end="100" delay="150" time="450"/>
+            <effect type="zoom" start="88" end="100" center="90,800" delay="150" time="650" tween="cubic" easing="out"/>
+          </animation>
+        </control>
+        <control type="textbox">
+          <width>1000</width>
+          <maxlines>2</maxlines>
+          <font>hero</font>
+          <linespacing>-4</linespacing>
+          <textcolor>text</textcolor>
+          <label>$INFO[Page.Title]</label>
+          <visible>String.IsEmpty(Page.Art(clearlogo)) + Page.IsLoaded</visible>
+        </control>
+        <control type="group">
+          <height>6</height>
+        </control>
+        <control type="textbox">
+          <width>900</width>
+          <maxlines>3</maxlines>
+          <label>$INFO[Page.Plot]</label>
+          <visible>!String.IsEmpty(Page.Plot)</visible>
+          <animation type="WindowOpen">
+            <effect type="fade" start="0" end="100" delay="350" time="400"/>
+            <effect type="slide" start="0,26" end="0,0" delay="350" time="450" tween="cubic" easing="out"/>
+          </animation>
+        </control>
+        <control type="group">
+          <height>2</height>
+        </control>
+        <control type="group">
+          <width>1400</width>
+          <height>40</height>
+          <animation type="WindowOpen">
+            <effect type="fade" start="0" end="100" delay="470" time="400"/>
+            <effect type="slide" start="0,26" end="0,0" delay="470" time="450" tween="cubic" easing="out"/>
+          </animation>
+          <include content="FilmFacts"/>
+        </control>
+      </control>
+
+      <!-- Only the logo, smaller, while a trailer plays. -->
+      <control type="group">
+        <visible>Page.IsTrailerPlaying + Control.HasFocus(301)</visible>
+        <animation type="Visible">
+          <effect type="fade" start="0" end="100" delay="1800" time="500"/>
+          <effect type="slide" start="0,-60" end="0,0" delay="1800" time="600" tween="cubic" easing="out"/>
+        </animation>
+        <animation type="Hidden" effect="fade" start="100" end="0" time="200"/>
+        <control type="image">
+          <left>90</left>
+          <top>760</top>
+          <width>400</width>
+          <height>120</height>
+          <texture>$INFO[Page.Art(clearlogo)]</texture>
+          <aspectratio>keep</aspectratio>
+          <align>left</align>
+          <aligny>bottom</aligny>
+        </control>
+        <control type="label">
+          <left>90</left>
+          <top>828</top>
+          <width>1200</width>
+          <height>52</height>
+          <aligny>center</aligny>
+          <font>headline</font>
+          <label>$INFO[Page.Title]</label>
+          <visible>String.IsEmpty(Page.Art(clearlogo))</visible>
+        </control>
+      </control>
+
+      <control type="group">
+        <animation type="WindowOpen">
+          <effect type="fade" start="0" end="100" delay="590" time="400"/>
+          <effect type="slide" start="0,26" end="0,0" delay="590" time="450" tween="cubic" easing="out"/>
+        </animation>
+        <control type="grouplist" id="300">
+          <left>90</left>
+          <top>912</top>
+          <width>1400</width>
+          <height>126</height>
+          <orientation>horizontal</orientation>
+          <itemgap>14</itemgap>
+          <onup>noop</onup>
+          <onleft>noop</onleft>
+          <onright>noop</onright>
+          <!-- Where Down leads: episodes, else the cast, else titles like this one. -->
+          <ondown condition="String.IsEmpty(Window.Property(play)) + Page.IsSeries + !String.IsEmpty(Container(501).ListItem.EpisodeTitle) + String.Contains(Page.PlayLabel,Container(501).ListItem.EpisodeTitle)">SetProperty(play,S$INFO[Container(501).ListItem.SeasonNumber] E$INFO[Container(501).ListItem.EpisodeNumber])</ondown>
+          <ondown condition="Page.IsSeries + Integer.IsGreater(Container(500).NumItems,0) + Integer.IsGreater(Container(501).NumItems,0)">SetFocus(501)</ondown>
+          <ondown condition="Page.IsSeries + Integer.IsGreater(Container(500).NumItems,0) + !Integer.IsGreater(Container(501).NumItems,0)">SetFocus(500)</ondown>
+          <ondown condition="![Page.IsSeries + Integer.IsGreater(Container(500).NumItems,0)] + Integer.IsGreater(Container(502).NumItems,0)">SetFocus(502)</ondown>
+          <ondown condition="![Page.IsSeries + Integer.IsGreater(Container(500).NumItems,0)] + !Integer.IsGreater(Container(502).NumItems,0) + Integer.IsGreater(Container(503).NumItems,0)">SetFocus(503)</ondown>
+          <control type="button" id="301">
+            <width>auto</width>
+            <height>76</height>
+            <radius>14</radius>
+            <textoffsetx>40</textoffsetx>
+            <icon size="32" gap="16">play</icon>
+            <font>button</font>
+            <color>fill</color>
+            <focuscolor>focus</focuscolor>
+            <textcolor>text</textcolor>
+            <focusedcolor>onfocus</focusedcolor>
+            <label>$VAR[PlayName]</label>
+            <onfocus>ClearProperty(part)</onfocus>
+            <onfocus>Skin.SetString(from,top)</onfocus>
+            <!-- For the pause in the player: the film, or the episode the list below stands on, which is the one that plays. -->
+            <onclick condition="!Page.IsSeries">Skin.SetString(playid,$INFO[Page.Id])</onclick>
+            <onclick condition="!Page.IsSeries">Skin.SetString(playplot,$INFO[Page.Plot])</onclick>
+            <onclick condition="!Page.IsSeries">Skin.SetString(playcode,$INFO[Page.SeasonNumber,S]$INFO[Page.EpisodeNumber, E])</onclick>
+            <onclick condition="Page.IsSeries">Skin.SetString(playid,$INFO[Container(501).ListItem.Id])</onclick>
+            <onclick condition="Page.IsSeries">Skin.SetString(playplot,$INFO[Container(501).ListItem.Plot])</onclick>
+            <onclick condition="Page.IsSeries">Skin.SetString(playcode,$INFO[Container(501).ListItem.SeasonNumber,S]$INFO[Container(501).ListItem.EpisodeNumber, E])</onclick>
+            <onclick>Play</onclick>
+          </control>
+          <include content="FilmIcon">
+            <param name="id" value="303"/>
+            <param name="icon" value="film"/>
+            <param name="name" value="$LOCALIZE[playtrailer]"/>
+            <param name="shown" value="Page.HasTrailer"/>
+            <onclick>Trailer</onclick>
+          </include>
+          <include content="FilmIcon">
+            <param name="id" value="304"/>
+            <param name="icon" value="$VAR[FavoriteIcon]"/>
+            <param name="name" value="$VAR[FavoriteLabel]"/>
+            <param name="shown" value="Page.IsLoaded"/>
+            <onclick>ToggleFavorite</onclick>
+          </include>
+          <include content="FilmIcon">
+            <param name="id" value="305"/>
+            <param name="icon" value="eye"/>
+            <param name="name" value="$VAR[WatchedLabel]"/>
+            <param name="shown" value="Page.IsLoaded"/>
+            <onclick>ToggleWatched</onclick>
+          </include>
+          <include content="FilmIcon">
+            <param name="id" value="308"/>
+            <param name="icon" value="info"/>
+            <param name="name" value="$LOCALIZE[plotinfo]"/>
+            <param name="shown" value="Page.IsLoaded"/>
+            <onclick>About</onclick>
+          </include>
+        </control>
+        <!-- How far you are, in red. -->
+        <control type="progress">
+          <left>90</left>
+          <top>1000</top>
+          <width>300</width>
+          <height>6</height>
+          <radius>3</radius>
+          <color>accent</color>
+          <trackcolor>track</trackcolor>
+          <info>Page.PercentPlayed</info>
+          <visible>!String.IsEmpty(Page.PercentPlayed)</visible>
+        </control>
+        <control type="label">
+          <left>90</left>
+          <top>1012</top>
+          <width>560</width>
+          <height>32</height>
+          <aligny>center</aligny>
+          <font>small</font>
+          <textcolor>soft</textcolor>
+          <label>$INFO[Page.PlayNote]</label>
+          <visible>Control.HasFocus(301)</visible>
+          <animation type="Visible" effect="fade" start="0" end="100" time="180"/>
+        </control>
+      </control>
+
+      <control type="group">
+        <left>660</left>
+        <top>1010</top>
+        <width>600</width>
+        <height>62</height>
+        <visible>Integer.IsGreater(Container(501).NumItems,0) | Integer.IsGreater(Container(503).NumItems,0) | Integer.IsGreater(Container(502).NumItems,0)</visible>
+        <animation type="WindowOpen" effect="fade" start="0" end="100" delay="1500" time="500"/>
+        <animation type="Conditional" condition="Page.IsTrailerPlaying + Control.HasFocus(301)" effect="fade" start="100" end="0" delay="1500" time="400"/>
+        <control type="label">
+          <width>600</width>
+          <height>30</height>
+          <align>center</align>
+          <aligny>center</aligny>
+          <font>smallbold</font>
+          <textcolor>soft</textcolor>
+          <label>$LOCALIZE[more]</label>
+        </control>
+        <control type="icon">
+          <left>287</left>
+          <top>32</top>
+          <width>26</width>
+          <height>26</height>
+          <icon size="26">down</icon>
+          <color>soft</color>
+        </control>
+      </control>
+    </control>
+
+    <!-- The lower part. -->
+    <control type="group">
+      <animation type="Conditional" condition="!String.IsEqual(Window.Property(part),more)" effect="fade" start="100" end="0" time="160"/>
+      <animation type="Conditional" condition="!String.IsEqual(Window.Property(part),more)" effect="slide" start="0,0" end="0,420" time="400" tween="quadratic" easing="out"/>
+      <!-- Episodes and cast fill the screen, cast and similar titles too: the page moves once for a show and never for a film. -->
+      <control type="grouplist" id="1">
+        <top>62</top>
+        <width>1920</width>
+        <height>1018</height>
+        <orientation>vertical</orientation>
+        <focusposition>0</focusposition>
+        <scrolltime>450</scrolltime>
+
+        <!-- A show: its seasons and their episodes. (Not hidden by the number of episodes: while another season loads there are none.) -->
+        <control type="group" id="510">
+          <width>1920</width>
+          <height>590</height>
+          <onback>ClearProperty(part)</onback>
+          <onback>SetFocus(300)</onback>
+          <visible>Page.IsSeries + Integer.IsGreater(Container(500).NumItems,0)</visible>
+          <!-- Seven whole ones, the chosen one in the middle when there are more. -->
+          <control type="list" id="500">
+            <left>90</left>
+            <width>1372</width>
+            <height>56</height>
+            <content>details.seasons</content>
+            <focusposition>588</focusposition>
+            <scrolltime>200</scrolltime>
+            <onfocus>SetProperty(part,more)</onfocus>
+            <onleft>noop</onleft>
+            <onright>noop</onright>
+            <onup>ClearProperty(part)</onup>
+            <onup>SetFocus(300)</onup>
+            <ondown>SetFocus(501)</ondown>
+            <onclick>SetFocus(501)</onclick>
+            <itemlayout width="196" height="56">
+              <control type="image">
+                <width>184</width>
+                <height>56</height>
+                <radius>28</radius>
+                <color>menufocus</color>
+                <visible>ListItem.IsSelected + !ListItem.HasFocus</visible>
+              </control>
+              <control type="image">
+                <width>184</width>
+                <height>56</height>
+                <radius>28</radius>
+                <color>focus</color>
+                <visible>ListItem.HasFocus</visible>
+              </control>
+              <control type="label">
+                <width>184</width>
+                <height>56</height>
+                <align>center</align>
+                <aligny>center</aligny>
+                <font>bodybold</font>
+                <textcolor>menutext</textcolor>
+                <focusedcolor>onfocus</focusedcolor>
+                <label>$INFO[ListItem.Label]</label>
+              </control>
+            </itemlayout>
+          </control>
+          <control type="list" id="501">
+            <onclick>Skin.SetString(playid,$INFO[ListItem.Id])</onclick>
+            <onclick>Skin.SetString(playplot,$INFO[ListItem.Plot])</onclick>
+            <onclick>Skin.SetString(playcode,$INFO[ListItem.SeasonNumber,S]$INFO[ListItem.EpisodeNumber, E])</onclick>
+            <onclick>Select</onclick>
+            <onfocus condition="!String.IsEmpty(Skin.String(holdat))">Skin.Reset(holdat)</onfocus>
+            <left>82</left>
+            <top>64</top>
+            <width>1760</width>
+            <height>470</height>
+            <content>details.episodes</content>
+            <focusposition>0</focusposition>
+            <padding start="0" end="1320"/>
+            <scrolltime>280</scrolltime>
+            <onfocus>SetProperty(part,more)</onfocus>
+            <onfocus>Skin.SetString(from,more)</onfocus>
+            <onleft>noop</onleft>
+            <onright>noop</onright>
+            <onup>SetFocus(500)</onup>
+            <ondown condition="Integer.IsGreater(Container(502).NumItems,0)">SetFocus(502)</ondown>
+            <ondown condition="!Integer.IsGreater(Container(502).NumItems,0) + Integer.IsGreater(Container(503).NumItems,0)">SetFocus(503)</ondown>
+            <ondown condition="!Integer.IsGreater(Container(502).NumItems,0) + !Integer.IsGreater(Container(503).NumItems,0)">noop</ondown>
+            <itemlayout width="440" height="470">
+              <control type="group">
+                <left>8</left>
+                <top>8</top>
+                <width>420</width>
+                <height>236</height>
+                <control type="image">
+                  <radius>14</radius>
+                  <color>card</color>
+                  <texture>$INFO[ListItem.Art(thumb)]</texture>
+                  <aspectratio>scale</aspectratio>
+                  <fadetime>200</fadetime>
+                </control>
+                <include content="CardProgress"><param name="width" value="392"/><param name="top" value="219"/></include>
+                <include content="SeenSign"><param name="left" value="372"/></include>
+                <include content="Sweep"><param name="width" value="420"/><param name="height" value="236"/><param name="light" value="380"/><param name="time" value="560"/></include>
+                <control type="image">
+                  <left>-7</left>
+                  <top>-7</top>
+                  <width>434</width>
+                  <height>250</height>
+                  <radius>20</radius>
+                  <border size="4">focus</border>
+                  <visible>ListItem.HasFocus</visible>
+                </control>
+              </control>
+              <!-- The words of the others step back. -->
+              <control type="group">
+                <left>8</left>
+                <top>258</top>
+                <width>420</width>
+                <height>200</height>
+                <animation type="Conditional" condition="Container(501).HasFocus + !ListItem.IsSelected" effect="fade" start="100" end="55" time="200"/>
+                <control type="label">
+                  <width>420</width>
+                  <height>38</height>
+                  <aligny>center</aligny>
+                  <font>bodybold</font>
+                  <scroll>true</scroll>
+                  <label>$INFO[ListItem.EpisodeNumber,,. ]$VAR[EpisodeName]</label>
+                </control>
+                <control type="textbox">
+                  <top>42</top>
+                  <width>410</width>
+                  <maxlines>3</maxlines>
+                  <font>info</font>
+                  <textcolor>grey</textcolor>
+                  <label>$INFO[ListItem.Plot]</label>
+                </control>
+              </control>
+            </itemlayout>
+          </control>
+        </control>
+
+        <!-- Who plays in it. OK opens the page of the actor. -->
+        <control type="group" id="520">
+          <width>1920</width>
+          <height>428</height>
+          <onback>ClearProperty(part)</onback>
+          <onback>SetFocus(300)</onback>
+          <visible>Integer.IsGreater(Container(502).NumItems,0)</visible>
+          <control type="label">
+            <left>90</left>
+            <width>1300</width>
+            <height>42</height>
+            <aligny>center</aligny>
+            <font>heading</font>
+            <label>$LOCALIZE[cast]</label>
+          </control>
+          <control type="list" id="502">
+            <onfocus condition="!String.IsEmpty(Skin.String(holdat))">Skin.Reset(holdat)</onfocus>
+            <left>82</left>
+            <top>52</top>
+            <width>1755</width>
+            <height>340</height>
+            <content>details.cast</content>
+            <focusposition>0</focusposition>
+            <padding start="0" end="1569"/>
+            <scrolltime>280</scrolltime>
+            <onfocus>SetProperty(part,more)</onfocus>
+            <onleft>noop</onleft>
+            <onright>noop</onright>
+            <onup condition="Page.IsSeries + Integer.IsGreater(Container(500).NumItems,0) + Integer.IsGreater(Container(501).NumItems,0)">SetFocus(501)</onup>
+            <onup condition="Page.IsSeries + Integer.IsGreater(Container(500).NumItems,0) + !Integer.IsGreater(Container(501).NumItems,0)">SetFocus(500)</onup>
+            <onup condition="![Page.IsSeries + Integer.IsGreater(Container(500).NumItems,0)]">ClearProperty(part)</onup>
+            <onup condition="![Page.IsSeries + Integer.IsGreater(Container(500).NumItems,0)]">SetFocus(300)</onup>
+            <ondown condition="Integer.IsGreater(Container(503).NumItems,0)">SetFocus(503)</ondown>
+            <ondown condition="!Integer.IsGreater(Container(503).NumItems,0)">noop</ondown>
+            <itemlayout width="195" height="340">
+              <control type="group">
+                <left>8</left>
+                <top>8</top>
+                <width>180</width>
+                <height>240</height>
+                <control type="image">
+                  <radius>14</radius>
+                  <color>card</color>
+                  <texture>$INFO[ListItem.Art(thumb)]</texture>
+                  <aspectratio>scale</aspectratio>
+                  <fadetime>200</fadetime>
+                </control>
+                <control type="icon">
+                  <left>58</left>
+                  <top>88</top>
+                  <width>64</width>
+                  <height>64</height>
+                  <icon size="64">user</icon>
+                  <color>dim</color>
+                  <visible>String.IsEmpty(ListItem.Art(thumb))</visible>
+                </control>
+                <include content="Sweep"><param name="width" value="180"/><param name="height" value="240"/><param name="light" value="300"/></include>
+                <control type="image">
+                  <left>-7</left>
+                  <top>-7</top>
+                  <width>194</width>
+                  <height>254</height>
+                  <radius>20</radius>
+                  <border size="4">focus</border>
+                  <visible>ListItem.HasFocus</visible>
+                </control>
+              </control>
+              <control type="label">
+                <left>8</left>
+                <top>260</top>
+                <width>180</width>
+                <height>34</height>
+                <aligny>center</aligny>
+                <font>smallbold</font>
+                <scroll>true</scroll>
+                <label>$INFO[ListItem.Title]</label>
+              </control>
+              <control type="label">
+                <left>8</left>
+                <top>292</top>
+                <width>180</width>
+                <height>32</height>
+                <aligny>center</aligny>
+                <font>small</font>
+                <textcolor>grey</textcolor>
+                <label>$INFO[ListItem.Subtitle]</label>
+              </control>
+            </itemlayout>
+          </control>
+        </control>
+
+        <!-- Titles like this one. The one you're on opens, like on the home page. -->
+        <control type="group" id="530">
+          <width>1920</width>
+          <height>590</height>
+          <onback>ClearProperty(part)</onback>
+          <onback>SetFocus(300)</onback>
+          <visible>Integer.IsGreater(Container(503).NumItems,0)</visible>
+          <control type="label">
+            <left>90</left>
+            <width>1300</width>
+            <height>42</height>
+            <aligny>center</aligny>
+            <font>heading</font>
+            <label>$LOCALIZE[More Like This]</label>
+          </control>
+          <control type="list" id="503">
+            <onfocus condition="!String.IsEqual(Skin.String(holdat),card)">Skin.SetString(holdat,card)</onfocus>
+            <left>82</left>
+            <top>52</top>
+            <width>1760</width>
+            <height>316</height>
+            <content>details.similar</content>
+            <focusposition>0</focusposition>
+            <padding start="0" end="1100"/>
+            <scrolltime>280</scrolltime>
+            <onfocus>SetProperty(part,more)</onfocus>
+            <onleft>noop</onleft>
+            <onright>noop</onright>
+            <onup condition="Integer.IsGreater(Container(502).NumItems,0)">SetFocus(502)</onup>
+            <onup condition="!Integer.IsGreater(Container(502).NumItems,0) + Page.IsSeries + Integer.IsGreater(Container(500).NumItems,0)">SetFocus(501)</onup>
+            <onup condition="!Integer.IsGreater(Container(502).NumItems,0) + ![Page.IsSeries + Integer.IsGreater(Container(500).NumItems,0)]">ClearProperty(part)</onup>
+            <onup condition="!Integer.IsGreater(Container(502).NumItems,0) + ![Page.IsSeries + Integer.IsGreater(Container(500).NumItems,0)]">SetFocus(300)</onup>
+            <ondown>noop</ondown>
+            <itemlayout width="220" height="316">
+              <include content="RowPoster"/>
+            </itemlayout>
+            <focusedlayout width="660" height="316" condition="Container(503).HasFocus">
+              <include content="BehindCard"/>
+            </focusedlayout>
+            <focusedlayout width="220" height="316">
+              <include content="RowPoster"/>
+            </focusedlayout>
+          </control>
+          <include content="OpenCardAt"><param name="id" value="503"/><param name="top" value="60"/><param name="open" value="Container(503).HasFocus"/><param name="framed" value="Container(503).HasFocus"/></include>
+          <include content="RowWords"><param name="top" value="386"/><param name="of" value="Container(503)"/><param name="shown" value="Container(503).HasFocus"/></include>
+        </control>
+
+        <!-- A show without a cast: room to scroll, so that its episodes aren't cut off. -->
+        <control type="group">
+          <width>1920</width>
+          <height>428</height>
+          <visible>Page.IsSeries + !Integer.IsGreater(Container(502).NumItems,0)</visible>
+        </control>
+      </control>
+    </control>
+
+    <!-- What this is, always at the top right of the lower part. -->
+    <control type="group">
+      <visible>String.IsEqual(Window.Property(part),more)</visible>
+      <animation type="Visible">
+        <effect type="fade" start="0" end="100" delay="200" time="300"/>
+        <effect type="slide" start="0,-40" end="0,0" delay="200" time="400" tween="cubic" easing="out"/>
+      </animation>
+      <animation type="Hidden" effect="fade" start="100" end="0" time="120"/>
+      <control type="image">
+        <left>1470</left>
+        <top>52</top>
+        <width>360</width>
+        <height>60</height>
+        <texture>$INFO[Page.Art(clearlogo)]</texture>
+        <aspectratio>keep</aspectratio>
+        <align>right</align>
+        <aligny>center</aligny>
+      </control>
+      <control type="label">
+        <left>1230</left>
+        <top>62</top>
+        <width>600</width>
+        <height>42</height>
+        <align>right</align>
+        <aligny>center</aligny>
+        <font>heading</font>
+        <textcolor>soft</textcolor>
+        <label>$INFO[Page.Title]</label>
+        <visible>String.IsEmpty(Page.Art(clearlogo))</visible>
+      </control>
+    </control>
+  </controls>
+</window>

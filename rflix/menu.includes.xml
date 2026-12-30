@@ -1,0 +1,118 @@
+<includes>
+  <!-- The sign for each entry of the hold menu. RealFin says nothing about an entry but its words, so it goes by them. -->
+  <variable name="MenuSign">
+    <value condition="String.IsEqual(ListItem.Label,Window.Property(play))">play</value>
+    <value condition="String.IsEqual(ListItem.Label,Window.Property(resume))">play</value>
+    <value condition="String.IsEqual(ListItem.Label,Window.Property(version))">menu</value>
+    <value condition="String.IsEqual(ListItem.Label,Window.Property(details))">info</value>
+    <value condition="String.IsEqual(ListItem.Label,Window.Property(random))">shuffle</value>
+    <value condition="String.IsEqual(ListItem.Label,Window.Property(series))">tv</value>
+    <value condition="String.IsEqual(ListItem.Label,Window.Property(seen))">eye</value>
+    <value condition="String.IsEqual(ListItem.Label,Window.Property(unseen))">eye</value>
+    <value condition="String.IsEqual(ListItem.Label,Window.Property(seenall))">eye</value>
+    <value condition="String.IsEqual(ListItem.Label,Window.Property(unseenall))">eye</value>
+    <value condition="String.IsEqual(ListItem.Label,Window.Property(upto))">check</value>
+    <value condition="String.IsEqual(ListItem.Label,Window.Property(drop))">minus</value>
+    <value condition="String.IsEqual(ListItem.Label,Window.Property(add))">plus</value>
+    <value condition="String.IsEqual(ListItem.Label,Window.Property(listed))">check</value>
+    <value condition="String.IsEqual(ListItem.Label,Window.Property(fav))">heart</value>
+    <value condition="String.IsEqual(ListItem.Label,Window.Property(unfav))">heartfilled</value>
+    <value condition="String.IsEqual(ListItem.Label,Window.Property(uncw))">close</value>
+    <value>dot</value>
+  </variable>
+
+  <!-- The theme says "My List" everywhere, RealFin says "Watchlist" here. -->
+  <variable name="MenuWords">
+    <value condition="String.IsEqual(ListItem.Label,Window.Property(add))">$LOCALIZE[addtolist]</value>
+    <value condition="String.IsEqual(ListItem.Label,Window.Property(listed))">$LOCALIZE[removefromlist]</value>
+    <value>$INFO[ListItem.Label]</value>
+  </variable>
+
+  <!-- One entry. A thin line stands before what changes something, like in RealFin's own menu. -->
+  <include name="MenuEntry">
+    <definition>
+      <control type="image">
+        <left>20</left>
+        <width>456</width>
+        <height>2</height>
+        <color>menuline</color>
+        <visible>!ListItem.HasFocus + [String.IsEqual(ListItem.Label,Window.Property(seen)) | String.IsEqual(ListItem.Label,Window.Property(unseen)) | String.IsEqual(ListItem.Label,Window.Property(seenall)) | String.IsEqual(ListItem.Label,Window.Property(unseenall)) | String.IsEqual(ListItem.Label,Window.Property(uncw))]</visible>
+      </control>
+      <control type="image">
+        <top>2</top>
+        <height>50</height>
+        <radius>11</radius>
+        <color>focus</color>
+        <visible>ListItem.HasFocus</visible>
+      </control>
+      <control type="icon">
+        <left>20</left>
+        <width>28</width>
+        <height>54</height>
+        <icon size="28">$VAR[MenuSign]</icon>
+        <color>text</color>
+        <visible>String.IsEmpty(ListItem.Art(thumb)) + !ListItem.HasFocus + !ListItem.IsDanger</visible>
+      </control>
+      <control type="icon">
+        <left>20</left>
+        <width>28</width>
+        <height>54</height>
+        <icon size="28">$VAR[MenuSign]</icon>
+        <color>onfocus</color>
+        <visible>String.IsEmpty(ListItem.Art(thumb)) + ListItem.HasFocus + !ListItem.IsDanger</visible>
+      </control>
+      <control type="icon">
+        <left>20</left>
+        <width>28</width>
+        <height>54</height>
+        <icon size="28">$VAR[MenuSign]</icon>
+        <color>danger</color>
+        <visible>String.IsEmpty(ListItem.Art(thumb)) + !ListItem.HasFocus + ListItem.IsDanger</visible>
+      </control>
+      <control type="icon">
+        <left>20</left>
+        <width>28</width>
+        <height>54</height>
+        <icon size="28">$VAR[MenuSign]</icon>
+        <color>dangerfocus</color>
+        <visible>String.IsEmpty(ListItem.Art(thumb)) + ListItem.HasFocus + ListItem.IsDanger</visible>
+      </control>
+      <!-- A choice of an add-on can have a picture of its own. -->
+      <control type="image">
+        <left>12</left>
+        <top>5</top>
+        <width>44</width>
+        <height>44</height>
+        <radius>8</radius>
+        <color>card</color>
+        <texture>$INFO[ListItem.Art(thumb)]</texture>
+        <aspectratio>scale</aspectratio>
+        <visible>!String.IsEmpty(ListItem.Art(thumb))</visible>
+      </control>
+      <control type="label">
+        <left>66</left>
+        <right>16</right>
+        <height>54</height>
+        <aligny>center</aligny>
+        <font>info</font>
+        <textcolor>soft</textcolor>
+        <focusedcolor>onfocus</focusedcolor>
+        <scroll>true</scroll>
+        <label>$VAR[MenuWords]</label>
+        <visible>!ListItem.IsDanger</visible>
+      </control>
+      <control type="label">
+        <left>66</left>
+        <right>16</right>
+        <height>54</height>
+        <aligny>center</aligny>
+        <font>info</font>
+        <textcolor>danger</textcolor>
+        <focusedcolor>dangerfocus</focusedcolor>
+        <scroll>true</scroll>
+        <label>$VAR[MenuWords]</label>
+        <visible>ListItem.IsDanger</visible>
+      </control>
+    </definition>
+  </include>
+</includes>

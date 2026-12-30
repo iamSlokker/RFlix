@@ -1,0 +1,104 @@
+<includes>
+  <constant name="Edge">138</constant>
+
+  <default type="label">
+    <font>body</font>
+    <textcolor>text</textcolor>
+  </default>
+  <default type="textbox">
+    <font>plot</font>
+    <textcolor>soft</textcolor>
+    <linespacing>4</linespacing>
+  </default>
+
+  <variable name="FavoriteLabel">
+    <value condition="Page.IsFavorite">$LOCALIZE[removefromlist]</value>
+    <value>$LOCALIZE[addtolist]</value>
+  </variable>
+  <variable name="FavoriteIcon">
+    <value condition="Page.IsFavorite">check</value>
+    <value>plus</value>
+  </variable>
+  <variable name="WatchedLabel">
+    <value condition="Page.IsWatched">$LOCALIZE[Mark as Unwatched]</value>
+    <value>$LOCALIZE[Mark as Watched]</value>
+  </variable>
+  <variable name="ServerIsFor">
+    <value condition="Container(50).ListItem.IsChecked">$LOCALIZE[metadataserver]</value>
+    <value>$LOCALIZE[streamserver]</value>
+  </variable>
+  <variable name="RemoveServerLabel">
+    <value condition="Page.IsConfirming">$LOCALIZE[Press again to remove]</value>
+    <value>$LOCALIZE[removeserver]</value>
+  </variable>
+  <variable name="RemoveServerIcon">
+    <value condition="Page.IsConfirming">warning</value>
+    <value>close</value>
+  </variable>
+
+  <include name="Facts">
+    <param name="of"/>
+    <definition>
+      <control type="grouplist">
+        <width>1000</width>
+        <height>36</height>
+        <orientation>horizontal</orientation>
+        <itemgap>15</itemgap>
+        <control type="label">
+          <height>36</height>
+          <width>auto</width>
+          <aligny>center</aligny>
+          <font>smallbold</font>
+          <textcolor>match</textcolor>
+          <label>$INFO[$PARAM[of].Match]$LOCALIZE[match]</label>
+          <visible>!String.IsEmpty($PARAM[of].Match)</visible>
+        </control>
+        <control type="label">
+          <height>36</height>
+          <width>auto</width>
+          <aligny>center</aligny>
+          <font>info</font>
+          <textcolor>grey</textcolor>
+          <label>$INFO[$PARAM[of].Year]</label>
+          <visible>!String.IsEmpty($PARAM[of].Year)</visible>
+        </control>
+        <control type="grouplist">
+          <width>auto</width>
+          <height>36</height>
+          <radius>4</radius>
+          <color>age</color>
+          <orientation>horizontal</orientation>
+          <padding start="10" end="10"/>
+          <visible>!String.IsEmpty($PARAM[of].AgeRating)</visible>
+          <control type="label">
+            <height>36</height>
+            <width>auto</width>
+            <aligny>center</aligny>
+            <font>smallbold</font>
+            <textcolor>soft</textcolor>
+            <label>$INFO[$PARAM[of].AgeRating]</label>
+          </control>
+        </control>
+        <control type="label">
+          <height>36</height>
+          <width>auto</width>
+          <aligny>center</aligny>
+          <font>info</font>
+          <textcolor>grey</textcolor>
+          <label>$INFO[$PARAM[of].Length]</label>
+          <visible>!String.IsEmpty($PARAM[of].Length)</visible>
+        </control>
+        <control type="label">
+          <height>36</height>
+          <width>auto</width>
+          <aligny>center</aligny>
+          <font>info</font>
+          <textcolor>grey</textcolor>
+          <label>$INFO[$PARAM[of].Meta]</label>
+          <visible>String.IsEmpty($PARAM[of].Year) + String.IsEmpty($PARAM[of].Length) + !String.IsEmpty($PARAM[of].Meta)</visible>
+        </control>
+      </control>
+    </definition>
+  </include>
+
+</includes>

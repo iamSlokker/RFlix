@@ -1,0 +1,336 @@
+<window name="person">
+  <defaultcontrol>200</defaultcontrol>
+  <onload>ClearProperty(bio)</onload>
+  <!-- Where the hold menu stands depends on the row you are in (holdat). This page changes that, so it puts it back when you leave. -->
+  <onload>Skin.SetString(holdwas2,$INFO[Skin.String(holdwas)])</onload>
+  <onload>Skin.SetString(holdwas,$INFO[Skin.String(holdat)])</onload>
+  <onload>Skin.Reset(holdat)</onload>
+  <onback>Skin.SetString(holdat,$INFO[Skin.String(holdwas)])</onback>
+  <onback>Skin.SetString(holdwas,$INFO[Skin.String(holdwas2)])</onback>
+  <onback>Back</onback>
+
+  <!-- The page takes the colours of the title you're on, like everywhere in this theme. -->
+  <background>
+    <control type="image">
+      <color>background</color>
+      <texture>$VAR[PersonColours]</texture>
+      <aspectratio>scale</aspectratio>
+      <blur>90</blur>
+      <fadetime wait="300">500</fadetime>
+    </control>
+    <control type="gradient">
+      <direction>down</direction>
+      <from>washtop</from>
+      <to>washbottom</to>
+    </control>
+  </background>
+
+  <controls>
+    <!-- Holds the focus while there is nothing to show yet. -->
+    <control type="button" id="99">
+      <width>4</width>
+      <height>4</height>
+      <color>none</color>
+      <focuscolor>none</focuscolor>
+      <visible>Integer.IsEqual(Container(51).NumItems,0) + Integer.IsEqual(Container(52).NumItems,0)</visible>
+      <onup condition="!String.IsEmpty(Page.Plot)">SetFocus(300)</onup>
+      <ondown>noop</ondown>
+      <onleft>noop</onleft>
+      <onright>noop</onright>
+    </control>
+
+    <!-- Who it is. It makes room when you go down to the shows. -->
+    <control type="group">
+      <animation type="Conditional" condition="Control.HasFocus(52) + Integer.IsGreater(Container(51).NumItems,0)" effect="fade" start="100" end="0" time="160"/>
+      <animation type="Conditional" condition="Control.HasFocus(52) + Integer.IsGreater(Container(51).NumItems,0)" effect="slide" start="0,0" end="0,-260" time="350" tween="quadratic" easing="out"/>
+      <control type="group">
+        <left>90</left>
+        <top>62</top>
+        <width>240</width>
+        <height>320</height>
+        <animation type="WindowOpen">
+          <effect type="fade" start="0" end="100" delay="100" time="400"/>
+          <effect type="zoom" start="85" end="100" center="210,222" delay="100" time="550" tween="cubic" easing="out"/>
+        </animation>
+        <control type="image">
+          <radius>22</radius>
+          <color>card</color>
+          <texture>$INFO[Page.Art(thumb)]</texture>
+          <aspectratio>scale</aspectratio>
+          <fadetime>250</fadetime>
+        </control>
+        <control type="icon">
+          <left>80</left>
+          <top>120</top>
+          <width>80</width>
+          <height>80</height>
+          <icon size="80">user</icon>
+          <color>dim</color>
+          <visible>String.IsEmpty(Page.Art(thumb))</visible>
+        </control>
+      </control>
+      <control type="group">
+        <animation type="WindowOpen">
+          <effect type="fade" start="0" end="100" delay="250" time="400"/>
+          <effect type="slide" start="0,26" end="0,0" delay="250" time="450" tween="cubic" easing="out"/>
+        </animation>
+        <control type="image">
+          <left>370</left>
+          <top>73</top>
+          <width>6</width>
+          <height>28</height>
+          <radius>3</radius>
+          <color>accent</color>
+          <visible>!String.IsEmpty(Page.Subtitle)</visible>
+        </control>
+        <control type="label">
+          <left>390</left>
+          <top>70</top>
+          <width>1440</width>
+          <height>34</height>
+          <aligny>center</aligny>
+          <font>smallbold</font>
+          <textcolor>soft</textcolor>
+          <label>$INFO[Page.Subtitle]</label>
+        </control>
+        <control type="label">
+          <left>367</left>
+          <top>106</top>
+          <width>1460</width>
+          <height>100</height>
+          <aligny>center</aligny>
+          <font>hero</font>
+          <textcolor>text</textcolor>
+          <label>$INFO[Page.Title]</label>
+        </control>
+      </control>
+
+      <!-- The life story: four lines, all of it when you press OK. The first lines stay where they are. -->
+      <control type="group">
+        <visible>!String.IsEmpty(Page.Plot)</visible>
+        <animation type="WindowOpen">
+          <effect type="fade" start="0" end="100" delay="370" time="400"/>
+          <effect type="slide" start="0,26" end="0,0" delay="370" time="450" tween="cubic" easing="out"/>
+        </animation>
+        <control type="button" id="300">
+          <left>346</left>
+          <top>210</top>
+          <width>1508</width>
+          <height>180</height>
+          <radius>18</radius>
+          <color>none</color>
+          <focuscolor>none</focuscolor>
+          <label></label>
+          <onup>noop</onup>
+          <onleft>noop</onleft>
+          <onright>noop</onright>
+          <ondown>SetFocus(200)</ondown>
+          <onclick>SetProperty(bio,1)</onclick>
+          <onclick>SetFocus(301)</onclick>
+        </control>
+        <!-- Has the focus while all of it is open. Every key but Left and Right closes it. -->
+        <control type="button" id="301">
+          <left>346</left>
+          <top>210</top>
+          <width>1508</width>
+          <height>180</height>
+          <radius>18</radius>
+          <color>none</color>
+          <focuscolor>none</focuscolor>
+          <label></label>
+          <onup>ClearProperty(bio)</onup>
+          <onup>SetFocus(300)</onup>
+          <ondown>ClearProperty(bio)</ondown>
+          <ondown>SetFocus(300)</ondown>
+          <onleft>noop</onleft>
+          <onright>noop</onright>
+          <onclick>ClearProperty(bio)</onclick>
+          <onclick>SetFocus(300)</onclick>
+          <onback>ClearProperty(bio)</onback>
+          <onback>SetFocus(300)</onback>
+        </control>
+        <control type="image">
+          <left>346</left>
+          <top>210</top>
+          <width>1508</width>
+          <height>180</height>
+          <radius>18</radius>
+          <color>menufocus</color>
+          <visible>Control.HasFocus(300) + String.IsEmpty(Window.Property(bio))</visible>
+          <animation type="Visible" effect="fade" start="0" end="100" time="180"/>
+          <animation type="Hidden" effect="fade" start="100" end="0" time="180"/>
+        </control>
+        <control type="textbox">
+          <left>370</left>
+          <top>222</top>
+          <width>1460</width>
+          <maxlines>4</maxlines>
+          <label>$INFO[Page.Plot]</label>
+          <visible>String.IsEmpty(Window.Property(bio))</visible>
+        </control>
+        <control type="textbox">
+          <left>370</left>
+          <top>222</top>
+          <width>1460</width>
+          <maxlines>21</maxlines>
+          <label>$INFO[Page.Plot]</label>
+          <visible>!String.IsEmpty(Window.Property(bio))</visible>
+        </control>
+        <control type="label">
+          <left>1030</left>
+          <top>396</top>
+          <width>800</width>
+          <height>34</height>
+          <align>right</align>
+          <aligny>center</aligny>
+          <font>smallbold</font>
+          <textcolor>text</textcolor>
+          <label>$LOCALIZE[readmore]</label>
+          <visible>Control.HasFocus(300) + String.IsEmpty(Window.Property(bio))</visible>
+          <animation type="Visible">
+            <effect type="fade" start="0" end="100" time="180"/>
+            <effect type="slide" start="0,-10" end="0,0" time="180" tween="cubic" easing="out"/>
+          </animation>
+        </control>
+      </control>
+    </control>
+
+    <!-- Films, and shows below them. The one you're on opens, like on the home page. Out of sight instead of hidden, or nothing
+         could go there. -->
+    <control type="group" id="200">
+      <animation type="WindowOpen">
+        <effect type="fade" start="0" end="100" delay="490" time="400"/>
+        <effect type="slide" start="0,26" end="0,0" delay="490" time="450" tween="cubic" easing="out"/>
+      </animation>
+      <animation type="Conditional" condition="!String.IsEmpty(Window.Property(bio))" effect="fade" start="100" end="0" time="180"/>
+      <control type="group">
+        <top>430</top>
+        <width>1920</width>
+        <height>530</height>
+        <visible>Integer.IsGreater(Container(51).NumItems,0)</visible>
+        <animation type="Conditional" condition="Control.HasFocus(52)" effect="slide" start="0,0" end="0,-368" time="400" tween="quadratic" easing="out"/>
+        <animation type="Conditional" condition="Control.HasFocus(52)" effect="fade" start="100" end="55" time="300"/>
+        <control type="label">
+          <left>90</left>
+          <width>1300</width>
+          <height>42</height>
+          <aligny>center</aligny>
+          <font>heading</font>
+          <label>$LOCALIZE[Movies]</label>
+        </control>
+        <control type="list" id="51">
+          <onfocus condition="!String.IsEqual(Skin.String(holdat),card)">Skin.SetString(holdat,card)</onfocus>
+          <left>82</left>
+          <top>52</top>
+          <width>1760</width>
+          <height>316</height>
+          <content>person.movies</content>
+          <focusposition>0</focusposition>
+          <padding start="0" end="1100"/>
+          <scrolltime>280</scrolltime>
+          <onleft>noop</onleft>
+          <onright>noop</onright>
+          <onup condition="!String.IsEmpty(Page.Plot)">SetFocus(300)</onup>
+          <onup condition="String.IsEmpty(Page.Plot)">noop</onup>
+          <ondown condition="Integer.IsGreater(Container(52).NumItems,0)">SetFocus(52)</ondown>
+          <ondown condition="!Integer.IsGreater(Container(52).NumItems,0)">noop</ondown>
+          <itemlayout width="220" height="316">
+            <include content="RowPoster"/>
+          </itemlayout>
+          <focusedlayout width="660" height="316" condition="Container(51).HasFocus">
+            <include content="BehindCard"/>
+          </focusedlayout>
+          <focusedlayout width="220" height="316">
+            <include content="RowPoster"/>
+          </focusedlayout>
+        </control>
+        <include content="OpenCardAt"><param name="id" value="51"/><param name="top" value="60"/><param name="open" value="Container(51).HasFocus"/><param name="framed" value="Container(51).HasFocus"/></include>
+        <include content="RowWords"><param name="top" value="386"/><param name="of" value="Container(51)"/><param name="shown" value="Container(51).HasFocus"/></include>
+      </control>
+
+      <!-- Someone without films has the shows in their place, 40 higher. Out of sight from the start, or they would flash up when
+           the titles come. -->
+      <control type="group">
+        <top>470</top>
+        <width>1920</width>
+        <height>530</height>
+        <visible>Integer.IsGreater(Container(52).NumItems,0)</visible>
+        <animation type="Conditional" condition="!Integer.IsGreater(Container(51).NumItems,0)" effect="slide" start="0,0" end="0,-40" time="0"/>
+        <animation type="Conditional" condition="!Control.HasFocus(52) + [Integer.IsGreater(Container(51).NumItems,0) | Integer.IsEqual(Container(52).NumItems,0)]" effect="fade" start="100" end="0" time="160"/>
+        <animation type="Conditional" condition="!Control.HasFocus(52) + [Integer.IsGreater(Container(51).NumItems,0) | Integer.IsEqual(Container(52).NumItems,0)]" effect="slide" start="0,0" end="0,420" time="400" tween="quadratic" easing="out"/>
+        <control type="label">
+          <left>90</left>
+          <width>1300</width>
+          <height>42</height>
+          <aligny>center</aligny>
+          <font>heading</font>
+          <label>$LOCALIZE[Shows]</label>
+        </control>
+        <control type="list" id="52">
+          <onfocus condition="!String.IsEqual(Skin.String(holdat),card)">Skin.SetString(holdat,card)</onfocus>
+          <left>82</left>
+          <top>52</top>
+          <width>1760</width>
+          <height>316</height>
+          <content>person.shows</content>
+          <focusposition>0</focusposition>
+          <padding start="0" end="1100"/>
+          <scrolltime>280</scrolltime>
+          <onleft>noop</onleft>
+          <onright>noop</onright>
+          <onup condition="Integer.IsGreater(Container(51).NumItems,0)">SetFocus(51)</onup>
+          <onup condition="!Integer.IsGreater(Container(51).NumItems,0) + !String.IsEmpty(Page.Plot)">SetFocus(300)</onup>
+          <onup condition="!Integer.IsGreater(Container(51).NumItems,0) + String.IsEmpty(Page.Plot)">noop</onup>
+          <ondown>noop</ondown>
+          <itemlayout width="220" height="316">
+            <include content="RowPoster"/>
+          </itemlayout>
+          <focusedlayout width="660" height="316" condition="Container(52).HasFocus">
+            <include content="BehindCard"/>
+          </focusedlayout>
+          <focusedlayout width="220" height="316">
+            <include content="RowPoster"/>
+          </focusedlayout>
+        </control>
+        <include content="OpenCardAt"><param name="id" value="52"/><param name="top" value="60"/><param name="open" value="Container(52).HasFocus"/><param name="framed" value="Container(52).HasFocus"/></include>
+        <include content="RowWords"><param name="top" value="386"/><param name="of" value="Container(52)"/><param name="shown" value="Container(52).HasFocus"/></include>
+      </control>
+    </control>
+
+    <!-- What Down leads to. -->
+    <control type="group">
+      <left>660</left>
+      <top>1006</top>
+      <width>600</width>
+      <height>62</height>
+      <visible>Integer.IsGreater(Container(51).NumItems,0) + Integer.IsGreater(Container(52).NumItems,0) + Control.HasFocus(51)</visible>
+      <animation type="Visible" effect="fade" start="0" end="100" delay="500" time="400"/>
+      <animation type="Hidden" effect="fade" start="100" end="0" time="120"/>
+      <control type="label">
+        <width>600</width>
+        <height>30</height>
+        <align>center</align>
+        <aligny>center</aligny>
+        <font>smallbold</font>
+        <textcolor>soft</textcolor>
+        <label>$LOCALIZE[Shows]</label>
+      </control>
+      <control type="icon">
+        <left>287</left>
+        <top>32</top>
+        <width>26</width>
+        <height>26</height>
+        <icon size="26">down</icon>
+        <color>soft</color>
+      </control>
+    </control>
+
+    <control type="spinner">
+      <left>928</left>
+      <top>600</top>
+      <width>64</width>
+      <height>64</height>
+      <visible>Page.IsLoading + Integer.IsEqual(Container(51).NumItems,0) + Integer.IsEqual(Container(52).NumItems,0)</visible>
+    </control>
+  </controls>
+</window>

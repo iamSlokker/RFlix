@@ -1,0 +1,104 @@
+<window name="contextmenu">
+  <defaultcontrol>10</defaultcontrol>
+  <!-- RealFin puts it beside the title: to the right, or to the left where there is no room. -->
+  <position>card</position>
+  <!-- RealFin's own words for the entries, in the language of the app: that is how each one gets its sign (MenuSign). -->
+  <!-- For the pause in the player, if it is started from here. -->
+  <onload>Skin.SetString(playid,$INFO[Page.Id])</onload>
+  <onload>Skin.SetString(playplot,$INFO[Page.Plot])</onload>
+  <onload>Skin.SetString(playcode,$INFO[Page.SeasonNumber,S]$INFO[Page.EpisodeNumber, E])</onload>
+  <onload>SetProperty(play,$LOCALIZE[Play])</onload>
+  <onload>SetProperty(resume,$LOCALIZE[Resume])</onload>
+  <onload>SetProperty(version,$LOCALIZE[Choose a Version])</onload>
+  <onload>SetProperty(details,$LOCALIZE[Details])</onload>
+  <onload>SetProperty(random,$LOCALIZE[Random Episode])</onload>
+  <onload>SetProperty(series,$LOCALIZE[Go to Series])</onload>
+  <onload>SetProperty(seen,$LOCALIZE[Mark as Watched])</onload>
+  <onload>SetProperty(unseen,$LOCALIZE[Mark as Unwatched])</onload>
+  <onload>SetProperty(seenall,$LOCALIZE[Mark Series as Watched])</onload>
+  <onload>SetProperty(unseenall,$LOCALIZE[Mark Series as Unwatched])</onload>
+  <onload>SetProperty(upto,$LOCALIZE[Mark Watched Up to Here])</onload>
+  <onload>SetProperty(drop,$LOCALIZE[Drop Show])</onload>
+  <onload>SetProperty(add,$LOCALIZE[Add to Watchlist])</onload>
+  <onload>SetProperty(listed,$LOCALIZE[Remove from Watchlist])</onload>
+  <onload>SetProperty(fav,$LOCALIZE[Add to Favorites])</onload>
+  <onload>SetProperty(unfav,$LOCALIZE[Remove from Favorites])</onload>
+  <onload>SetProperty(uncw,$LOCALIZE[Remove from Continue Watching])</onload>
+
+  <background>
+    <control type="image">
+      <color>veil</color>
+      <animation type="WindowOpen" effect="fade" start="0" end="100" time="160"/>
+    </control>
+  </background>
+
+  <controls>
+    <!-- RealFin goes by the width a poster has while it isn't selected. Where the selected one is a wide open card, the page says so
+         (holdat), and the menu stands further to the right by the rest of that card. -->
+    <control type="grouplist">
+      <width>520</width>
+      <height>auto</height>
+      <orientation>vertical</orientation>
+      <animation type="WindowOpen">
+        <effect type="fade" start="0" end="100" time="140"/>
+        <effect type="slide" start="-20,0" end="0,0" time="200" tween="cubic" easing="out"/>
+      </animation>
+      <animation type="Conditional" condition="String.IsEqual(Skin.String(holdat),card)" effect="slide" start="440,0" end="440,0" time="0"/>
+      <!-- In Trending the wide window is anywhere in the row, often with no room beside it: there the menu opens below the window. An empty
+           strip on top brings it down there, and 134 to the left is where the window starts. -->
+      <animation type="Conditional" condition="String.IsEqual(Skin.String(holdat),trend)" effect="slide" start="-134,0" end="-134,0" time="0"/>
+      <control type="image">
+        <width>10</width>
+        <height>366</height>
+        <color>clear</color>
+        <visible>String.IsEqual(Skin.String(holdat),trend)</visible>
+      </control>
+      <control type="grouplist">
+        <width>520</width>
+        <height>auto</height>
+        <maxheight>980</maxheight>
+        <radius>20</radius>
+        <color>sheet</color>
+        <orientation>vertical</orientation>
+        <padding start="22" end="12"/>
+        <control type="textbox">
+          <left>32</left>
+          <width>456</width>
+          <maxlines>2</maxlines>
+          <font>bodybold</font>
+          <linespacing>-2</linespacing>
+          <textcolor>text</textcolor>
+          <label>$INFO[Page.Title]</label>
+        </control>
+        <control type="label">
+          <left>32</left>
+          <width>456</width>
+          <height>36</height>
+          <aligny>center</aligny>
+          <font>small</font>
+          <textcolor>grey</textcolor>
+          <scroll>true</scroll>
+          <label>$INFO[Page.Subtitle]</label>
+          <visible>!String.IsEmpty(Page.Subtitle)</visible>
+        </control>
+        <control type="group">
+          <height>12</height>
+        </control>
+        <control type="list" id="10">
+          <left>12</left>
+          <width>496</width>
+          <height>auto</height>
+          <maxheight>756</maxheight>
+          <orientation>vertical</orientation>
+          <content>menu.items</content>
+          <scrolltime>180</scrolltime>
+          <onleft>Back</onleft>
+          <onright>noop</onright>
+          <itemlayout height="54">
+            <include content="MenuEntry"/>
+          </itemlayout>
+        </control>
+      </control>
+    </control>
+  </controls>
+</window>

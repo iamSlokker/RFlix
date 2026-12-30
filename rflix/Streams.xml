@@ -1,0 +1,373 @@
+<window name="streams">
+  <defaultcontrol>90</defaultcontrol>
+
+  <!-- While RealFin searches, the picture fills the screen like on the film page. When the list comes it moves aside. -->
+  <background>
+    <!-- Its colours, which the page before had too: until the picture has been loaded, and behind it while it moves aside. -->
+    <control type="image">
+      <color>background</color>
+      <texture>$INFO[Page.Art(fanart)]</texture>
+      <aspectratio>scale</aspectratio>
+      <blur>90</blur>
+      <colordiffuse>dusk</colordiffuse>
+    </control>
+    <control type="image">
+      <texture>$INFO[Page.Art(fanart)]</texture>
+      <aspectratio>scale</aspectratio>
+      <fadetime>300</fadetime>
+      <animation type="Conditional" condition="Integer.IsGreater(Container(50).NumItems,0)" effect="slide" start="0,0" end="-400,0" time="650" tween="cubic" easing="inout"/>
+    </control>
+    <!-- From the episodes at the bottom of the film page: their blurred ground clears up into the picture. -->
+    <control type="group">
+      <visible>String.IsEqual(Skin.String(from),more)</visible>
+      <animation type="WindowOpen" effect="fade" start="100" end="0" time="650" tween="quadratic" easing="inout"/>
+      <control type="image">
+        <color>background</color>
+        <texture>$INFO[Page.Art(thumb)]</texture>
+        <aspectratio>scale</aspectratio>
+        <blur>90</blur>
+      </control>
+      <control type="gradient">
+        <direction>down</direction>
+        <from>washtop</from>
+        <to>washbottom</to>
+      </control>
+    </control>
+  </background>
+
+  <controls>
+    <!-- Where the focus goes: nowhere while it searches, then to the list, or to Refresh when nothing was found. -->
+    <control type="group" id="90">
+      <control type="button" id="98">
+        <width>4</width>
+        <height>4</height>
+        <color>none</color>
+        <focuscolor>none</focuscolor>
+        <label></label>
+        <visible>Integer.IsEqual(Container(50).NumItems,0) + Page.IsLoading</visible>
+        <onup>noop</onup>
+        <ondown>noop</ondown>
+        <onleft>noop</onleft>
+        <onright>noop</onright>
+        <onclick>noop</onclick>
+      </control>
+      <control type="button" id="93">
+        <width>4</width>
+        <height>4</height>
+        <color>none</color>
+        <focuscolor>none</focuscolor>
+        <label></label>
+        <visible>Integer.IsEqual(Container(50).NumItems,0) + !Page.IsLoading</visible>
+        <onfocus>SetFocus(71)</onfocus>
+      </control>
+      <control type="button" id="91">
+        <width>4</width>
+        <height>4</height>
+        <color>none</color>
+        <focuscolor>none</focuscolor>
+        <label></label>
+        <visible>Integer.IsGreater(Container(50).NumItems,0)</visible>
+        <onfocus>SetFocus(50)</onfocus>
+      </control>
+    </control>
+
+    <include content="SourceGround"/>
+    <!-- The right side goes dark for the list. -->
+    <control type="group">
+      <visible>Integer.IsGreater(Container(50).NumItems,0)</visible>
+      <animation type="Visible" effect="fade" start="0" end="100" time="500"/>
+      <include content="ListGround"/>
+    </control>
+
+    <!-- The logo comes down from where it stands on the film page. -->
+    <control type="grouplist">
+      <left>90</left>
+      <top>500</top>
+      <width>860</width>
+      <height>518</height>
+      <orientation>vertical</orientation>
+      <aligny>bottom</aligny>
+      <itemgap>12</itemgap>
+      <animation type="WindowOpen" effect="slide" start="0,-250" end="0,0" time="450" tween="cubic" easing="out"/>
+      <!-- The line below the logo is known a moment later than the rest, and only it tells a film from an episode. -->
+      <include content="SourceMark"><param name="kind" value="$VAR[SourceKind]"/><param name="shown" value="!String.IsEmpty(Page.Subtitle)"/></include>
+      <control type="image">
+        <width>640</width>
+        <height>165</height>
+        <texture>$INFO[Page.Art(clearlogo)]</texture>
+        <aspectratio>keep</aspectratio>
+        <align>left</align>
+        <aligny>bottom</aligny>
+        <visible>!String.IsEmpty(Page.Art(clearlogo))</visible>
+      </control>
+      <control type="textbox">
+        <width>860</width>
+        <maxlines>2</maxlines>
+        <font>hero</font>
+        <linespacing>-4</linespacing>
+        <textcolor>text</textcolor>
+        <label>$INFO[Page.Title]</label>
+        <visible>String.IsEmpty(Page.Art(clearlogo)) + [!String.IsEmpty(Page.Subtitle) | !Page.IsLoading]</visible>
+      </control>
+      <control type="label">
+        <width>860</width>
+        <height>40</height>
+        <aligny>center</aligny>
+        <font>infobold</font>
+        <textcolor>soft</textcolor>
+        <label>$INFO[Page.Subtitle]</label>
+        <visible>!String.IsEmpty(Page.Subtitle)</visible>
+      </control>
+      <include content="SourceStatus"><param name="text" value="$LOCALIZE[finding]"/><param name="shown" value="Integer.IsEqual(Container(50).NumItems,0) + Page.IsLoading"/></include>
+      <control type="label">
+        <width>860</width>
+        <height>40</height>
+        <aligny>center</aligny>
+        <font>info</font>
+        <textcolor>grey</textcolor>
+        <label>$INFO[Container(50).NumItems] $VAR[SourceCount]</label>
+        <visible>Integer.IsGreater(Container(50).NumItems,0)</visible>
+      </control>
+
+      <!-- Nothing found. -->
+      <control type="group">
+        <height>10</height>
+        <visible>Integer.IsEqual(Container(50).NumItems,0) + !Page.IsLoading</visible>
+      </control>
+      <control type="textbox">
+        <width>860</width>
+        <maxlines>2</maxlines>
+        <font>heading</font>
+        <textcolor>text</textcolor>
+        <label>$INFO[Page.Status]</label>
+        <visible>Integer.IsEqual(Container(50).NumItems,0) + !Page.IsLoading + !String.IsEmpty(Page.Status)</visible>
+      </control>
+      <control type="textbox">
+        <width>860</width>
+        <maxlines>4</maxlines>
+        <font>info</font>
+        <textcolor>grey</textcolor>
+        <label>$INFO[Page.Note]</label>
+        <visible>Integer.IsEqual(Container(50).NumItems,0) + !Page.IsLoading + !String.IsEmpty(Page.Note)</visible>
+      </control>
+      <control type="group">
+        <height>4</height>
+        <visible>Integer.IsEqual(Container(50).NumItems,0) + !Page.IsLoading</visible>
+      </control>
+      <control type="button" id="71">
+        <width>auto</width>
+        <height>76</height>
+        <radius>14</radius>
+        <textoffsetx>40</textoffsetx>
+        <icon size="30" gap="16">refresh</icon>
+        <font>button</font>
+        <color>fill</color>
+        <focuscolor>focus</focuscolor>
+        <textcolor>text</textcolor>
+        <focusedcolor>onfocus</focusedcolor>
+        <label>$LOCALIZE[Refresh]</label>
+        <visible>Integer.IsEqual(Container(50).NumItems,0) + !Page.IsLoading</visible>
+        <onup>noop</onup>
+        <ondown>noop</ondown>
+        <onleft>noop</onleft>
+        <onright>noop</onright>
+        <onclick>Refresh</onclick>
+      </control>
+    </control>
+
+    <control type="group">
+      <visible>Integer.IsGreater(Container(50).NumItems,0)</visible>
+      <animation type="Visible">
+        <effect type="fade" start="0" end="100" delay="150" time="350"/>
+        <effect type="slide" start="140,0" end="0,0" delay="150" time="550" tween="cubic" easing="out"/>
+      </animation>
+
+      <!-- Above the list: its name, or the servers when there are several. -->
+      <control type="label">
+        <left>1000</left>
+        <top>62</top>
+        <width>700</width>
+        <height>42</height>
+        <aligny>center</aligny>
+        <font>heading</font>
+        <label>$LOCALIZE[Choose a Version]</label>
+        <visible>!Integer.IsGreater(Container(60).NumItems,2)</visible>
+      </control>
+      <control type="list" id="60">
+        <left>1000</left>
+        <top>54</top>
+        <width>752</width>
+        <height>56</height>
+        <content>streams.sources</content>
+        <scrolltime>200</scrolltime>
+        <visible>Integer.IsGreater(Container(60).NumItems,2)</visible>
+        <onup>noop</onup>
+        <ondown>SetFocus(50)</ondown>
+        <onleft>noop</onleft>
+        <onright>SetFocus(70)</onright>
+        <itemlayout width="188" height="56">
+          <control type="image">
+            <width>180</width>
+            <height>56</height>
+            <radius>28</radius>
+            <color>menufocus</color>
+            <visible>ListItem.IsChecked + !ListItem.HasFocus</visible>
+          </control>
+          <control type="image">
+            <width>180</width>
+            <height>56</height>
+            <radius>28</radius>
+            <color>focus</color>
+            <visible>ListItem.HasFocus</visible>
+          </control>
+          <control type="label">
+            <left>16</left>
+            <width>148</width>
+            <height>56</height>
+            <align>center</align>
+            <aligny>center</aligny>
+            <font>smallbold</font>
+            <textcolor>menutext</textcolor>
+            <focusedcolor>onfocus</focusedcolor>
+            <label>$INFO[ListItem.Label]</label>
+          </control>
+        </itemlayout>
+      </control>
+      <control type="button" id="70">
+        <left>1774</left>
+        <top>54</top>
+        <width>56</width>
+        <height>56</height>
+        <radius>28</radius>
+        <align>center</align>
+        <icon size="26">refresh</icon>
+        <color>fill</color>
+        <focuscolor>focus</focuscolor>
+        <textcolor>text</textcolor>
+        <focusedcolor>onfocus</focusedcolor>
+        <label></label>
+        <visible>!Page.IsLoading</visible>
+        <onup>noop</onup>
+        <ondown>SetFocus(50)</ondown>
+        <onleft condition="Integer.IsGreater(Container(60).NumItems,2)">SetFocus(60)</onleft>
+        <onleft condition="!Integer.IsGreater(Container(60).NumItems,2)">noop</onleft>
+        <onright>noop</onright>
+        <onclick>Refresh</onclick>
+      </control>
+
+      <!-- One line each. The one you're on opens and shows everything that is known about it. -->
+      <control type="fixedlist" id="50">
+        <left>992</left>
+        <top>118</top>
+        <width>846</width>
+        <height>906</height>
+        <orientation>vertical</orientation>
+        <content>streams.items</content>
+        <focusposition>0</focusposition>
+        <scrolltime>250</scrolltime>
+        <onup condition="Integer.IsGreater(Container(60).NumItems,2)">SetFocus(60)</onup>
+        <onup condition="!Integer.IsGreater(Container(60).NumItems,2)">SetFocus(70)</onup>
+        <ondown>noop</ondown>
+        <onleft>noop</onleft>
+        <onright>noop</onright>
+        <onclick>Select</onclick>
+        <itemlayout width="846" height="104">
+          <control type="group">
+            <left>8</left>
+            <top>8</top>
+            <width>830</width>
+            <height>92</height>
+            <control type="image">
+              <radius>14</radius>
+              <color>row</color>
+            </control>
+            <include content="SourceTile"><param name="top" value="16"/></include>
+            <include content="SourceName"><param name="top" value="8"/></include>
+            <!-- Only the first line. -->
+            <control type="grouplist">
+              <left>130</left>
+              <top>50</top>
+              <width>680</width>
+              <height>32</height>
+              <orientation>vertical</orientation>
+              <control type="textbox">
+                <width>680</width>
+                <maxlines>2</maxlines>
+                <font>small</font>
+                <linespacing>24</linespacing>
+                <textcolor>grey</textcolor>
+                <label>$INFO[ListItem.Plot]</label>
+              </control>
+            </control>
+          </control>
+        </itemlayout>
+        <focusedlayout width="846" height="282">
+          <control type="group">
+            <left>8</left>
+            <top>8</top>
+            <width>830</width>
+            <height>262</height>
+            <control type="image">
+              <radius>18</radius>
+              <color>rowkept</color>
+            </control>
+            <include content="SourceTile"><param name="top" value="18"/></include>
+            <include content="SourceName"><param name="top" value="12"/></include>
+            <control type="textbox">
+              <left>130</left>
+              <top>60</top>
+              <width>676</width>
+              <maxlines>6</maxlines>
+              <font>small</font>
+              <linespacing>4</linespacing>
+              <textcolor>soft</textcolor>
+              <label>$INFO[ListItem.Plot]</label>
+            </control>
+            <!-- Thirty languages are one long word that never breaks: it fades out at the edge of the card. -->
+            <control type="gradient">
+              <left>700</left>
+              <top>58</top>
+              <width>106</width>
+              <height>196</height>
+              <direction>right</direction>
+              <from>rowkeptclear</from>
+              <to>rowkept</to>
+            </control>
+            <control type="image">
+              <left>805</left>
+              <top>58</top>
+              <width>26</width>
+              <height>170</height>
+              <color>rowkept</color>
+            </control>
+            <control type="image">
+              <left>830</left>
+              <top>58</top>
+              <width>90</width>
+              <height>196</height>
+              <color>background</color>
+            </control>
+            <control type="image">
+              <left>-7</left>
+              <top>-7</top>
+              <width>844</width>
+              <height>276</height>
+              <radius>24</radius>
+              <border size="4">focus</border>
+              <visible>ListItem.HasFocus</visible>
+            </control>
+          </control>
+        </focusedlayout>
+      </control>
+      <!-- While you're above the list nothing in it is open, and the ninth row would be cut off. -->
+      <control type="image">
+        <left>992</left>
+        <top>950</top>
+        <width>928</width>
+        <height>130</height>
+        <color>background</color>
+        <visible>!Control.HasFocus(50)</visible>
+      </control>
+    </control>
+  </controls>
+</window>

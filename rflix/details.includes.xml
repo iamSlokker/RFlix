@@ -1,0 +1,180 @@
+<includes>
+  <!-- The film page: a full-screen picture with the words at the bottom left, everything else below. -->
+  <!-- What the lower part takes its colours from: the episode or the title you're on. -->
+  <variable name="FilmColours">
+    <value condition="Container(501).HasFocus + !String.IsEmpty(Container(501).ListItem.Art(thumb))">$INFO[Container(501).ListItem.Art(thumb)]</value>
+    <value condition="Container(503).HasFocus + !String.IsEmpty(Container(503).ListItem.Art(fanart))">$INFO[Container(503).ListItem.Art(fanart)]</value>
+    <value>$INFO[Page.Art(fanart)]</value>
+  </variable>
+  <!-- RealFin writes the whole name of the episode on the button when nothing of a show has been watched. Then its number is
+       enough. (play: kept when you go down, because the list of episodes moves there.) -->
+  <variable name="PlayName">
+    <value condition="!String.IsEmpty(Window.Property(play))">$LOCALIZE[Play] $INFO[Window.Property(play)]</value>
+    <value condition="Page.IsSeries + !String.IsEmpty(Container(501).ListItem.EpisodeTitle) + String.Contains(Page.PlayLabel,Container(501).ListItem.EpisodeTitle)">$LOCALIZE[Play] S$INFO[Container(501).ListItem.SeasonNumber] E$INFO[Container(501).ListItem.EpisodeNumber]</value>
+    <value>$INFO[Page.PlayLabel]</value>
+  </variable>
+  <variable name="FilmKind">
+    <value condition="Page.IsSeries">$LOCALIZE[kindseries]</value>
+    <value>$LOCALIZE[kindfilm]</value>
+  </variable>
+  <variable name="EpisodeName">
+    <value condition="!String.IsEmpty(ListItem.EpisodeTitle)">$INFO[ListItem.EpisodeTitle]</value>
+    <value>$INFO[ListItem.Title]</value>
+  </variable>
+
+  <!-- 82% Match · 2026 · TV-14 · 2 Seasons · IMDb 7.9 · Comedy -->
+  <include name="FilmDot">
+    <param name="shown"/>
+    <definition>
+      <control type="label">
+        <width>auto</width>
+        <height>40</height>
+        <aligny>center</aligny>
+        <font>infobold</font>
+        <textcolor>dim</textcolor>
+        <label>•</label>
+        <visible>$PARAM[shown]</visible>
+      </control>
+    </definition>
+  </include>
+  <include name="FilmFact">
+    <param name="text"/>
+    <param name="shown"/>
+    <param name="color" default="text"/>
+    <definition>
+      <control type="label">
+        <width>auto</width>
+        <height>40</height>
+        <aligny>center</aligny>
+        <font>infobold</font>
+        <textcolor>$PARAM[color]</textcolor>
+        <label>$PARAM[text]</label>
+        <visible>$PARAM[shown]</visible>
+      </control>
+    </definition>
+  </include>
+  <include name="FilmFacts">
+    <definition>
+      <control type="grouplist">
+        <width>1400</width>
+        <height>40</height>
+        <orientation>horizontal</orientation>
+        <itemgap>14</itemgap>
+        <include content="FilmFact"><param name="text" value="$INFO[Page.Match]$LOCALIZE[match]"/><param name="shown" value="!String.IsEmpty(Page.Match)"/><param name="color" value="match"/></include>
+        <include content="FilmFact"><param name="text" value="$INFO[Page.Year]"/><param name="shown" value="!String.IsEmpty(Page.Year)"/></include>
+        <control type="grouplist">
+          <width>auto</width>
+          <height>34</height>
+          <top>3</top>
+          <radius>6</radius>
+          <border size="2">menufocus</border>
+          <orientation>horizontal</orientation>
+          <padding start="10" end="10"/>
+          <visible>!String.IsEmpty(Page.AgeRating)</visible>
+          <control type="label">
+            <width>auto</width>
+            <height>34</height>
+            <aligny>center</aligny>
+            <font>tag</font>
+            <textcolor>text</textcolor>
+            <label>$INFO[Page.AgeRating]</label>
+          </control>
+        </control>
+        <include content="FilmFact"><param name="text" value="$INFO[Page.Length]"/><param name="shown" value="!String.IsEmpty(Page.Length)"/></include>
+        <include content="FilmDot"><param name="shown" value="!String.IsEmpty(Page.Rating(imdb))"/></include>
+        <control type="grouplist">
+          <width>auto</width>
+          <height>32</height>
+          <top>4</top>
+          <radius>6</radius>
+          <color>imdb</color>
+          <orientation>horizontal</orientation>
+          <padding start="8" end="8"/>
+          <visible>!String.IsEmpty(Page.Rating(imdb))</visible>
+          <control type="label">
+            <width>auto</width>
+            <height>32</height>
+            <aligny>center</aligny>
+            <font>tag</font>
+            <textcolor>onfocus</textcolor>
+            <label>IMDb</label>
+          </control>
+        </control>
+        <include content="FilmFact"><param name="text" value="$INFO[Page.Rating(imdb)]"/><param name="shown" value="!String.IsEmpty(Page.Rating(imdb))"/></include>
+        <include content="FilmDot"><param name="shown" value="!String.IsEmpty(Page.Fact(Genres))"/></include>
+        <include content="FilmFact"><param name="text" value="$INFO[Page.Fact(Genres)]"/><param name="shown" value="!String.IsEmpty(Page.Fact(Genres))"/></include>
+      </control>
+    </definition>
+  </include>
+
+  <!-- A button with only a sign. Its name comes up below it while you're on it. -->
+  <include name="FilmIcon">
+    <param name="id"/>
+    <param name="icon"/>
+    <param name="name"/>
+    <param name="shown" default="true"/>
+    <definition>
+      <control type="group">
+        <width>76</width>
+        <height>126</height>
+        <visible>$PARAM[shown]</visible>
+        <control type="button" id="$PARAM[id]">
+          <width>76</width>
+          <height>76</height>
+          <radius>14</radius>
+          <align>center</align>
+          <icon size="32">$PARAM[icon]</icon>
+          <color>fill</color>
+          <focuscolor>focus</focuscolor>
+          <textcolor>text</textcolor>
+          <focusedcolor>onfocus</focusedcolor>
+          <label></label>
+          <onfocus>ClearProperty(part)</onfocus>
+          <nested/>
+        </control>
+        <control type="label">
+          <left>-132</left>
+          <top>88</top>
+          <width>340</width>
+          <height>34</height>
+          <align>center</align>
+          <aligny>center</aligny>
+          <font>smallbold</font>
+          <textcolor>text</textcolor>
+          <label>$PARAM[name]</label>
+          <visible>Control.HasFocus($PARAM[id])</visible>
+          <animation type="Visible">
+            <effect type="fade" start="0" end="100" time="180"/>
+            <effect type="slide" start="0,-10" end="0,0" time="180" tween="cubic" easing="out"/>
+          </animation>
+        </control>
+      </control>
+    </definition>
+  </include>
+
+  <!-- A round sign on a picture: watched. -->
+  <include name="SeenSign">
+    <param name="left"/>
+    <definition>
+      <control type="group">
+        <left>$PARAM[left]</left>
+        <top>12</top>
+        <width>36</width>
+        <height>36</height>
+        <visible>ListItem.IsWatched</visible>
+        <control type="image">
+          <radius>18</radius>
+          <color>shade</color>
+        </control>
+        <control type="icon">
+          <left>7</left>
+          <top>7</top>
+          <width>22</width>
+          <height>22</height>
+          <icon size="22">check</icon>
+          <color>text</color>
+        </control>
+      </control>
+    </definition>
+  </include>
+</includes>

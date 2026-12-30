@@ -1,0 +1,357 @@
+<window name="playerprompt">
+  <defaultcontrol>10</defaultcontrol>
+  <!-- In the credits of a show RealFin's skip button is called "Next Episode", in the language of the app. This is how the page knows it. -->
+  <onload>SetProperty(nextword,$LOCALIZE[Next Episode])</onload>
+  <!-- Back: watch the credits. Behind the countdown RealFin still has its skip button, which would bring the card back: "stay" is the episode where that one goes too (button 13). -->
+  <onback condition="Page.HasUpNext">SetProperty(stay,$INFO[Page.Id])</onback>
+  <onback>Player.Hide</onback>
+
+  <controls>
+    <!-- Skip Intro, Skip Recap, Skip Credits. -->
+    <control type="group">
+      <left>0</left>
+      <top>0</top>
+      <width>1920</width>
+      <height>1080</height>
+      <visible>Page.HasSkip + !Page.HasUpNext + !String.IsEmpty(Window.Property(nextword)) + !String.IsEqual(Page.SkipLabel,Window.Property(nextword))</visible>
+      <include content="PromptComes"/>
+      <control type="grouplist">
+        <right>90</right>
+        <top>906</top>
+        <width>auto</width>
+        <height>84</height>
+        <orientation>horizontal</orientation>
+        <radius>18</radius>
+        <color>playbox</color>
+        <border size="4">focus</border>
+        <padding start="28" end="32"/>
+        <itemgap>16</itemgap>
+        <control type="icon">
+          <top>25</top>
+          <width>34</width>
+          <height>34</height>
+          <icon size="34">next</icon>
+          <color>text</color>
+        </control>
+        <control type="label">
+          <width>auto</width>
+          <height>84</height>
+          <aligny>center</aligny>
+          <font>button</font>
+          <label>$INFO[Page.SkipLabel]</label>
+        </control>
+      </control>
+    </control>
+
+    <!-- The next episode: one picture with everything in it. With RealFin's countdown there is a number and a red line, without it the card just waits for OK. -->
+    <control type="image">
+      <left>920</left>
+      <top>440</top>
+      <width>1000</width>
+      <height>640</height>
+      <texture>shade-corner.png</texture>
+      <visible>!String.IsEmpty(Window.Property(nextword)) + [Page.HasUpNext | [Page.HasSkip + String.IsEqual(Page.SkipLabel,Window.Property(nextword)) + !String.IsEqual(Window.Property(stay),Page.Id)]]</visible>
+      <animation type="Visible" effect="fade" start="0" end="100" time="220"/>
+    </control>
+    <control type="group">
+      <left>0</left>
+      <top>0</top>
+      <width>1920</width>
+      <height>1080</height>
+      <visible>!String.IsEmpty(Window.Property(nextword)) + [Page.HasUpNext | [Page.HasSkip + String.IsEqual(Page.SkipLabel,Window.Property(nextword)) + !String.IsEqual(Window.Property(stay),Page.Id)]]</visible>
+      <include content="PromptComes"/>
+      <control type="group">
+        <left>1310</left>
+        <top>663</top>
+        <width>520</width>
+        <height>292</height>
+        <control type="image">
+          <radius>18</radius>
+          <color>card</color>
+        </control>
+        <control type="image">
+          <radius>18</radius>
+          <texture>$INFO[Page.NextImage]</texture>
+          <aspectratio>scale</aspectratio>
+        </control>
+        <control type="image">
+          <texture>shade-next.png</texture>
+        </control>
+        <control type="image">
+          <left>442</left>
+          <top>20</top>
+          <width>58</width>
+          <height>58</height>
+          <radius>29</radius>
+          <color>shade</color>
+        </control>
+        <control type="label">
+          <left>442</left>
+          <top>20</top>
+          <width>58</width>
+          <height>58</height>
+          <align>center</align>
+          <aligny>center</aligny>
+          <font>bodybold</font>
+          <label>$INFO[Page.Countdown]</label>
+          <visible>!String.IsEmpty(Page.Countdown)</visible>
+        </control>
+        <control type="icon">
+          <left>458</left>
+          <top>35</top>
+          <width>28</width>
+          <height>28</height>
+          <icon size="28">play</icon>
+          <color>text</color>
+          <visible>String.IsEmpty(Page.Countdown) + !String.IsEqual(Window.Property(stay),Page.Id)</visible>
+        </control>
+        <!-- Without the red line the words stand a little lower. -->
+        <control type="group">
+          <left>0</left>
+          <top>0</top>
+          <width>520</width>
+          <height>292</height>
+          <animation type="Conditional" condition="String.IsEmpty(Page.Countdown) + !String.IsEqual(Window.Property(stay),Page.Id)" effect="slide" start="0,0" end="0,18" time="0"/>
+          <control type="grouplist">
+            <left>26</left>
+            <top>52</top>
+            <width>366</width>
+            <height>196</height>
+            <orientation>vertical</orientation>
+            <aligny>bottom</aligny>
+            <control type="label">
+              <width>366</width>
+              <height>28</height>
+              <aligny>center</aligny>
+              <font>tinybold</font>
+              <textcolor>soft</textcolor>
+              <label>$LOCALIZE[Next Episode]</label>
+            </control>
+            <control type="textbox">
+              <width>366</width>
+              <maxlines>3</maxlines>
+              <font>menubold</font>
+              <linespacing>-3</linespacing>
+              <textcolor>text</textcolor>
+              <label>$VAR[PromptNext]</label>
+            </control>
+          </control>
+          <!-- RealFin only has "Show  S2 E8" in one piece. In a narrow box the end stands alone in the last line, and only that one can be seen. -->
+          <control type="grouplist">
+            <left>388</left>
+            <top>218</top>
+            <width>106</width>
+            <height>34</height>
+            <orientation>vertical</orientation>
+            <visible>!String.IsEmpty(Page.NextTitle)</visible>
+            <control type="group">
+              <width>106</width>
+              <height>34</height>
+              <control type="textbox">
+                <bottom>0</bottom>
+                <width>106</width>
+                <height>auto</height>
+                <align>right</align>
+                <font>small</font>
+                <textcolor>soft</textcolor>
+                <label>$INFO[Page.NextSubtitle]</label>
+              </control>
+            </control>
+            <!-- Longer than the box, or it wouldn't cut off the lines above. -->
+            <control type="group">
+              <width>106</width>
+              <height>40</height>
+            </control>
+          </control>
+        </control>
+        <control type="image">
+          <left>26</left>
+          <top>261</top>
+          <width>468</width>
+          <height>7</height>
+          <radius>3</radius>
+          <color>playtrack</color>
+          <visible>!String.IsEmpty(Page.Countdown)</visible>
+        </control>
+        <!-- One piece for each second, each grows from the one before: that way the line is always where RealFin is. -->
+        <control type="image">
+          <left>26</left>
+          <top>261</top>
+          <width>47</width>
+          <height>7</height>
+          <radius>3</radius>
+          <color>accent</color>
+          <visible>Integer.IsEqual(Page.Countdown,10)</visible>
+          <animation type="Visible" effect="zoom" start="0.00,100" end="100,100" center="26,264" time="1000" tween="linear"/>
+          <animation type="WindowOpen" effect="zoom" start="0,100" end="100,100" center="26,264" time="1000" tween="linear"/>
+        </control>
+        <control type="image">
+          <left>26</left>
+          <top>261</top>
+          <width>94</width>
+          <height>7</height>
+          <radius>3</radius>
+          <color>accent</color>
+          <visible>Integer.IsEqual(Page.Countdown,9)</visible>
+          <animation type="Visible" effect="zoom" start="50.00,100" end="100,100" center="26,264" time="1000" tween="linear"/>
+        </control>
+        <control type="image">
+          <left>26</left>
+          <top>261</top>
+          <width>140</width>
+          <height>7</height>
+          <radius>3</radius>
+          <color>accent</color>
+          <visible>Integer.IsEqual(Page.Countdown,8)</visible>
+          <animation type="Visible" effect="zoom" start="66.67,100" end="100,100" center="26,264" time="1000" tween="linear"/>
+        </control>
+        <control type="image">
+          <left>26</left>
+          <top>261</top>
+          <width>187</width>
+          <height>7</height>
+          <radius>3</radius>
+          <color>accent</color>
+          <visible>Integer.IsEqual(Page.Countdown,7)</visible>
+          <animation type="Visible" effect="zoom" start="75.00,100" end="100,100" center="26,264" time="1000" tween="linear"/>
+        </control>
+        <control type="image">
+          <left>26</left>
+          <top>261</top>
+          <width>234</width>
+          <height>7</height>
+          <radius>3</radius>
+          <color>accent</color>
+          <visible>Integer.IsEqual(Page.Countdown,6)</visible>
+          <animation type="Visible" effect="zoom" start="80.00,100" end="100,100" center="26,264" time="1000" tween="linear"/>
+        </control>
+        <control type="image">
+          <left>26</left>
+          <top>261</top>
+          <width>281</width>
+          <height>7</height>
+          <radius>3</radius>
+          <color>accent</color>
+          <visible>Integer.IsEqual(Page.Countdown,5)</visible>
+          <animation type="Visible" effect="zoom" start="83.33,100" end="100,100" center="26,264" time="1000" tween="linear"/>
+        </control>
+        <control type="image">
+          <left>26</left>
+          <top>261</top>
+          <width>328</width>
+          <height>7</height>
+          <radius>3</radius>
+          <color>accent</color>
+          <visible>Integer.IsEqual(Page.Countdown,4)</visible>
+          <animation type="Visible" effect="zoom" start="85.71,100" end="100,100" center="26,264" time="1000" tween="linear"/>
+        </control>
+        <control type="image">
+          <left>26</left>
+          <top>261</top>
+          <width>374</width>
+          <height>7</height>
+          <radius>3</radius>
+          <color>accent</color>
+          <visible>Integer.IsEqual(Page.Countdown,3)</visible>
+          <animation type="Visible" effect="zoom" start="87.50,100" end="100,100" center="26,264" time="1000" tween="linear"/>
+        </control>
+        <control type="image">
+          <left>26</left>
+          <top>261</top>
+          <width>421</width>
+          <height>7</height>
+          <radius>3</radius>
+          <color>accent</color>
+          <visible>Integer.IsEqual(Page.Countdown,2)</visible>
+          <animation type="Visible" effect="zoom" start="88.89,100" end="100,100" center="26,264" time="1000" tween="linear"/>
+        </control>
+        <control type="image">
+          <left>26</left>
+          <top>261</top>
+          <width>468</width>
+          <height>7</height>
+          <radius>3</radius>
+          <color>accent</color>
+          <visible>Integer.IsEqual(Page.Countdown,1)</visible>
+          <animation type="Visible" effect="zoom" start="90.00,100" end="100,100" center="26,264" time="1000" tween="linear"/>
+        </control>
+        <control type="image">
+          <radius>18</radius>
+          <border size="4">focus</border>
+        </control>
+      </control>
+      <!-- How to stay. -->
+      <control type="grouplist">
+        <left>1030</left>
+        <top>968</top>
+        <width>800</width>
+        <height>34</height>
+        <orientation>horizontal</orientation>
+        <align>right</align>
+        <itemgap>12</itemgap>
+        <control type="icon">
+          <top>4</top>
+          <width>26</width>
+          <height>26</height>
+          <icon size="26">back</icon>
+          <color>soft</color>
+        </control>
+        <control type="label">
+          <width>auto</width>
+          <height>34</height>
+          <aligny>center</aligny>
+          <font>small</font>
+          <textcolor>soft</textcolor>
+          <label>$LOCALIZE[backcredits]</label>
+        </control>
+      </control>
+    </control>
+
+    <!-- What OK does. Box and card are only drawn, these buttons can't be seen. -->
+    <control type="group" id="10">
+      <control type="button" id="11">
+        <left>1734</left>
+        <top>894</top>
+        <width>96</width>
+        <height>96</height>
+        <color>none</color>
+        <focuscolor>none</focuscolor>
+        <label></label>
+        <visible>Page.HasUpNext</visible>
+        <onclick>Player.PlayNext</onclick>
+      </control>
+      <control type="button" id="13">
+        <left>1734</left>
+        <top>894</top>
+        <width>96</width>
+        <height>96</height>
+        <color>none</color>
+        <focuscolor>none</focuscolor>
+        <label></label>
+        <visible>Page.HasSkip + !Page.HasUpNext</visible>
+        <onfocus condition="String.IsEqual(Window.Property(stay),Page.Id)">Player.Hide</onfocus>
+        <onclick>Player.Skip</onclick>
+      </control>
+    </control>
+
+    <!-- "Skipped Intro", when RealFin skips by itself: the same box without the edge. -->
+    <control type="grouplist">
+      <right>90</right>
+      <top>922</top>
+      <width>auto</width>
+      <height>68</height>
+      <orientation>horizontal</orientation>
+      <radius>18</radius>
+      <color>playbox</color>
+      <padding start="28" end="28"/>
+      <visible>!Page.HasSkip + !Page.HasUpNext + !String.IsEmpty(Page.Note)</visible>
+      <control type="label">
+        <width>auto</width>
+        <height>68</height>
+        <aligny>center</aligny>
+        <font>bodybold</font>
+        <label>$INFO[Page.Note]</label>
+      </control>
+    </control>
+  </controls>
+</window>

@@ -1,0 +1,446 @@
+<includes>
+  <!-- Pieces of the search page (Search.xml). -->
+  <variable name="SearchColours">
+    <value condition="[String.IsEmpty(Page.Query) | [Integer.IsEqual(Container(50).NumItems,0) + Integer.IsEqual(Container(53).NumItems,0) + Page.IsLoading]] + [[String.IsEqual(Skin.String(idea1),1) + Integer.IsGreater(Container(561).NumItems,0)] | [String.IsEqual(Skin.String(idea1),2) + Integer.IsGreater(Container(562).NumItems,0)] | [String.IsEqual(Skin.String(idea1),3) + Integer.IsGreater(Container(563).NumItems,0)]] + [[String.IsEqual(Skin.String(idea2),2) + Integer.IsGreater(Container(572).NumItems,0)] | [String.IsEqual(Skin.String(idea2),3) + Integer.IsGreater(Container(573).NumItems,0)] | [String.IsEqual(Skin.String(idea2),4) + Integer.IsGreater(Container(574).NumItems,0)]] + !String.IsEqual(Window.Property(idea),2) + String.IsEqual(Skin.String(idea1),1)">$INFO[Container(561).ListItem.Art(fanart)]</value>
+    <value condition="[String.IsEmpty(Page.Query) | [Integer.IsEqual(Container(50).NumItems,0) + Integer.IsEqual(Container(53).NumItems,0) + Page.IsLoading]] + [[String.IsEqual(Skin.String(idea1),1) + Integer.IsGreater(Container(561).NumItems,0)] | [String.IsEqual(Skin.String(idea1),2) + Integer.IsGreater(Container(562).NumItems,0)] | [String.IsEqual(Skin.String(idea1),3) + Integer.IsGreater(Container(563).NumItems,0)]] + [[String.IsEqual(Skin.String(idea2),2) + Integer.IsGreater(Container(572).NumItems,0)] | [String.IsEqual(Skin.String(idea2),3) + Integer.IsGreater(Container(573).NumItems,0)] | [String.IsEqual(Skin.String(idea2),4) + Integer.IsGreater(Container(574).NumItems,0)]] + !String.IsEqual(Window.Property(idea),2) + String.IsEqual(Skin.String(idea1),2)">$INFO[Container(562).ListItem.Art(fanart)]</value>
+    <value condition="[String.IsEmpty(Page.Query) | [Integer.IsEqual(Container(50).NumItems,0) + Integer.IsEqual(Container(53).NumItems,0) + Page.IsLoading]] + [[String.IsEqual(Skin.String(idea1),1) + Integer.IsGreater(Container(561).NumItems,0)] | [String.IsEqual(Skin.String(idea1),2) + Integer.IsGreater(Container(562).NumItems,0)] | [String.IsEqual(Skin.String(idea1),3) + Integer.IsGreater(Container(563).NumItems,0)]] + [[String.IsEqual(Skin.String(idea2),2) + Integer.IsGreater(Container(572).NumItems,0)] | [String.IsEqual(Skin.String(idea2),3) + Integer.IsGreater(Container(573).NumItems,0)] | [String.IsEqual(Skin.String(idea2),4) + Integer.IsGreater(Container(574).NumItems,0)]] + !String.IsEqual(Window.Property(idea),2) + String.IsEqual(Skin.String(idea1),3)">$INFO[Container(563).ListItem.Art(fanart)]</value>
+    <value condition="[String.IsEmpty(Page.Query) | [Integer.IsEqual(Container(50).NumItems,0) + Integer.IsEqual(Container(53).NumItems,0) + Page.IsLoading]] + [[String.IsEqual(Skin.String(idea1),1) + Integer.IsGreater(Container(561).NumItems,0)] | [String.IsEqual(Skin.String(idea1),2) + Integer.IsGreater(Container(562).NumItems,0)] | [String.IsEqual(Skin.String(idea1),3) + Integer.IsGreater(Container(563).NumItems,0)]] + [[String.IsEqual(Skin.String(idea2),2) + Integer.IsGreater(Container(572).NumItems,0)] | [String.IsEqual(Skin.String(idea2),3) + Integer.IsGreater(Container(573).NumItems,0)] | [String.IsEqual(Skin.String(idea2),4) + Integer.IsGreater(Container(574).NumItems,0)]] + String.IsEqual(Window.Property(idea),2) + String.IsEqual(Skin.String(idea2),2)">$INFO[Container(572).ListItem.Art(fanart)]</value>
+    <value condition="[String.IsEmpty(Page.Query) | [Integer.IsEqual(Container(50).NumItems,0) + Integer.IsEqual(Container(53).NumItems,0) + Page.IsLoading]] + [[String.IsEqual(Skin.String(idea1),1) + Integer.IsGreater(Container(561).NumItems,0)] | [String.IsEqual(Skin.String(idea1),2) + Integer.IsGreater(Container(562).NumItems,0)] | [String.IsEqual(Skin.String(idea1),3) + Integer.IsGreater(Container(563).NumItems,0)]] + [[String.IsEqual(Skin.String(idea2),2) + Integer.IsGreater(Container(572).NumItems,0)] | [String.IsEqual(Skin.String(idea2),3) + Integer.IsGreater(Container(573).NumItems,0)] | [String.IsEqual(Skin.String(idea2),4) + Integer.IsGreater(Container(574).NumItems,0)]] + String.IsEqual(Window.Property(idea),2) + String.IsEqual(Skin.String(idea2),3)">$INFO[Container(573).ListItem.Art(fanart)]</value>
+    <value condition="[String.IsEmpty(Page.Query) | [Integer.IsEqual(Container(50).NumItems,0) + Integer.IsEqual(Container(53).NumItems,0) + Page.IsLoading]] + [[String.IsEqual(Skin.String(idea1),1) + Integer.IsGreater(Container(561).NumItems,0)] | [String.IsEqual(Skin.String(idea1),2) + Integer.IsGreater(Container(562).NumItems,0)] | [String.IsEqual(Skin.String(idea1),3) + Integer.IsGreater(Container(563).NumItems,0)]] + [[String.IsEqual(Skin.String(idea2),2) + Integer.IsGreater(Container(572).NumItems,0)] | [String.IsEqual(Skin.String(idea2),3) + Integer.IsGreater(Container(573).NumItems,0)] | [String.IsEqual(Skin.String(idea2),4) + Integer.IsGreater(Container(574).NumItems,0)]] + String.IsEqual(Window.Property(idea),2) + String.IsEqual(Skin.String(idea2),4)">$INFO[Container(574).ListItem.Art(fanart)]</value>
+    <value condition="[String.IsEmpty(Page.Query) | [Integer.IsEqual(Container(50).NumItems,0) + Integer.IsEqual(Container(53).NumItems,0) + Page.IsLoading]] + ![[[String.IsEqual(Skin.String(idea1),1) + Integer.IsGreater(Container(561).NumItems,0)] | [String.IsEqual(Skin.String(idea1),2) + Integer.IsGreater(Container(562).NumItems,0)] | [String.IsEqual(Skin.String(idea1),3) + Integer.IsGreater(Container(563).NumItems,0)]] + [[String.IsEqual(Skin.String(idea2),2) + Integer.IsGreater(Container(572).NumItems,0)] | [String.IsEqual(Skin.String(idea2),3) + Integer.IsGreater(Container(573).NumItems,0)] | [String.IsEqual(Skin.String(idea2),4) + Integer.IsGreater(Container(574).NumItems,0)]]] + !String.IsEmpty(Container(55).ListItem.Art(fanart))">$INFO[Container(55).ListItem.Art(fanart)]</value>
+    <value condition="!String.IsEmpty(Page.Query) + String.IsEmpty(Window.Property(only)) + Integer.IsGreater(Container(50).NumItems,0) + !String.IsEmpty(Container(50).ListItem.Art(fanart))">$INFO[Container(50).ListItem.Art(fanart)]</value>
+    <value condition="!String.IsEmpty(Page.Query) + String.IsEqual(Window.Property(only),movies) + Integer.IsGreater(Container(51).NumItems,0) + !String.IsEmpty(Container(51).ListItem.Art(fanart))">$INFO[Container(51).ListItem.Art(fanart)]</value>
+    <value condition="!String.IsEmpty(Page.Query) + String.IsEqual(Window.Property(only),shows) + Integer.IsGreater(Container(52).NumItems,0) + !String.IsEmpty(Container(52).ListItem.Art(fanart))">$INFO[Container(52).ListItem.Art(fanart)]</value>
+    <value condition="[String.IsEmpty(Page.Query) | [Integer.IsEqual(Container(50).NumItems,0) + Integer.IsEqual(Container(53).NumItems,0) + Page.IsLoading]] + ![[[String.IsEqual(Skin.String(idea1),1) + Integer.IsGreater(Container(561).NumItems,0)] | [String.IsEqual(Skin.String(idea1),2) + Integer.IsGreater(Container(562).NumItems,0)] | [String.IsEqual(Skin.String(idea1),3) + Integer.IsGreater(Container(563).NumItems,0)]] + [[String.IsEqual(Skin.String(idea2),2) + Integer.IsGreater(Container(572).NumItems,0)] | [String.IsEqual(Skin.String(idea2),3) + Integer.IsGreater(Container(573).NumItems,0)] | [String.IsEqual(Skin.String(idea2),4) + Integer.IsGreater(Container(574).NumItems,0)]]] + !String.IsEmpty(Container(55).ListItem.Art(poster))">$INFO[Container(55).ListItem.Art(poster)]</value>
+    <value condition="!String.IsEmpty(Page.Query) + String.IsEmpty(Window.Property(only)) + Integer.IsGreater(Container(50).NumItems,0) + !String.IsEmpty(Container(50).ListItem.Art(poster))">$INFO[Container(50).ListItem.Art(poster)]</value>
+    <value condition="!String.IsEmpty(Page.Query) + String.IsEqual(Window.Property(only),movies) + Integer.IsGreater(Container(51).NumItems,0) + !String.IsEmpty(Container(51).ListItem.Art(poster))">$INFO[Container(51).ListItem.Art(poster)]</value>
+    <value condition="!String.IsEmpty(Page.Query) + String.IsEqual(Window.Property(only),shows) + Integer.IsGreater(Container(52).NumItems,0) + !String.IsEmpty(Container(52).ListItem.Art(poster))">$INFO[Container(52).ListItem.Art(poster)]</value>
+    <value>$INFO[Container(55).ListItem.Art(fanart)]</value>
+  </variable>
+  <variable name="Picture55A">
+    <value condition="[String.IsEmpty(Page.Query) | [Integer.IsEqual(Container(50).NumItems,0) + Integer.IsEqual(Container(53).NumItems,0) + Page.IsLoading]] + [[String.IsEqual(Skin.String(idea1),1) + Integer.IsGreater(Container(561).NumItems,0)] | [String.IsEqual(Skin.String(idea1),2) + Integer.IsGreater(Container(562).NumItems,0)] | [String.IsEqual(Skin.String(idea1),3) + Integer.IsGreater(Container(563).NumItems,0)]] + [[String.IsEqual(Skin.String(idea2),2) + Integer.IsGreater(Container(572).NumItems,0)] | [String.IsEqual(Skin.String(idea2),3) + Integer.IsGreater(Container(573).NumItems,0)] | [String.IsEqual(Skin.String(idea2),4) + Integer.IsGreater(Container(574).NumItems,0)]] + !String.IsEqual(Window.Property(idea),2) + String.IsEqual(Skin.String(idea1),1) + [Integer.IsEqual(Container(561).CurrentItem,1) | Integer.IsEqual(Container(561).CurrentItem,3) | Integer.IsEqual(Container(561).CurrentItem,5) | Integer.IsEqual(Container(561).CurrentItem,7) | Integer.IsEqual(Container(561).CurrentItem,9) | Integer.IsEqual(Container(561).CurrentItem,11) | Integer.IsEqual(Container(561).CurrentItem,13) | Integer.IsEqual(Container(561).CurrentItem,15) | Integer.IsEqual(Container(561).CurrentItem,17) | Integer.IsEqual(Container(561).CurrentItem,19) | Integer.IsEqual(Container(561).CurrentItem,21)]">$INFO[Container(561).ListItem.Art(fanart)]</value>
+    <value condition="[String.IsEmpty(Page.Query) | [Integer.IsEqual(Container(50).NumItems,0) + Integer.IsEqual(Container(53).NumItems,0) + Page.IsLoading]] + [[String.IsEqual(Skin.String(idea1),1) + Integer.IsGreater(Container(561).NumItems,0)] | [String.IsEqual(Skin.String(idea1),2) + Integer.IsGreater(Container(562).NumItems,0)] | [String.IsEqual(Skin.String(idea1),3) + Integer.IsGreater(Container(563).NumItems,0)]] + [[String.IsEqual(Skin.String(idea2),2) + Integer.IsGreater(Container(572).NumItems,0)] | [String.IsEqual(Skin.String(idea2),3) + Integer.IsGreater(Container(573).NumItems,0)] | [String.IsEqual(Skin.String(idea2),4) + Integer.IsGreater(Container(574).NumItems,0)]] + !String.IsEqual(Window.Property(idea),2) + String.IsEqual(Skin.String(idea1),2) + [Integer.IsEqual(Container(562).CurrentItem,1) | Integer.IsEqual(Container(562).CurrentItem,3) | Integer.IsEqual(Container(562).CurrentItem,5) | Integer.IsEqual(Container(562).CurrentItem,7) | Integer.IsEqual(Container(562).CurrentItem,9) | Integer.IsEqual(Container(562).CurrentItem,11) | Integer.IsEqual(Container(562).CurrentItem,13) | Integer.IsEqual(Container(562).CurrentItem,15) | Integer.IsEqual(Container(562).CurrentItem,17) | Integer.IsEqual(Container(562).CurrentItem,19) | Integer.IsEqual(Container(562).CurrentItem,21)]">$INFO[Container(562).ListItem.Art(fanart)]</value>
+    <value condition="[String.IsEmpty(Page.Query) | [Integer.IsEqual(Container(50).NumItems,0) + Integer.IsEqual(Container(53).NumItems,0) + Page.IsLoading]] + [[String.IsEqual(Skin.String(idea1),1) + Integer.IsGreater(Container(561).NumItems,0)] | [String.IsEqual(Skin.String(idea1),2) + Integer.IsGreater(Container(562).NumItems,0)] | [String.IsEqual(Skin.String(idea1),3) + Integer.IsGreater(Container(563).NumItems,0)]] + [[String.IsEqual(Skin.String(idea2),2) + Integer.IsGreater(Container(572).NumItems,0)] | [String.IsEqual(Skin.String(idea2),3) + Integer.IsGreater(Container(573).NumItems,0)] | [String.IsEqual(Skin.String(idea2),4) + Integer.IsGreater(Container(574).NumItems,0)]] + !String.IsEqual(Window.Property(idea),2) + String.IsEqual(Skin.String(idea1),3) + [Integer.IsEqual(Container(563).CurrentItem,1) | Integer.IsEqual(Container(563).CurrentItem,3) | Integer.IsEqual(Container(563).CurrentItem,5) | Integer.IsEqual(Container(563).CurrentItem,7) | Integer.IsEqual(Container(563).CurrentItem,9) | Integer.IsEqual(Container(563).CurrentItem,11) | Integer.IsEqual(Container(563).CurrentItem,13) | Integer.IsEqual(Container(563).CurrentItem,15) | Integer.IsEqual(Container(563).CurrentItem,17) | Integer.IsEqual(Container(563).CurrentItem,19) | Integer.IsEqual(Container(563).CurrentItem,21)]">$INFO[Container(563).ListItem.Art(fanart)]</value>
+    <value condition="[String.IsEmpty(Page.Query) | [Integer.IsEqual(Container(50).NumItems,0) + Integer.IsEqual(Container(53).NumItems,0) + Page.IsLoading]] + [[String.IsEqual(Skin.String(idea1),1) + Integer.IsGreater(Container(561).NumItems,0)] | [String.IsEqual(Skin.String(idea1),2) + Integer.IsGreater(Container(562).NumItems,0)] | [String.IsEqual(Skin.String(idea1),3) + Integer.IsGreater(Container(563).NumItems,0)]] + [[String.IsEqual(Skin.String(idea2),2) + Integer.IsGreater(Container(572).NumItems,0)] | [String.IsEqual(Skin.String(idea2),3) + Integer.IsGreater(Container(573).NumItems,0)] | [String.IsEqual(Skin.String(idea2),4) + Integer.IsGreater(Container(574).NumItems,0)]] + String.IsEqual(Window.Property(idea),2) + String.IsEqual(Skin.String(idea2),2) + [Integer.IsEqual(Container(572).CurrentItem,1) | Integer.IsEqual(Container(572).CurrentItem,3) | Integer.IsEqual(Container(572).CurrentItem,5) | Integer.IsEqual(Container(572).CurrentItem,7) | Integer.IsEqual(Container(572).CurrentItem,9) | Integer.IsEqual(Container(572).CurrentItem,11) | Integer.IsEqual(Container(572).CurrentItem,13) | Integer.IsEqual(Container(572).CurrentItem,15) | Integer.IsEqual(Container(572).CurrentItem,17) | Integer.IsEqual(Container(572).CurrentItem,19) | Integer.IsEqual(Container(572).CurrentItem,21)]">$INFO[Container(572).ListItem.Art(fanart)]</value>
+    <value condition="[String.IsEmpty(Page.Query) | [Integer.IsEqual(Container(50).NumItems,0) + Integer.IsEqual(Container(53).NumItems,0) + Page.IsLoading]] + [[String.IsEqual(Skin.String(idea1),1) + Integer.IsGreater(Container(561).NumItems,0)] | [String.IsEqual(Skin.String(idea1),2) + Integer.IsGreater(Container(562).NumItems,0)] | [String.IsEqual(Skin.String(idea1),3) + Integer.IsGreater(Container(563).NumItems,0)]] + [[String.IsEqual(Skin.String(idea2),2) + Integer.IsGreater(Container(572).NumItems,0)] | [String.IsEqual(Skin.String(idea2),3) + Integer.IsGreater(Container(573).NumItems,0)] | [String.IsEqual(Skin.String(idea2),4) + Integer.IsGreater(Container(574).NumItems,0)]] + String.IsEqual(Window.Property(idea),2) + String.IsEqual(Skin.String(idea2),3) + [Integer.IsEqual(Container(573).CurrentItem,1) | Integer.IsEqual(Container(573).CurrentItem,3) | Integer.IsEqual(Container(573).CurrentItem,5) | Integer.IsEqual(Container(573).CurrentItem,7) | Integer.IsEqual(Container(573).CurrentItem,9) | Integer.IsEqual(Container(573).CurrentItem,11) | Integer.IsEqual(Container(573).CurrentItem,13) | Integer.IsEqual(Container(573).CurrentItem,15) | Integer.IsEqual(Container(573).CurrentItem,17) | Integer.IsEqual(Container(573).CurrentItem,19) | Integer.IsEqual(Container(573).CurrentItem,21)]">$INFO[Container(573).ListItem.Art(fanart)]</value>
+    <value condition="[String.IsEmpty(Page.Query) | [Integer.IsEqual(Container(50).NumItems,0) + Integer.IsEqual(Container(53).NumItems,0) + Page.IsLoading]] + [[String.IsEqual(Skin.String(idea1),1) + Integer.IsGreater(Container(561).NumItems,0)] | [String.IsEqual(Skin.String(idea1),2) + Integer.IsGreater(Container(562).NumItems,0)] | [String.IsEqual(Skin.String(idea1),3) + Integer.IsGreater(Container(563).NumItems,0)]] + [[String.IsEqual(Skin.String(idea2),2) + Integer.IsGreater(Container(572).NumItems,0)] | [String.IsEqual(Skin.String(idea2),3) + Integer.IsGreater(Container(573).NumItems,0)] | [String.IsEqual(Skin.String(idea2),4) + Integer.IsGreater(Container(574).NumItems,0)]] + String.IsEqual(Window.Property(idea),2) + String.IsEqual(Skin.String(idea2),4) + [Integer.IsEqual(Container(574).CurrentItem,1) | Integer.IsEqual(Container(574).CurrentItem,3) | Integer.IsEqual(Container(574).CurrentItem,5) | Integer.IsEqual(Container(574).CurrentItem,7) | Integer.IsEqual(Container(574).CurrentItem,9) | Integer.IsEqual(Container(574).CurrentItem,11) | Integer.IsEqual(Container(574).CurrentItem,13) | Integer.IsEqual(Container(574).CurrentItem,15) | Integer.IsEqual(Container(574).CurrentItem,17) | Integer.IsEqual(Container(574).CurrentItem,19) | Integer.IsEqual(Container(574).CurrentItem,21)]">$INFO[Container(574).ListItem.Art(fanart)]</value>
+    <value condition="[String.IsEmpty(Page.Query) | [Integer.IsEqual(Container(50).NumItems,0) + Integer.IsEqual(Container(53).NumItems,0) + Page.IsLoading]] + ![[[String.IsEqual(Skin.String(idea1),1) + Integer.IsGreater(Container(561).NumItems,0)] | [String.IsEqual(Skin.String(idea1),2) + Integer.IsGreater(Container(562).NumItems,0)] | [String.IsEqual(Skin.String(idea1),3) + Integer.IsGreater(Container(563).NumItems,0)]] + [[String.IsEqual(Skin.String(idea2),2) + Integer.IsGreater(Container(572).NumItems,0)] | [String.IsEqual(Skin.String(idea2),3) + Integer.IsGreater(Container(573).NumItems,0)] | [String.IsEqual(Skin.String(idea2),4) + Integer.IsGreater(Container(574).NumItems,0)]]] + [Integer.IsEqual(Container(55).CurrentItem,1) | Integer.IsEqual(Container(55).CurrentItem,3) | Integer.IsEqual(Container(55).CurrentItem,5) | Integer.IsEqual(Container(55).CurrentItem,8) | Integer.IsEqual(Container(55).CurrentItem,10) | Integer.IsEqual(Container(55).CurrentItem,12) | Integer.IsEqual(Container(55).CurrentItem,13) | Integer.IsEqual(Container(55).CurrentItem,15) | Integer.IsEqual(Container(55).CurrentItem,17) | Integer.IsEqual(Container(55).CurrentItem,20) | Integer.IsEqual(Container(55).CurrentItem,22) | Integer.IsEqual(Container(55).CurrentItem,24) | Integer.IsEqual(Container(55).CurrentItem,25) | Integer.IsEqual(Container(55).CurrentItem,27) | Integer.IsEqual(Container(55).CurrentItem,29) | Integer.IsEqual(Container(55).CurrentItem,32) | Integer.IsEqual(Container(55).CurrentItem,34) | Integer.IsEqual(Container(55).CurrentItem,36) | Integer.IsEqual(Container(55).CurrentItem,37) | Integer.IsEqual(Container(55).CurrentItem,39) | Integer.IsEqual(Container(55).CurrentItem,41)]">$INFO[Container(55).ListItem.Art(fanart)]</value>
+    <value/>
+  </variable>
+  <variable name="Picture55B">
+    <value condition="[String.IsEmpty(Page.Query) | [Integer.IsEqual(Container(50).NumItems,0) + Integer.IsEqual(Container(53).NumItems,0) + Page.IsLoading]] + [[String.IsEqual(Skin.String(idea1),1) + Integer.IsGreater(Container(561).NumItems,0)] | [String.IsEqual(Skin.String(idea1),2) + Integer.IsGreater(Container(562).NumItems,0)] | [String.IsEqual(Skin.String(idea1),3) + Integer.IsGreater(Container(563).NumItems,0)]] + [[String.IsEqual(Skin.String(idea2),2) + Integer.IsGreater(Container(572).NumItems,0)] | [String.IsEqual(Skin.String(idea2),3) + Integer.IsGreater(Container(573).NumItems,0)] | [String.IsEqual(Skin.String(idea2),4) + Integer.IsGreater(Container(574).NumItems,0)]] + !String.IsEqual(Window.Property(idea),2) + String.IsEqual(Skin.String(idea1),1) + ![Integer.IsEqual(Container(561).CurrentItem,1) | Integer.IsEqual(Container(561).CurrentItem,3) | Integer.IsEqual(Container(561).CurrentItem,5) | Integer.IsEqual(Container(561).CurrentItem,7) | Integer.IsEqual(Container(561).CurrentItem,9) | Integer.IsEqual(Container(561).CurrentItem,11) | Integer.IsEqual(Container(561).CurrentItem,13) | Integer.IsEqual(Container(561).CurrentItem,15) | Integer.IsEqual(Container(561).CurrentItem,17) | Integer.IsEqual(Container(561).CurrentItem,19) | Integer.IsEqual(Container(561).CurrentItem,21)]">$INFO[Container(561).ListItem.Art(fanart)]</value>
+    <value condition="[String.IsEmpty(Page.Query) | [Integer.IsEqual(Container(50).NumItems,0) + Integer.IsEqual(Container(53).NumItems,0) + Page.IsLoading]] + [[String.IsEqual(Skin.String(idea1),1) + Integer.IsGreater(Container(561).NumItems,0)] | [String.IsEqual(Skin.String(idea1),2) + Integer.IsGreater(Container(562).NumItems,0)] | [String.IsEqual(Skin.String(idea1),3) + Integer.IsGreater(Container(563).NumItems,0)]] + [[String.IsEqual(Skin.String(idea2),2) + Integer.IsGreater(Container(572).NumItems,0)] | [String.IsEqual(Skin.String(idea2),3) + Integer.IsGreater(Container(573).NumItems,0)] | [String.IsEqual(Skin.String(idea2),4) + Integer.IsGreater(Container(574).NumItems,0)]] + !String.IsEqual(Window.Property(idea),2) + String.IsEqual(Skin.String(idea1),2) + ![Integer.IsEqual(Container(562).CurrentItem,1) | Integer.IsEqual(Container(562).CurrentItem,3) | Integer.IsEqual(Container(562).CurrentItem,5) | Integer.IsEqual(Container(562).CurrentItem,7) | Integer.IsEqual(Container(562).CurrentItem,9) | Integer.IsEqual(Container(562).CurrentItem,11) | Integer.IsEqual(Container(562).CurrentItem,13) | Integer.IsEqual(Container(562).CurrentItem,15) | Integer.IsEqual(Container(562).CurrentItem,17) | Integer.IsEqual(Container(562).CurrentItem,19) | Integer.IsEqual(Container(562).CurrentItem,21)]">$INFO[Container(562).ListItem.Art(fanart)]</value>
+    <value condition="[String.IsEmpty(Page.Query) | [Integer.IsEqual(Container(50).NumItems,0) + Integer.IsEqual(Container(53).NumItems,0) + Page.IsLoading]] + [[String.IsEqual(Skin.String(idea1),1) + Integer.IsGreater(Container(561).NumItems,0)] | [String.IsEqual(Skin.String(idea1),2) + Integer.IsGreater(Container(562).NumItems,0)] | [String.IsEqual(Skin.String(idea1),3) + Integer.IsGreater(Container(563).NumItems,0)]] + [[String.IsEqual(Skin.String(idea2),2) + Integer.IsGreater(Container(572).NumItems,0)] | [String.IsEqual(Skin.String(idea2),3) + Integer.IsGreater(Container(573).NumItems,0)] | [String.IsEqual(Skin.String(idea2),4) + Integer.IsGreater(Container(574).NumItems,0)]] + !String.IsEqual(Window.Property(idea),2) + String.IsEqual(Skin.String(idea1),3) + ![Integer.IsEqual(Container(563).CurrentItem,1) | Integer.IsEqual(Container(563).CurrentItem,3) | Integer.IsEqual(Container(563).CurrentItem,5) | Integer.IsEqual(Container(563).CurrentItem,7) | Integer.IsEqual(Container(563).CurrentItem,9) | Integer.IsEqual(Container(563).CurrentItem,11) | Integer.IsEqual(Container(563).CurrentItem,13) | Integer.IsEqual(Container(563).CurrentItem,15) | Integer.IsEqual(Container(563).CurrentItem,17) | Integer.IsEqual(Container(563).CurrentItem,19) | Integer.IsEqual(Container(563).CurrentItem,21)]">$INFO[Container(563).ListItem.Art(fanart)]</value>
+    <value condition="[String.IsEmpty(Page.Query) | [Integer.IsEqual(Container(50).NumItems,0) + Integer.IsEqual(Container(53).NumItems,0) + Page.IsLoading]] + [[String.IsEqual(Skin.String(idea1),1) + Integer.IsGreater(Container(561).NumItems,0)] | [String.IsEqual(Skin.String(idea1),2) + Integer.IsGreater(Container(562).NumItems,0)] | [String.IsEqual(Skin.String(idea1),3) + Integer.IsGreater(Container(563).NumItems,0)]] + [[String.IsEqual(Skin.String(idea2),2) + Integer.IsGreater(Container(572).NumItems,0)] | [String.IsEqual(Skin.String(idea2),3) + Integer.IsGreater(Container(573).NumItems,0)] | [String.IsEqual(Skin.String(idea2),4) + Integer.IsGreater(Container(574).NumItems,0)]] + String.IsEqual(Window.Property(idea),2) + String.IsEqual(Skin.String(idea2),2) + ![Integer.IsEqual(Container(572).CurrentItem,1) | Integer.IsEqual(Container(572).CurrentItem,3) | Integer.IsEqual(Container(572).CurrentItem,5) | Integer.IsEqual(Container(572).CurrentItem,7) | Integer.IsEqual(Container(572).CurrentItem,9) | Integer.IsEqual(Container(572).CurrentItem,11) | Integer.IsEqual(Container(572).CurrentItem,13) | Integer.IsEqual(Container(572).CurrentItem,15) | Integer.IsEqual(Container(572).CurrentItem,17) | Integer.IsEqual(Container(572).CurrentItem,19) | Integer.IsEqual(Container(572).CurrentItem,21)]">$INFO[Container(572).ListItem.Art(fanart)]</value>
+    <value condition="[String.IsEmpty(Page.Query) | [Integer.IsEqual(Container(50).NumItems,0) + Integer.IsEqual(Container(53).NumItems,0) + Page.IsLoading]] + [[String.IsEqual(Skin.String(idea1),1) + Integer.IsGreater(Container(561).NumItems,0)] | [String.IsEqual(Skin.String(idea1),2) + Integer.IsGreater(Container(562).NumItems,0)] | [String.IsEqual(Skin.String(idea1),3) + Integer.IsGreater(Container(563).NumItems,0)]] + [[String.IsEqual(Skin.String(idea2),2) + Integer.IsGreater(Container(572).NumItems,0)] | [String.IsEqual(Skin.String(idea2),3) + Integer.IsGreater(Container(573).NumItems,0)] | [String.IsEqual(Skin.String(idea2),4) + Integer.IsGreater(Container(574).NumItems,0)]] + String.IsEqual(Window.Property(idea),2) + String.IsEqual(Skin.String(idea2),3) + ![Integer.IsEqual(Container(573).CurrentItem,1) | Integer.IsEqual(Container(573).CurrentItem,3) | Integer.IsEqual(Container(573).CurrentItem,5) | Integer.IsEqual(Container(573).CurrentItem,7) | Integer.IsEqual(Container(573).CurrentItem,9) | Integer.IsEqual(Container(573).CurrentItem,11) | Integer.IsEqual(Container(573).CurrentItem,13) | Integer.IsEqual(Container(573).CurrentItem,15) | Integer.IsEqual(Container(573).CurrentItem,17) | Integer.IsEqual(Container(573).CurrentItem,19) | Integer.IsEqual(Container(573).CurrentItem,21)]">$INFO[Container(573).ListItem.Art(fanart)]</value>
+    <value condition="[String.IsEmpty(Page.Query) | [Integer.IsEqual(Container(50).NumItems,0) + Integer.IsEqual(Container(53).NumItems,0) + Page.IsLoading]] + [[String.IsEqual(Skin.String(idea1),1) + Integer.IsGreater(Container(561).NumItems,0)] | [String.IsEqual(Skin.String(idea1),2) + Integer.IsGreater(Container(562).NumItems,0)] | [String.IsEqual(Skin.String(idea1),3) + Integer.IsGreater(Container(563).NumItems,0)]] + [[String.IsEqual(Skin.String(idea2),2) + Integer.IsGreater(Container(572).NumItems,0)] | [String.IsEqual(Skin.String(idea2),3) + Integer.IsGreater(Container(573).NumItems,0)] | [String.IsEqual(Skin.String(idea2),4) + Integer.IsGreater(Container(574).NumItems,0)]] + String.IsEqual(Window.Property(idea),2) + String.IsEqual(Skin.String(idea2),4) + ![Integer.IsEqual(Container(574).CurrentItem,1) | Integer.IsEqual(Container(574).CurrentItem,3) | Integer.IsEqual(Container(574).CurrentItem,5) | Integer.IsEqual(Container(574).CurrentItem,7) | Integer.IsEqual(Container(574).CurrentItem,9) | Integer.IsEqual(Container(574).CurrentItem,11) | Integer.IsEqual(Container(574).CurrentItem,13) | Integer.IsEqual(Container(574).CurrentItem,15) | Integer.IsEqual(Container(574).CurrentItem,17) | Integer.IsEqual(Container(574).CurrentItem,19) | Integer.IsEqual(Container(574).CurrentItem,21)]">$INFO[Container(574).ListItem.Art(fanart)]</value>
+    <value condition="[String.IsEmpty(Page.Query) | [Integer.IsEqual(Container(50).NumItems,0) + Integer.IsEqual(Container(53).NumItems,0) + Page.IsLoading]] + ![[[String.IsEqual(Skin.String(idea1),1) + Integer.IsGreater(Container(561).NumItems,0)] | [String.IsEqual(Skin.String(idea1),2) + Integer.IsGreater(Container(562).NumItems,0)] | [String.IsEqual(Skin.String(idea1),3) + Integer.IsGreater(Container(563).NumItems,0)]] + [[String.IsEqual(Skin.String(idea2),2) + Integer.IsGreater(Container(572).NumItems,0)] | [String.IsEqual(Skin.String(idea2),3) + Integer.IsGreater(Container(573).NumItems,0)] | [String.IsEqual(Skin.String(idea2),4) + Integer.IsGreater(Container(574).NumItems,0)]]] + [Integer.IsEqual(Container(55).CurrentItem,2) | Integer.IsEqual(Container(55).CurrentItem,4) | Integer.IsEqual(Container(55).CurrentItem,6) | Integer.IsEqual(Container(55).CurrentItem,7) | Integer.IsEqual(Container(55).CurrentItem,9) | Integer.IsEqual(Container(55).CurrentItem,11) | Integer.IsEqual(Container(55).CurrentItem,14) | Integer.IsEqual(Container(55).CurrentItem,16) | Integer.IsEqual(Container(55).CurrentItem,18) | Integer.IsEqual(Container(55).CurrentItem,19) | Integer.IsEqual(Container(55).CurrentItem,21) | Integer.IsEqual(Container(55).CurrentItem,23) | Integer.IsEqual(Container(55).CurrentItem,26) | Integer.IsEqual(Container(55).CurrentItem,28) | Integer.IsEqual(Container(55).CurrentItem,30) | Integer.IsEqual(Container(55).CurrentItem,31) | Integer.IsEqual(Container(55).CurrentItem,33) | Integer.IsEqual(Container(55).CurrentItem,35) | Integer.IsEqual(Container(55).CurrentItem,38) | Integer.IsEqual(Container(55).CurrentItem,40) | Integer.IsEqual(Container(55).CurrentItem,42)]">$INFO[Container(55).ListItem.Art(fanart)]</value>
+    <value/>
+  </variable>
+  <variable name="Picture50A">
+    <value condition="!String.IsEmpty(Page.Query) + String.IsEmpty(Window.Property(only)) + Integer.IsGreater(Container(50).NumItems,0) + !Page.IsLoading + [Integer.IsEqual(Container(50).CurrentItem,1) | Integer.IsEqual(Container(50).CurrentItem,3) | Integer.IsEqual(Container(50).CurrentItem,5) | Integer.IsEqual(Container(50).CurrentItem,8) | Integer.IsEqual(Container(50).CurrentItem,10) | Integer.IsEqual(Container(50).CurrentItem,12) | Integer.IsEqual(Container(50).CurrentItem,13) | Integer.IsEqual(Container(50).CurrentItem,15) | Integer.IsEqual(Container(50).CurrentItem,17) | Integer.IsEqual(Container(50).CurrentItem,20) | Integer.IsEqual(Container(50).CurrentItem,22) | Integer.IsEqual(Container(50).CurrentItem,24) | Integer.IsEqual(Container(50).CurrentItem,25) | Integer.IsEqual(Container(50).CurrentItem,27) | Integer.IsEqual(Container(50).CurrentItem,29) | Integer.IsEqual(Container(50).CurrentItem,32) | Integer.IsEqual(Container(50).CurrentItem,34) | Integer.IsEqual(Container(50).CurrentItem,36) | Integer.IsEqual(Container(50).CurrentItem,37) | Integer.IsEqual(Container(50).CurrentItem,39) | Integer.IsEqual(Container(50).CurrentItem,41)]">$INFO[Container(50).ListItem.Art(fanart)]</value>
+    <value/>
+  </variable>
+  <variable name="Picture50B">
+    <value condition="!String.IsEmpty(Page.Query) + String.IsEmpty(Window.Property(only)) + Integer.IsGreater(Container(50).NumItems,0) + !Page.IsLoading + [Integer.IsEqual(Container(50).CurrentItem,2) | Integer.IsEqual(Container(50).CurrentItem,4) | Integer.IsEqual(Container(50).CurrentItem,6) | Integer.IsEqual(Container(50).CurrentItem,7) | Integer.IsEqual(Container(50).CurrentItem,9) | Integer.IsEqual(Container(50).CurrentItem,11) | Integer.IsEqual(Container(50).CurrentItem,14) | Integer.IsEqual(Container(50).CurrentItem,16) | Integer.IsEqual(Container(50).CurrentItem,18) | Integer.IsEqual(Container(50).CurrentItem,19) | Integer.IsEqual(Container(50).CurrentItem,21) | Integer.IsEqual(Container(50).CurrentItem,23) | Integer.IsEqual(Container(50).CurrentItem,26) | Integer.IsEqual(Container(50).CurrentItem,28) | Integer.IsEqual(Container(50).CurrentItem,30) | Integer.IsEqual(Container(50).CurrentItem,31) | Integer.IsEqual(Container(50).CurrentItem,33) | Integer.IsEqual(Container(50).CurrentItem,35) | Integer.IsEqual(Container(50).CurrentItem,38) | Integer.IsEqual(Container(50).CurrentItem,40) | Integer.IsEqual(Container(50).CurrentItem,42)]">$INFO[Container(50).ListItem.Art(fanart)]</value>
+    <value/>
+  </variable>
+  <variable name="Picture51A">
+    <value condition="!String.IsEmpty(Page.Query) + String.IsEqual(Window.Property(only),movies) + Integer.IsGreater(Container(51).NumItems,0) + !Page.IsLoading + [Integer.IsEqual(Container(51).CurrentItem,1) | Integer.IsEqual(Container(51).CurrentItem,3) | Integer.IsEqual(Container(51).CurrentItem,5) | Integer.IsEqual(Container(51).CurrentItem,8) | Integer.IsEqual(Container(51).CurrentItem,10) | Integer.IsEqual(Container(51).CurrentItem,12) | Integer.IsEqual(Container(51).CurrentItem,13) | Integer.IsEqual(Container(51).CurrentItem,15) | Integer.IsEqual(Container(51).CurrentItem,17) | Integer.IsEqual(Container(51).CurrentItem,20) | Integer.IsEqual(Container(51).CurrentItem,22) | Integer.IsEqual(Container(51).CurrentItem,24) | Integer.IsEqual(Container(51).CurrentItem,25) | Integer.IsEqual(Container(51).CurrentItem,27) | Integer.IsEqual(Container(51).CurrentItem,29) | Integer.IsEqual(Container(51).CurrentItem,32) | Integer.IsEqual(Container(51).CurrentItem,34) | Integer.IsEqual(Container(51).CurrentItem,36) | Integer.IsEqual(Container(51).CurrentItem,37) | Integer.IsEqual(Container(51).CurrentItem,39) | Integer.IsEqual(Container(51).CurrentItem,41)]">$INFO[Container(51).ListItem.Art(fanart)]</value>
+    <value/>
+  </variable>
+  <variable name="Picture51B">
+    <value condition="!String.IsEmpty(Page.Query) + String.IsEqual(Window.Property(only),movies) + Integer.IsGreater(Container(51).NumItems,0) + !Page.IsLoading + [Integer.IsEqual(Container(51).CurrentItem,2) | Integer.IsEqual(Container(51).CurrentItem,4) | Integer.IsEqual(Container(51).CurrentItem,6) | Integer.IsEqual(Container(51).CurrentItem,7) | Integer.IsEqual(Container(51).CurrentItem,9) | Integer.IsEqual(Container(51).CurrentItem,11) | Integer.IsEqual(Container(51).CurrentItem,14) | Integer.IsEqual(Container(51).CurrentItem,16) | Integer.IsEqual(Container(51).CurrentItem,18) | Integer.IsEqual(Container(51).CurrentItem,19) | Integer.IsEqual(Container(51).CurrentItem,21) | Integer.IsEqual(Container(51).CurrentItem,23) | Integer.IsEqual(Container(51).CurrentItem,26) | Integer.IsEqual(Container(51).CurrentItem,28) | Integer.IsEqual(Container(51).CurrentItem,30) | Integer.IsEqual(Container(51).CurrentItem,31) | Integer.IsEqual(Container(51).CurrentItem,33) | Integer.IsEqual(Container(51).CurrentItem,35) | Integer.IsEqual(Container(51).CurrentItem,38) | Integer.IsEqual(Container(51).CurrentItem,40) | Integer.IsEqual(Container(51).CurrentItem,42)]">$INFO[Container(51).ListItem.Art(fanart)]</value>
+    <value/>
+  </variable>
+  <variable name="Picture52A">
+    <value condition="!String.IsEmpty(Page.Query) + String.IsEqual(Window.Property(only),shows) + Integer.IsGreater(Container(52).NumItems,0) + !Page.IsLoading + [Integer.IsEqual(Container(52).CurrentItem,1) | Integer.IsEqual(Container(52).CurrentItem,3) | Integer.IsEqual(Container(52).CurrentItem,5) | Integer.IsEqual(Container(52).CurrentItem,8) | Integer.IsEqual(Container(52).CurrentItem,10) | Integer.IsEqual(Container(52).CurrentItem,12) | Integer.IsEqual(Container(52).CurrentItem,13) | Integer.IsEqual(Container(52).CurrentItem,15) | Integer.IsEqual(Container(52).CurrentItem,17) | Integer.IsEqual(Container(52).CurrentItem,20) | Integer.IsEqual(Container(52).CurrentItem,22) | Integer.IsEqual(Container(52).CurrentItem,24) | Integer.IsEqual(Container(52).CurrentItem,25) | Integer.IsEqual(Container(52).CurrentItem,27) | Integer.IsEqual(Container(52).CurrentItem,29) | Integer.IsEqual(Container(52).CurrentItem,32) | Integer.IsEqual(Container(52).CurrentItem,34) | Integer.IsEqual(Container(52).CurrentItem,36) | Integer.IsEqual(Container(52).CurrentItem,37) | Integer.IsEqual(Container(52).CurrentItem,39) | Integer.IsEqual(Container(52).CurrentItem,41)]">$INFO[Container(52).ListItem.Art(fanart)]</value>
+    <value/>
+  </variable>
+  <variable name="Picture52B">
+    <value condition="!String.IsEmpty(Page.Query) + String.IsEqual(Window.Property(only),shows) + Integer.IsGreater(Container(52).NumItems,0) + !Page.IsLoading + [Integer.IsEqual(Container(52).CurrentItem,2) | Integer.IsEqual(Container(52).CurrentItem,4) | Integer.IsEqual(Container(52).CurrentItem,6) | Integer.IsEqual(Container(52).CurrentItem,7) | Integer.IsEqual(Container(52).CurrentItem,9) | Integer.IsEqual(Container(52).CurrentItem,11) | Integer.IsEqual(Container(52).CurrentItem,14) | Integer.IsEqual(Container(52).CurrentItem,16) | Integer.IsEqual(Container(52).CurrentItem,18) | Integer.IsEqual(Container(52).CurrentItem,19) | Integer.IsEqual(Container(52).CurrentItem,21) | Integer.IsEqual(Container(52).CurrentItem,23) | Integer.IsEqual(Container(52).CurrentItem,26) | Integer.IsEqual(Container(52).CurrentItem,28) | Integer.IsEqual(Container(52).CurrentItem,30) | Integer.IsEqual(Container(52).CurrentItem,31) | Integer.IsEqual(Container(52).CurrentItem,33) | Integer.IsEqual(Container(52).CurrentItem,35) | Integer.IsEqual(Container(52).CurrentItem,38) | Integer.IsEqual(Container(52).CurrentItem,40) | Integer.IsEqual(Container(52).CurrentItem,42)]">$INFO[Container(52).ListItem.Art(fanart)]</value>
+    <value/>
+  </variable>
+  <!-- Before you type: what is trending, with the word from your server, else the films of the big card on Home. -->
+  <variable name="SearchStart">
+    <value condition="[[String.IsEqual(Skin.String(idea1),1) + Integer.IsGreater(Container(561).NumItems,0)] | [String.IsEqual(Skin.String(idea1),2) + Integer.IsGreater(Container(562).NumItems,0)] | [String.IsEqual(Skin.String(idea1),3) + Integer.IsGreater(Container(563).NumItems,0)]] + [[String.IsEqual(Skin.String(idea2),2) + Integer.IsGreater(Container(572).NumItems,0)] | [String.IsEqual(Skin.String(idea2),3) + Integer.IsGreater(Container(573).NumItems,0)] | [String.IsEqual(Skin.String(idea2),4) + Integer.IsGreater(Container(574).NumItems,0)]]">$INFO[Skin.String(trendword)]</value>
+    <value>$LOCALIZE[searchideas]</value>
+  </variable>
+  <variable name="TabAll">
+    <value condition="String.IsEmpty(Window.Property(only))">menufocus</value>
+    <value>none</value>
+  </variable>
+  <variable name="TabMovies">
+    <value condition="String.IsEqual(Window.Property(only),movies)">menufocus</value>
+    <value>none</value>
+  </variable>
+  <variable name="TabShows">
+    <value condition="String.IsEqual(Window.Property(only),shows)">menufocus</value>
+    <value>none</value>
+  </variable>
+  <variable name="TabPeople">
+    <value condition="String.IsEqual(Window.Property(only),people)">menufocus</value>
+    <value>none</value>
+  </variable>
+  <!-- How many there are. Nothing instead of 0: while the first search runs there are none yet. -->
+  <variable name="Count50">
+    <value condition="Integer.IsGreater(Container(50).NumItems,0)">$INFO[Container(50).NumItems,  ]</value>
+    <value/>
+  </variable>
+  <variable name="Count51">
+    <value condition="Integer.IsGreater(Container(51).NumItems,0)">$INFO[Container(51).NumItems,  ]</value>
+    <value/>
+  </variable>
+  <variable name="Count52">
+    <value condition="Integer.IsGreater(Container(52).NumItems,0)">$INFO[Container(52).NumItems,  ]</value>
+    <value/>
+  </variable>
+  <variable name="Count53">
+    <value condition="Integer.IsGreater(Container(53).NumItems,0)">$INFO[Container(53).NumItems,  ]</value>
+    <value/>
+  </variable>
+
+  <include name="SearchKey">
+    <param name="id"/>
+    <param name="width"/>
+    <param name="icon"/>
+    <definition>
+      <control type="button" id="$PARAM[id]">
+        <width>$PARAM[width]</width>
+        <height>56</height>
+        <radius>12</radius>
+        <align>center</align>
+        <icon size="28">$PARAM[icon]</icon>
+        <color>menufocus</color>
+        <focuscolor>focus</focuscolor>
+        <textcolor>text</textcolor>
+        <focusedcolor>onfocus</focusedcolor>
+        <label></label>
+        <nested/>
+      </control>
+    </definition>
+  </include>
+
+  <!-- All, films, shows, cast, each with how many there are. -->
+  <include name="SearchTab">
+    <param name="id"/>
+    <param name="fill"/>
+    <param name="label"/>
+    <param name="count"/>
+    <definition>
+      <control type="button" id="$PARAM[id]">
+        <width>auto</width>
+        <height>56</height>
+        <radius>28</radius>
+        <textoffsetx>26</textoffsetx>
+        <font>bodybold</font>
+        <color>$PARAM[fill]</color>
+        <focuscolor>focus</focuscolor>
+        <textcolor>menutext</textcolor>
+        <focusedcolor>onfocus</focusedcolor>
+        <label>$PARAM[label]$PARAM[count]</label>
+        <nested/>
+      </control>
+    </definition>
+  </include>
+
+  <!-- Two rows of six. The name lies behind the poster: it is there at once, and stays when there is no poster. -->
+  <include name="SearchGrid">
+    <param name="id"/>
+    <param name="list"/>
+    <param name="shown"/>
+    <param name="up"/>
+    <definition>
+      <control type="panel" id="$PARAM[id]">
+        <onfocus condition="!String.IsEmpty(Skin.String(holdat))">Skin.Reset(holdat)</onfocus>
+        <left>582</left>
+        <top>460</top>
+        <width>1254</width>
+        <height>600</height>
+        <itemgap>0</itemgap>
+        <focusposition>300</focusposition>
+        <scrolltime>280</scrolltime>
+        <content>$PARAM[list]</content>
+        <visible>$PARAM[shown]</visible>
+        <onup>SetFocus($PARAM[up])</onup>
+        <ondown>noop</ondown>
+        <onleft>SetFocus(110)</onleft>
+        <onright>noop</onright>
+        <nested/>
+        <itemlayout width="209" height="300">
+          <control type="group">
+            <left>8</left>
+            <top>8</top>
+            <width>190</width>
+            <height>284</height>
+            <control type="image">
+              <radius>14</radius>
+              <color>card</color>
+            </control>
+            <control type="textbox">
+              <left>4</left>
+              <width>182</width>
+              <height>284</height>
+              <align>center</align>
+              <aligny>center</aligny>
+              <font>tag</font>
+              <textcolor>soft</textcolor>
+              <maxlines>5</maxlines>
+              <label>$INFO[ListItem.Title]</label>
+            </control>
+            <control type="image">
+              <radius>14</radius>
+              <texture>$INFO[ListItem.Art(poster)]</texture>
+              <aspectratio>scale</aspectratio>
+              <fadetime>200</fadetime>
+            </control>
+            <include content="Sweep"><param name="width" value="190"/><param name="height" value="284"/></include>
+            <control type="image">
+              <left>-7</left>
+              <top>-7</top>
+              <width>204</width>
+              <height>298</height>
+              <radius>20</radius>
+              <border size="4">focus</border>
+              <visible>ListItem.HasFocus</visible>
+            </control>
+          </control>
+        </itemlayout>
+      </control>
+    </definition>
+  </include>
+
+  <include name="SearchWords">
+    <param name="of"/>
+    <param name="shown"/>
+    <definition>
+      <control type="grouplist">
+        <left>40</left>
+        <width>800</width>
+        <height>260</height>
+        <orientation>vertical</orientation>
+        <aligny>center</aligny>
+        <itemgap>6</itemgap>
+        <visible>$PARAM[shown]</visible>
+        <control type="textbox">
+          <width>800</width>
+          <maxlines>2</maxlines>
+          <font>menubold</font>
+          <linespacing>-4</linespacing>
+          <textcolor>text</textcolor>
+          <label>$INFO[Container($PARAM[of]).ListItem.Title]</label>
+        </control>
+        <control type="group">
+          <width>800</width>
+          <height>36</height>
+          <include content="Facts"><param name="of" value="Container($PARAM[of]).ListItem"/></include>
+        </control>
+        <control type="textbox">
+          <width>760</width>
+          <maxlines>3</maxlines>
+          <font>info</font>
+          <textcolor>soft</textcolor>
+          <label>$INFO[Container($PARAM[of]).ListItem.Plot]</label>
+        </control>
+      </control>
+    </definition>
+  </include>
+
+  <!-- What is trending, while nothing is typed: the first catalog of that kind above, the second below it (movies and shows, most of the
+       time). The home page finds them by their names (sort.includes.xml) and writes their numbers down: Skin.String(idea1) and (idea2).
+       Only the first four libraries can stand here. -->
+  <include name="IdeaRow">
+    <param name="id"/>
+    <param name="k"/>
+    <param name="top"/>
+    <param name="row"/>
+    <param name="up"/>
+    <param name="down"/>
+    <definition>
+      <control type="list" id="$PARAM[id]">
+        <left>582</left>
+        <top>$PARAM[top]</top>
+        <width>1254</width>
+        <height>300</height>
+        <content>home.library($PARAM[k])</content>
+        <scrolltime>280</scrolltime>
+        <visible>[String.IsEmpty(Page.Query) | [Integer.IsEqual(Container(50).NumItems,0) + Integer.IsEqual(Container(53).NumItems,0) + Page.IsLoading]] + [[String.IsEqual(Skin.String(idea1),1) + Integer.IsGreater(Container(561).NumItems,0)] | [String.IsEqual(Skin.String(idea1),2) + Integer.IsGreater(Container(562).NumItems,0)] | [String.IsEqual(Skin.String(idea1),3) + Integer.IsGreater(Container(563).NumItems,0)]] + [[String.IsEqual(Skin.String(idea2),2) + Integer.IsGreater(Container(572).NumItems,0)] | [String.IsEqual(Skin.String(idea2),3) + Integer.IsGreater(Container(573).NumItems,0)] | [String.IsEqual(Skin.String(idea2),4) + Integer.IsGreater(Container(574).NumItems,0)]] + String.IsEqual(Skin.String(idea$PARAM[row]),$PARAM[k])</visible>
+        <onfocus condition="!String.IsEmpty(Skin.String(holdat))">Skin.Reset(holdat)</onfocus>
+        <onfocus>SetProperty(idea,$PARAM[row])</onfocus>
+        <onup>SetFocus($PARAM[up])</onup>
+        <ondown>SetFocus($PARAM[down])</ondown>
+        <onleft>SetFocus(110)</onleft>
+        <onright>noop</onright>
+        <itemlayout width="209" height="300">
+          <control type="image">
+            <left>8</left>
+            <top>8</top>
+            <width>190</width>
+            <height>284</height>
+            <radius>14</radius>
+            <color>card</color>
+            <texture>$INFO[ListItem.Art(poster)]</texture>
+            <aspectratio>scale</aspectratio>
+            <fadetime>200</fadetime>
+          </control>
+          <control type="textbox">
+            <left>12</left>
+            <top>8</top>
+            <width>182</width>
+            <height>284</height>
+            <align>center</align>
+            <aligny>center</aligny>
+            <font>tag</font>
+            <textcolor>soft</textcolor>
+            <maxlines>5</maxlines>
+            <label>$INFO[ListItem.Title]</label>
+            <visible>String.IsEmpty(ListItem.Art(poster)) | ListItem.IsSeeAll</visible>
+          </control>
+          <control type="group">
+            <left>8</left>
+            <top>8</top>
+            <width>190</width>
+            <height>284</height>
+            <include content="Sweep"><param name="width" value="190"/><param name="height" value="284"/></include>
+          </control>
+          <control type="image">
+            <left>1</left>
+            <top>1</top>
+            <width>204</width>
+            <height>298</height>
+            <radius>20</radius>
+            <border size="4">focus</border>
+            <visible>ListItem.HasFocus</visible>
+          </control>
+        </itemlayout>
+      </control>
+    </definition>
+  </include>
+
+  <include name="IdeaWords">
+    <definition>
+      <control type="grouplist">
+        <left>40</left>
+        <width>800</width>
+        <height>260</height>
+        <orientation>vertical</orientation>
+        <aligny>center</aligny>
+        <itemgap>6</itemgap>
+        <visible>[String.IsEmpty(Page.Query) | [Integer.IsEqual(Container(50).NumItems,0) + Integer.IsEqual(Container(53).NumItems,0) + Page.IsLoading]] + [[String.IsEqual(Skin.String(idea1),1) + Integer.IsGreater(Container(561).NumItems,0)] | [String.IsEqual(Skin.String(idea1),2) + Integer.IsGreater(Container(562).NumItems,0)] | [String.IsEqual(Skin.String(idea1),3) + Integer.IsGreater(Container(563).NumItems,0)]] + [[String.IsEqual(Skin.String(idea2),2) + Integer.IsGreater(Container(572).NumItems,0)] | [String.IsEqual(Skin.String(idea2),3) + Integer.IsGreater(Container(573).NumItems,0)] | [String.IsEqual(Skin.String(idea2),4) + Integer.IsGreater(Container(574).NumItems,0)]]</visible>
+        <control type="textbox">
+          <width>800</width>
+          <maxlines>2</maxlines>
+          <font>menubold</font>
+          <linespacing>-4</linespacing>
+          <textcolor>text</textcolor>
+          <label>$VAR[IdeaTitle]</label>
+        </control>
+        <control type="grouplist">
+          <width>800</width>
+          <height>36</height>
+          <orientation>horizontal</orientation>
+          <itemgap>15</itemgap>
+            <control type="label">
+              <height>36</height>
+              <width>auto</width>
+              <aligny>center</aligny>
+              <font>smallbold</font>
+              <textcolor>match</textcolor>
+              <label>$VAR[IdeaMatch]</label>
+              <visible>[[!String.IsEqual(Window.Property(idea),2) + String.IsEqual(Skin.String(idea1),1) + !String.IsEmpty(Container(561).ListItem.Match)] | [!String.IsEqual(Window.Property(idea),2) + String.IsEqual(Skin.String(idea1),2) + !String.IsEmpty(Container(562).ListItem.Match)] | [!String.IsEqual(Window.Property(idea),2) + String.IsEqual(Skin.String(idea1),3) + !String.IsEmpty(Container(563).ListItem.Match)] | [String.IsEqual(Window.Property(idea),2) + String.IsEqual(Skin.String(idea2),2) + !String.IsEmpty(Container(572).ListItem.Match)] | [String.IsEqual(Window.Property(idea),2) + String.IsEqual(Skin.String(idea2),3) + !String.IsEmpty(Container(573).ListItem.Match)] | [String.IsEqual(Window.Property(idea),2) + String.IsEqual(Skin.String(idea2),4) + !String.IsEmpty(Container(574).ListItem.Match)]]</visible>
+            </control>
+            <control type="label">
+              <height>36</height>
+              <width>auto</width>
+              <aligny>center</aligny>
+              <font>info</font>
+              <textcolor>grey</textcolor>
+              <label>$VAR[IdeaYear]</label>
+              <visible>[[!String.IsEqual(Window.Property(idea),2) + String.IsEqual(Skin.String(idea1),1) + !String.IsEmpty(Container(561).ListItem.Year)] | [!String.IsEqual(Window.Property(idea),2) + String.IsEqual(Skin.String(idea1),2) + !String.IsEmpty(Container(562).ListItem.Year)] | [!String.IsEqual(Window.Property(idea),2) + String.IsEqual(Skin.String(idea1),3) + !String.IsEmpty(Container(563).ListItem.Year)] | [String.IsEqual(Window.Property(idea),2) + String.IsEqual(Skin.String(idea2),2) + !String.IsEmpty(Container(572).ListItem.Year)] | [String.IsEqual(Window.Property(idea),2) + String.IsEqual(Skin.String(idea2),3) + !String.IsEmpty(Container(573).ListItem.Year)] | [String.IsEqual(Window.Property(idea),2) + String.IsEqual(Skin.String(idea2),4) + !String.IsEmpty(Container(574).ListItem.Year)]]</visible>
+            </control>
+            <control type="grouplist">
+              <width>auto</width>
+              <height>36</height>
+              <radius>4</radius>
+              <color>age</color>
+              <orientation>horizontal</orientation>
+              <padding start="10" end="10"/>
+              <visible>[[!String.IsEqual(Window.Property(idea),2) + String.IsEqual(Skin.String(idea1),1) + !String.IsEmpty(Container(561).ListItem.AgeRating)] | [!String.IsEqual(Window.Property(idea),2) + String.IsEqual(Skin.String(idea1),2) + !String.IsEmpty(Container(562).ListItem.AgeRating)] | [!String.IsEqual(Window.Property(idea),2) + String.IsEqual(Skin.String(idea1),3) + !String.IsEmpty(Container(563).ListItem.AgeRating)] | [String.IsEqual(Window.Property(idea),2) + String.IsEqual(Skin.String(idea2),2) + !String.IsEmpty(Container(572).ListItem.AgeRating)] | [String.IsEqual(Window.Property(idea),2) + String.IsEqual(Skin.String(idea2),3) + !String.IsEmpty(Container(573).ListItem.AgeRating)] | [String.IsEqual(Window.Property(idea),2) + String.IsEqual(Skin.String(idea2),4) + !String.IsEmpty(Container(574).ListItem.AgeRating)]]</visible>
+              <control type="label">
+                <height>36</height>
+                <width>auto</width>
+                <aligny>center</aligny>
+                <font>smallbold</font>
+                <textcolor>soft</textcolor>
+                <label>$VAR[IdeaAge]</label>
+              </control>
+            </control>
+            <control type="label">
+              <height>36</height>
+              <width>auto</width>
+              <aligny>center</aligny>
+              <font>info</font>
+              <textcolor>grey</textcolor>
+              <label>$VAR[IdeaLength]</label>
+              <visible>[[!String.IsEqual(Window.Property(idea),2) + String.IsEqual(Skin.String(idea1),1) + !String.IsEmpty(Container(561).ListItem.Length)] | [!String.IsEqual(Window.Property(idea),2) + String.IsEqual(Skin.String(idea1),2) + !String.IsEmpty(Container(562).ListItem.Length)] | [!String.IsEqual(Window.Property(idea),2) + String.IsEqual(Skin.String(idea1),3) + !String.IsEmpty(Container(563).ListItem.Length)] | [String.IsEqual(Window.Property(idea),2) + String.IsEqual(Skin.String(idea2),2) + !String.IsEmpty(Container(572).ListItem.Length)] | [String.IsEqual(Window.Property(idea),2) + String.IsEqual(Skin.String(idea2),3) + !String.IsEmpty(Container(573).ListItem.Length)] | [String.IsEqual(Window.Property(idea),2) + String.IsEqual(Skin.String(idea2),4) + !String.IsEmpty(Container(574).ListItem.Length)]]</visible>
+            </control>
+        </control>
+        <control type="textbox">
+          <width>760</width>
+          <maxlines>3</maxlines>
+          <font>info</font>
+          <textcolor>soft</textcolor>
+          <label>$VAR[IdeaPlot]</label>
+        </control>
+      </control>
+    </definition>
+  </include>
+  <variable name="IdeaTitle">
+    <value condition="!String.IsEqual(Window.Property(idea),2) + String.IsEqual(Skin.String(idea1),1)">$INFO[Container(561).ListItem.Title]</value>
+    <value condition="!String.IsEqual(Window.Property(idea),2) + String.IsEqual(Skin.String(idea1),2)">$INFO[Container(562).ListItem.Title]</value>
+    <value condition="!String.IsEqual(Window.Property(idea),2) + String.IsEqual(Skin.String(idea1),3)">$INFO[Container(563).ListItem.Title]</value>
+    <value condition="String.IsEqual(Window.Property(idea),2) + String.IsEqual(Skin.String(idea2),2)">$INFO[Container(572).ListItem.Title]</value>
+    <value condition="String.IsEqual(Window.Property(idea),2) + String.IsEqual(Skin.String(idea2),3)">$INFO[Container(573).ListItem.Title]</value>
+    <value condition="String.IsEqual(Window.Property(idea),2) + String.IsEqual(Skin.String(idea2),4)">$INFO[Container(574).ListItem.Title]</value>
+  </variable>
+  <variable name="IdeaPlot">
+    <value condition="!String.IsEqual(Window.Property(idea),2) + String.IsEqual(Skin.String(idea1),1)">$INFO[Container(561).ListItem.Plot]</value>
+    <value condition="!String.IsEqual(Window.Property(idea),2) + String.IsEqual(Skin.String(idea1),2)">$INFO[Container(562).ListItem.Plot]</value>
+    <value condition="!String.IsEqual(Window.Property(idea),2) + String.IsEqual(Skin.String(idea1),3)">$INFO[Container(563).ListItem.Plot]</value>
+    <value condition="String.IsEqual(Window.Property(idea),2) + String.IsEqual(Skin.String(idea2),2)">$INFO[Container(572).ListItem.Plot]</value>
+    <value condition="String.IsEqual(Window.Property(idea),2) + String.IsEqual(Skin.String(idea2),3)">$INFO[Container(573).ListItem.Plot]</value>
+    <value condition="String.IsEqual(Window.Property(idea),2) + String.IsEqual(Skin.String(idea2),4)">$INFO[Container(574).ListItem.Plot]</value>
+  </variable>
+  <variable name="IdeaMatch">
+    <value condition="!String.IsEqual(Window.Property(idea),2) + String.IsEqual(Skin.String(idea1),1)">$INFO[Container(561).ListItem.Match]$LOCALIZE[match]</value>
+    <value condition="!String.IsEqual(Window.Property(idea),2) + String.IsEqual(Skin.String(idea1),2)">$INFO[Container(562).ListItem.Match]$LOCALIZE[match]</value>
+    <value condition="!String.IsEqual(Window.Property(idea),2) + String.IsEqual(Skin.String(idea1),3)">$INFO[Container(563).ListItem.Match]$LOCALIZE[match]</value>
+    <value condition="String.IsEqual(Window.Property(idea),2) + String.IsEqual(Skin.String(idea2),2)">$INFO[Container(572).ListItem.Match]$LOCALIZE[match]</value>
+    <value condition="String.IsEqual(Window.Property(idea),2) + String.IsEqual(Skin.String(idea2),3)">$INFO[Container(573).ListItem.Match]$LOCALIZE[match]</value>
+    <value condition="String.IsEqual(Window.Property(idea),2) + String.IsEqual(Skin.String(idea2),4)">$INFO[Container(574).ListItem.Match]$LOCALIZE[match]</value>
+  </variable>
+  <variable name="IdeaYear">
+    <value condition="!String.IsEqual(Window.Property(idea),2) + String.IsEqual(Skin.String(idea1),1)">$INFO[Container(561).ListItem.Year]</value>
+    <value condition="!String.IsEqual(Window.Property(idea),2) + String.IsEqual(Skin.String(idea1),2)">$INFO[Container(562).ListItem.Year]</value>
+    <value condition="!String.IsEqual(Window.Property(idea),2) + String.IsEqual(Skin.String(idea1),3)">$INFO[Container(563).ListItem.Year]</value>
+    <value condition="String.IsEqual(Window.Property(idea),2) + String.IsEqual(Skin.String(idea2),2)">$INFO[Container(572).ListItem.Year]</value>
+    <value condition="String.IsEqual(Window.Property(idea),2) + String.IsEqual(Skin.String(idea2),3)">$INFO[Container(573).ListItem.Year]</value>
+    <value condition="String.IsEqual(Window.Property(idea),2) + String.IsEqual(Skin.String(idea2),4)">$INFO[Container(574).ListItem.Year]</value>
+  </variable>
+  <variable name="IdeaAge">
+    <value condition="!String.IsEqual(Window.Property(idea),2) + String.IsEqual(Skin.String(idea1),1)">$INFO[Container(561).ListItem.AgeRating]</value>
+    <value condition="!String.IsEqual(Window.Property(idea),2) + String.IsEqual(Skin.String(idea1),2)">$INFO[Container(562).ListItem.AgeRating]</value>
+    <value condition="!String.IsEqual(Window.Property(idea),2) + String.IsEqual(Skin.String(idea1),3)">$INFO[Container(563).ListItem.AgeRating]</value>
+    <value condition="String.IsEqual(Window.Property(idea),2) + String.IsEqual(Skin.String(idea2),2)">$INFO[Container(572).ListItem.AgeRating]</value>
+    <value condition="String.IsEqual(Window.Property(idea),2) + String.IsEqual(Skin.String(idea2),3)">$INFO[Container(573).ListItem.AgeRating]</value>
+    <value condition="String.IsEqual(Window.Property(idea),2) + String.IsEqual(Skin.String(idea2),4)">$INFO[Container(574).ListItem.AgeRating]</value>
+  </variable>
+  <variable name="IdeaLength">
+    <value condition="!String.IsEqual(Window.Property(idea),2) + String.IsEqual(Skin.String(idea1),1)">$INFO[Container(561).ListItem.Length]</value>
+    <value condition="!String.IsEqual(Window.Property(idea),2) + String.IsEqual(Skin.String(idea1),2)">$INFO[Container(562).ListItem.Length]</value>
+    <value condition="!String.IsEqual(Window.Property(idea),2) + String.IsEqual(Skin.String(idea1),3)">$INFO[Container(563).ListItem.Length]</value>
+    <value condition="String.IsEqual(Window.Property(idea),2) + String.IsEqual(Skin.String(idea2),2)">$INFO[Container(572).ListItem.Length]</value>
+    <value condition="String.IsEqual(Window.Property(idea),2) + String.IsEqual(Skin.String(idea2),3)">$INFO[Container(573).ListItem.Length]</value>
+    <value condition="String.IsEqual(Window.Property(idea),2) + String.IsEqual(Skin.String(idea2),4)">$INFO[Container(574).ListItem.Length]</value>
+  </variable>
+</includes>

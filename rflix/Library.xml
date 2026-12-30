@@ -1,0 +1,432 @@
+<window name="library">
+  <defaultcontrol>310</defaultcontrol>
+  <onload>ClearProperty(menu)</onload>
+  <!-- Where the hold menu stands depends on the row you are in (holdat). This page changes that, so it puts it back when you leave. -->
+  <onload>Skin.SetString(holdwas2,$INFO[Skin.String(holdwas)])</onload>
+  <onload>Skin.SetString(holdwas,$INFO[Skin.String(holdat)])</onload>
+  <onload>Skin.Reset(holdat)</onload>
+  <!-- "7:15" can be the morning or the evening: RealFin leaves out AM and PM. But an hour like 14:05 or 07:15 is only there on a clock with 24
+       hours, and from then on the library page knows the time of day (clock24). Until then it has no greeting. -->
+  <onload condition="!Skin.HasSetting(clock24) + [String.Contains(System.Time,00:) | String.Contains(System.Time,01:) | String.Contains(System.Time,02:) | String.Contains(System.Time,03:) | String.Contains(System.Time,04:) | String.Contains(System.Time,05:) | String.Contains(System.Time,06:) | String.Contains(System.Time,07:) | String.Contains(System.Time,08:) | String.Contains(System.Time,09:) | String.Contains(System.Time,13:) | String.Contains(System.Time,14:) | String.Contains(System.Time,15:) | String.Contains(System.Time,16:) | String.Contains(System.Time,17:) | String.Contains(System.Time,18:) | String.Contains(System.Time,19:) | String.Contains(System.Time,20:) | String.Contains(System.Time,21:) | String.Contains(System.Time,22:) | String.Contains(System.Time,23:)]">Skin.SetBool(clock24)</onload>
+
+  <background>
+    <control type="image"><color>background</color></control>
+  </background>
+
+  <controls>
+    <!-- One long page like Home: the wall with the title and the buttons, and under it all titles. -->
+    <control type="grouplist" id="11">
+      <width>1920</width><height>1080</height><orientation>vertical</orientation><focusposition>0</focusposition><scrolltime>450</scrolltime>
+      <control type="group" id="20">
+        <height>712</height>
+        <!-- The minute hand of the wall. In odd minutes its rows go one way, in even minutes back. Until the first full minute
+             it is the slide that starts with the page (WindowOpen) that moves them. -->
+        <control type="list" id="290">
+          <width>4</width><height>4</height><visible>false</visible>
+          <content>
+            <item id="1"><label>odd</label><label2>odd</label2><visible>String.Contains(System.Time,:01) | String.Contains(System.Time,:03) | String.Contains(System.Time,:05) | String.Contains(System.Time,:07) | String.Contains(System.Time,:09) | String.Contains(System.Time,:11) | String.Contains(System.Time,:13) | String.Contains(System.Time,:15) | String.Contains(System.Time,:17) | String.Contains(System.Time,:19) | String.Contains(System.Time,:21) | String.Contains(System.Time,:23) | String.Contains(System.Time,:25) | String.Contains(System.Time,:27) | String.Contains(System.Time,:29) | String.Contains(System.Time,:31) | String.Contains(System.Time,:33) | String.Contains(System.Time,:35) | String.Contains(System.Time,:37) | String.Contains(System.Time,:39) | String.Contains(System.Time,:41) | String.Contains(System.Time,:43) | String.Contains(System.Time,:45) | String.Contains(System.Time,:47) | String.Contains(System.Time,:49) | String.Contains(System.Time,:51) | String.Contains(System.Time,:53) | String.Contains(System.Time,:55) | String.Contains(System.Time,:57) | String.Contains(System.Time,:59)</visible></item>
+            <item id="2"><label>even</label><label2>even</label2><visible>![String.Contains(System.Time,:01) | String.Contains(System.Time,:03) | String.Contains(System.Time,:05) | String.Contains(System.Time,:07) | String.Contains(System.Time,:09) | String.Contains(System.Time,:11) | String.Contains(System.Time,:13) | String.Contains(System.Time,:15) | String.Contains(System.Time,:17) | String.Contains(System.Time,:19) | String.Contains(System.Time,:21) | String.Contains(System.Time,:23) | String.Contains(System.Time,:25) | String.Contains(System.Time,:27) | String.Contains(System.Time,:29) | String.Contains(System.Time,:31) | String.Contains(System.Time,:33) | String.Contains(System.Time,:35) | String.Contains(System.Time,:37) | String.Contains(System.Time,:39) | String.Contains(System.Time,:41) | String.Contains(System.Time,:43) | String.Contains(System.Time,:45) | String.Contains(System.Time,:47) | String.Contains(System.Time,:49) | String.Contains(System.Time,:51) | String.Contains(System.Time,:53) | String.Contains(System.Time,:55) | String.Contains(System.Time,:57) | String.Contains(System.Time,:59)]</visible></item>
+          </content>
+          <itemlayout width="4" height="4"/>
+        </control>
+        <!-- The wall, for four sizes of libraries. With at least 92 titles none is on it twice; with fewer than 8 there are only dark tiles. -->
+        <control type="group">
+          <left>-210</left><top>-304</top><width>2340</width><height>1320</height>
+          <animation type="Conditional" condition="true" effect="rotate" start="14" end="14" time="0"/>
+          <control type="group">
+            <visible>!Integer.IsLess(Container(50).NumItems,92)</visible>
+            <animation type="Visible" effect="fade" start="0" end="100" time="400"/>
+            <control type="group"><left>-900</left><top>0</top><height>264</height>
+              <animation type="WindowOpen" effect="slide" start="0,0" end="-400,0" time="60000" tween="sine" easing="out"/>
+              <animation type="Conditional" condition="String.IsEqual(Container(290).ListItem.Label2,odd)" effect="slide" start="0,0" end="-500,0" time="60000" tween="sine" easing="inout"/>
+              <animation type="Conditional" condition="String.IsEqual(Container(290).ListItem.Label2,even)" effect="slide" start="0,0" end="500,0" time="60000" tween="sine" easing="inout"/>
+              <control type="list"><left>180</left><width>2700</width><height>264</height><content>library.items</content><enable>false</enable><itemlayout width="180" height="264"><control type="image"><left>6</left><top>6</top><width>168</width><height>252</height><radius>12</radius><color>wallplate</color><texture>$INFO[ListItem.Art(poster)]</texture><aspectratio>scale</aspectratio><colordiffuse>walltint</colordiffuse><fadetime>250</fadetime></control></itemlayout><focusedlayout width="180" height="264"><control type="image"><left>6</left><top>6</top><width>168</width><height>252</height><radius>12</radius><color>wallplate</color><texture>$INFO[ListItem.Art(poster)]</texture><aspectratio>scale</aspectratio><colordiffuse>walltint</colordiffuse><fadetime>250</fadetime></control></focusedlayout></control>
+            </control>
+            <control type="group"><left>900</left><top>264</top><height>264</height>
+              <animation type="WindowOpen" effect="slide" start="0,0" end="400,0" time="60000" tween="sine" easing="out"/>
+              <animation type="Conditional" condition="String.IsEqual(Container(290).ListItem.Label2,odd)" effect="slide" start="0,0" end="500,0" time="60000" tween="sine" easing="inout"/>
+              <animation type="Conditional" condition="String.IsEqual(Container(290).ListItem.Label2,even)" effect="slide" start="0,0" end="-500,0" time="60000" tween="sine" easing="inout"/>
+              <control type="list"><left>-4320</left><width>6480</width><height>264</height><content>library.items</content><enable>false</enable><itemlayout width="180" height="264"><control type="image"><left>6</left><top>6</top><width>168</width><height>252</height><radius>12</radius><color>wallplate</color><texture>$INFO[ListItem.Art(poster)]</texture><aspectratio>scale</aspectratio><colordiffuse>walltint</colordiffuse><fadetime>250</fadetime></control></itemlayout><focusedlayout width="180" height="264"><control type="image"><left>6</left><top>6</top><width>168</width><height>252</height><radius>12</radius><color>wallplate</color><texture>$INFO[ListItem.Art(poster)]</texture><aspectratio>scale</aspectratio><colordiffuse>walltint</colordiffuse><fadetime>250</fadetime></control></focusedlayout></control>
+            </control>
+            <control type="group"><left>-900</left><top>528</top><height>264</height>
+              <animation type="WindowOpen" effect="slide" start="0,0" end="-400,0" time="60000" tween="sine" easing="out"/>
+              <animation type="Conditional" condition="String.IsEqual(Container(290).ListItem.Label2,odd)" effect="slide" start="0,0" end="-500,0" time="60000" tween="sine" easing="inout"/>
+              <animation type="Conditional" condition="String.IsEqual(Container(290).ListItem.Label2,even)" effect="slide" start="0,0" end="500,0" time="60000" tween="sine" easing="inout"/>
+              <control type="list"><left>-6300</left><width>10440</width><height>264</height><content>library.items</content><enable>false</enable><itemlayout width="180" height="264"><control type="image"><left>6</left><top>6</top><width>168</width><height>252</height><radius>12</radius><color>wallplate</color><texture>$INFO[ListItem.Art(poster)]</texture><aspectratio>scale</aspectratio><colordiffuse>walltint</colordiffuse><fadetime>250</fadetime></control></itemlayout><focusedlayout width="180" height="264"><control type="image"><left>6</left><top>6</top><width>168</width><height>252</height><radius>12</radius><color>wallplate</color><texture>$INFO[ListItem.Art(poster)]</texture><aspectratio>scale</aspectratio><colordiffuse>walltint</colordiffuse><fadetime>250</fadetime></control></focusedlayout></control>
+            </control>
+            <control type="group"><left>900</left><top>792</top><height>264</height>
+              <animation type="WindowOpen" effect="slide" start="0,0" end="400,0" time="60000" tween="sine" easing="out"/>
+              <animation type="Conditional" condition="String.IsEqual(Container(290).ListItem.Label2,odd)" effect="slide" start="0,0" end="500,0" time="60000" tween="sine" easing="inout"/>
+              <animation type="Conditional" condition="String.IsEqual(Container(290).ListItem.Label2,even)" effect="slide" start="0,0" end="-500,0" time="60000" tween="sine" easing="inout"/>
+              <control type="list"><left>-11880</left><width>14040</width><height>264</height><content>library.items</content><enable>false</enable><itemlayout width="180" height="264"><control type="image"><left>6</left><top>6</top><width>168</width><height>252</height><radius>12</radius><color>wallplate</color><texture>$INFO[ListItem.Art(poster)]</texture><aspectratio>scale</aspectratio><colordiffuse>walltint</colordiffuse><fadetime>250</fadetime></control></itemlayout><focusedlayout width="180" height="264"><control type="image"><left>6</left><top>6</top><width>168</width><height>252</height><radius>12</radius><color>wallplate</color><texture>$INFO[ListItem.Art(poster)]</texture><aspectratio>scale</aspectratio><colordiffuse>walltint</colordiffuse><fadetime>250</fadetime></control></focusedlayout></control>
+            </control>
+            <control type="group"><left>-900</left><top>1056</top><height>264</height>
+              <animation type="WindowOpen" effect="slide" start="0,0" end="-400,0" time="60000" tween="sine" easing="out"/>
+              <animation type="Conditional" condition="String.IsEqual(Container(290).ListItem.Label2,odd)" effect="slide" start="0,0" end="-500,0" time="60000" tween="sine" easing="inout"/>
+              <animation type="Conditional" condition="String.IsEqual(Container(290).ListItem.Label2,even)" effect="slide" start="0,0" end="500,0" time="60000" tween="sine" easing="inout"/>
+              <control type="list"><left>-12600</left><width>16560</width><height>264</height><content>library.items</content><enable>false</enable><itemlayout width="180" height="264"><control type="image"><left>6</left><top>6</top><width>168</width><height>252</height><radius>12</radius><color>wallplate</color><texture>$INFO[ListItem.Art(poster)]</texture><aspectratio>scale</aspectratio><colordiffuse>walltint</colordiffuse><fadetime>250</fadetime></control></itemlayout><focusedlayout width="180" height="264"><control type="image"><left>6</left><top>6</top><width>168</width><height>252</height><radius>12</radius><color>wallplate</color><texture>$INFO[ListItem.Art(poster)]</texture><aspectratio>scale</aspectratio><colordiffuse>walltint</colordiffuse><fadetime>250</fadetime></control></focusedlayout></control>
+            </control>
+          </control>
+          <control type="group">
+            <visible>!Integer.IsLess(Container(50).NumItems,42) + Integer.IsLess(Container(50).NumItems,92)</visible>
+            <animation type="Visible" effect="fade" start="0" end="100" time="400"/>
+            <control type="group"><left>-900</left><top>0</top><height>264</height>
+              <animation type="WindowOpen" effect="slide" start="0,0" end="-400,0" time="60000" tween="sine" easing="out"/>
+              <animation type="Conditional" condition="String.IsEqual(Container(290).ListItem.Label2,odd)" effect="slide" start="0,0" end="-500,0" time="60000" tween="sine" easing="inout"/>
+              <animation type="Conditional" condition="String.IsEqual(Container(290).ListItem.Label2,even)" effect="slide" start="0,0" end="500,0" time="60000" tween="sine" easing="inout"/>
+              <control type="list"><left>180</left><width>2700</width><height>264</height><content>library.items</content><enable>false</enable><itemlayout width="180" height="264"><control type="image"><left>6</left><top>6</top><width>168</width><height>252</height><radius>12</radius><color>wallplate</color><texture>$INFO[ListItem.Art(poster)]</texture><aspectratio>scale</aspectratio><colordiffuse>walltint</colordiffuse><fadetime>250</fadetime></control></itemlayout><focusedlayout width="180" height="264"><control type="image"><left>6</left><top>6</top><width>168</width><height>252</height><radius>12</radius><color>wallplate</color><texture>$INFO[ListItem.Art(poster)]</texture><aspectratio>scale</aspectratio><colordiffuse>walltint</colordiffuse><fadetime>250</fadetime></control></focusedlayout></control>
+            </control>
+            <control type="group"><left>900</left><top>264</top><height>264</height>
+              <animation type="WindowOpen" effect="slide" start="0,0" end="400,0" time="60000" tween="sine" easing="out"/>
+              <animation type="Conditional" condition="String.IsEqual(Container(290).ListItem.Label2,odd)" effect="slide" start="0,0" end="500,0" time="60000" tween="sine" easing="inout"/>
+              <animation type="Conditional" condition="String.IsEqual(Container(290).ListItem.Label2,even)" effect="slide" start="0,0" end="-500,0" time="60000" tween="sine" easing="inout"/>
+              <control type="list"><left>-8280</left><width>7560</width><height>264</height><content>library.items</content><enable>false</enable><itemlayout width="180" height="264"><control type="image"><left>6</left><top>6</top><width>168</width><height>252</height><radius>12</radius><color>wallplate</color><texture>$INFO[ListItem.Art(poster)]</texture><aspectratio>scale</aspectratio><colordiffuse>walltint</colordiffuse><fadetime>250</fadetime></control></itemlayout><focusedlayout width="180" height="264"><control type="image"><left>6</left><top>6</top><width>168</width><height>252</height><radius>12</radius><color>wallplate</color><texture>$INFO[ListItem.Art(poster)]</texture><aspectratio>scale</aspectratio><colordiffuse>walltint</colordiffuse><fadetime>250</fadetime></control></focusedlayout></control>
+              <control type="list"><left>-720</left><width>2880</width><height>264</height><content>library.items</content><enable>false</enable><itemlayout width="180" height="264"><control type="image"><left>6</left><top>6</top><width>168</width><height>252</height><radius>12</radius><color>wallplate</color><texture>$INFO[ListItem.Art(poster)]</texture><aspectratio>scale</aspectratio><colordiffuse>walltint</colordiffuse><fadetime>250</fadetime></control></itemlayout><focusedlayout width="180" height="264"><control type="image"><left>6</left><top>6</top><width>168</width><height>252</height><radius>12</radius><color>wallplate</color><texture>$INFO[ListItem.Art(poster)]</texture><aspectratio>scale</aspectratio><colordiffuse>walltint</colordiffuse><fadetime>250</fadetime></control></focusedlayout></control>
+            </control>
+            <control type="group"><left>-900</left><top>528</top><height>264</height>
+              <animation type="WindowOpen" effect="slide" start="0,0" end="-400,0" time="60000" tween="sine" easing="out"/>
+              <animation type="Conditional" condition="String.IsEqual(Container(290).ListItem.Label2,odd)" effect="slide" start="0,0" end="-500,0" time="60000" tween="sine" easing="inout"/>
+              <animation type="Conditional" condition="String.IsEqual(Container(290).ListItem.Label2,even)" effect="slide" start="0,0" end="500,0" time="60000" tween="sine" easing="inout"/>
+              <control type="list"><left>-2700</left><width>6840</width><height>264</height><content>library.items</content><enable>false</enable><itemlayout width="180" height="264"><control type="image"><left>6</left><top>6</top><width>168</width><height>252</height><radius>12</radius><color>wallplate</color><texture>$INFO[ListItem.Art(poster)]</texture><aspectratio>scale</aspectratio><colordiffuse>walltint</colordiffuse><fadetime>250</fadetime></control></itemlayout><focusedlayout width="180" height="264"><control type="image"><left>6</left><top>6</top><width>168</width><height>252</height><radius>12</radius><color>wallplate</color><texture>$INFO[ListItem.Art(poster)]</texture><aspectratio>scale</aspectratio><colordiffuse>walltint</colordiffuse><fadetime>250</fadetime></control></focusedlayout></control>
+            </control>
+            <control type="group"><left>900</left><top>792</top><height>264</height>
+              <animation type="WindowOpen" effect="slide" start="0,0" end="400,0" time="60000" tween="sine" easing="out"/>
+              <animation type="Conditional" condition="String.IsEqual(Container(290).ListItem.Label2,odd)" effect="slide" start="0,0" end="500,0" time="60000" tween="sine" easing="inout"/>
+              <animation type="Conditional" condition="String.IsEqual(Container(290).ListItem.Label2,even)" effect="slide" start="0,0" end="-500,0" time="60000" tween="sine" easing="inout"/>
+              <control type="list"><left>-4680</left><width>6840</width><height>264</height><content>library.items</content><enable>false</enable><itemlayout width="180" height="264"><control type="image"><left>6</left><top>6</top><width>168</width><height>252</height><radius>12</radius><color>wallplate</color><texture>$INFO[ListItem.Art(poster)]</texture><aspectratio>scale</aspectratio><colordiffuse>walltint</colordiffuse><fadetime>250</fadetime></control></itemlayout><focusedlayout width="180" height="264"><control type="image"><left>6</left><top>6</top><width>168</width><height>252</height><radius>12</radius><color>wallplate</color><texture>$INFO[ListItem.Art(poster)]</texture><aspectratio>scale</aspectratio><colordiffuse>walltint</colordiffuse><fadetime>250</fadetime></control></focusedlayout></control>
+            </control>
+            <control type="group"><left>-900</left><top>1056</top><height>264</height>
+              <animation type="WindowOpen" effect="slide" start="0,0" end="-400,0" time="60000" tween="sine" easing="out"/>
+              <animation type="Conditional" condition="String.IsEqual(Container(290).ListItem.Label2,odd)" effect="slide" start="0,0" end="-500,0" time="60000" tween="sine" easing="inout"/>
+              <animation type="Conditional" condition="String.IsEqual(Container(290).ListItem.Label2,even)" effect="slide" start="0,0" end="500,0" time="60000" tween="sine" easing="inout"/>
+              <control type="list"><left>-5400</left><width>7560</width><height>264</height><content>library.items</content><enable>false</enable><itemlayout width="180" height="264"><control type="image"><left>6</left><top>6</top><width>168</width><height>252</height><radius>12</radius><color>wallplate</color><texture>$INFO[ListItem.Art(poster)]</texture><aspectratio>scale</aspectratio><colordiffuse>walltint</colordiffuse><fadetime>250</fadetime></control></itemlayout><focusedlayout width="180" height="264"><control type="image"><left>6</left><top>6</top><width>168</width><height>252</height><radius>12</radius><color>wallplate</color><texture>$INFO[ListItem.Art(poster)]</texture><aspectratio>scale</aspectratio><colordiffuse>walltint</colordiffuse><fadetime>250</fadetime></control></focusedlayout></control>
+              <control type="list"><left>2160</left><width>1800</width><height>264</height><content>library.items</content><enable>false</enable><itemlayout width="180" height="264"><control type="image"><left>6</left><top>6</top><width>168</width><height>252</height><radius>12</radius><color>wallplate</color><texture>$INFO[ListItem.Art(poster)]</texture><aspectratio>scale</aspectratio><colordiffuse>walltint</colordiffuse><fadetime>250</fadetime></control></itemlayout><focusedlayout width="180" height="264"><control type="image"><left>6</left><top>6</top><width>168</width><height>252</height><radius>12</radius><color>wallplate</color><texture>$INFO[ListItem.Art(poster)]</texture><aspectratio>scale</aspectratio><colordiffuse>walltint</colordiffuse><fadetime>250</fadetime></control></focusedlayout></control>
+            </control>
+          </control>
+          <control type="group">
+            <visible>!Integer.IsLess(Container(50).NumItems,20) + Integer.IsLess(Container(50).NumItems,42)</visible>
+            <animation type="Visible" effect="fade" start="0" end="100" time="400"/>
+            <control type="group"><left>-900</left><top>0</top><height>264</height>
+              <animation type="WindowOpen" effect="slide" start="0,0" end="-400,0" time="60000" tween="sine" easing="out"/>
+              <animation type="Conditional" condition="String.IsEqual(Container(290).ListItem.Label2,odd)" effect="slide" start="0,0" end="-500,0" time="60000" tween="sine" easing="inout"/>
+              <animation type="Conditional" condition="String.IsEqual(Container(290).ListItem.Label2,even)" effect="slide" start="0,0" end="500,0" time="60000" tween="sine" easing="inout"/>
+              <control type="list"><left>180</left><width>2700</width><height>264</height><content>library.items</content><enable>false</enable><itemlayout width="180" height="264"><control type="image"><left>6</left><top>6</top><width>168</width><height>252</height><radius>12</radius><color>wallplate</color><texture>$INFO[ListItem.Art(poster)]</texture><aspectratio>scale</aspectratio><colordiffuse>walltint</colordiffuse><fadetime>250</fadetime></control></itemlayout><focusedlayout width="180" height="264"><control type="image"><left>6</left><top>6</top><width>168</width><height>252</height><radius>12</radius><color>wallplate</color><texture>$INFO[ListItem.Art(poster)]</texture><aspectratio>scale</aspectratio><colordiffuse>walltint</colordiffuse><fadetime>250</fadetime></control></focusedlayout></control>
+            </control>
+            <control type="group"><left>900</left><top>264</top><height>264</height>
+              <animation type="WindowOpen" effect="slide" start="0,0" end="400,0" time="60000" tween="sine" easing="out"/>
+              <animation type="Conditional" condition="String.IsEqual(Container(290).ListItem.Label2,odd)" effect="slide" start="0,0" end="500,0" time="60000" tween="sine" easing="inout"/>
+              <animation type="Conditional" condition="String.IsEqual(Container(290).ListItem.Label2,even)" effect="slide" start="0,0" end="-500,0" time="60000" tween="sine" easing="inout"/>
+              <control type="list"><left>-4320</left><width>3600</width><height>264</height><content>library.items</content><enable>false</enable><itemlayout width="180" height="264"><control type="image"><left>6</left><top>6</top><width>168</width><height>252</height><radius>12</radius><color>wallplate</color><texture>$INFO[ListItem.Art(poster)]</texture><aspectratio>scale</aspectratio><colordiffuse>walltint</colordiffuse><fadetime>250</fadetime></control></itemlayout><focusedlayout width="180" height="264"><control type="image"><left>6</left><top>6</top><width>168</width><height>252</height><radius>12</radius><color>wallplate</color><texture>$INFO[ListItem.Art(poster)]</texture><aspectratio>scale</aspectratio><colordiffuse>walltint</colordiffuse><fadetime>250</fadetime></control></focusedlayout></control>
+              <control type="list"><left>-720</left><width>2880</width><height>264</height><content>library.items</content><enable>false</enable><itemlayout width="180" height="264"><control type="image"><left>6</left><top>6</top><width>168</width><height>252</height><radius>12</radius><color>wallplate</color><texture>$INFO[ListItem.Art(poster)]</texture><aspectratio>scale</aspectratio><colordiffuse>walltint</colordiffuse><fadetime>250</fadetime></control></itemlayout><focusedlayout width="180" height="264"><control type="image"><left>6</left><top>6</top><width>168</width><height>252</height><radius>12</radius><color>wallplate</color><texture>$INFO[ListItem.Art(poster)]</texture><aspectratio>scale</aspectratio><colordiffuse>walltint</colordiffuse><fadetime>250</fadetime></control></focusedlayout></control>
+            </control>
+            <control type="group"><left>-900</left><top>528</top><height>264</height>
+              <animation type="WindowOpen" effect="slide" start="0,0" end="-400,0" time="60000" tween="sine" easing="out"/>
+              <animation type="Conditional" condition="String.IsEqual(Container(290).ListItem.Label2,odd)" effect="slide" start="0,0" end="-500,0" time="60000" tween="sine" easing="inout"/>
+              <animation type="Conditional" condition="String.IsEqual(Container(290).ListItem.Label2,even)" effect="slide" start="0,0" end="500,0" time="60000" tween="sine" easing="inout"/>
+              <control type="list"><left>-2700</left><width>3600</width><height>264</height><content>library.items</content><enable>false</enable><itemlayout width="180" height="264"><control type="image"><left>6</left><top>6</top><width>168</width><height>252</height><radius>12</radius><color>wallplate</color><texture>$INFO[ListItem.Art(poster)]</texture><aspectratio>scale</aspectratio><colordiffuse>walltint</colordiffuse><fadetime>250</fadetime></control></itemlayout><focusedlayout width="180" height="264"><control type="image"><left>6</left><top>6</top><width>168</width><height>252</height><radius>12</radius><color>wallplate</color><texture>$INFO[ListItem.Art(poster)]</texture><aspectratio>scale</aspectratio><colordiffuse>walltint</colordiffuse><fadetime>250</fadetime></control></focusedlayout></control>
+              <control type="list"><left>900</left><width>3240</width><height>264</height><content>library.items</content><enable>false</enable><itemlayout width="180" height="264"><control type="image"><left>6</left><top>6</top><width>168</width><height>252</height><radius>12</radius><color>wallplate</color><texture>$INFO[ListItem.Art(poster)]</texture><aspectratio>scale</aspectratio><colordiffuse>walltint</colordiffuse><fadetime>250</fadetime></control></itemlayout><focusedlayout width="180" height="264"><control type="image"><left>6</left><top>6</top><width>168</width><height>252</height><radius>12</radius><color>wallplate</color><texture>$INFO[ListItem.Art(poster)]</texture><aspectratio>scale</aspectratio><colordiffuse>walltint</colordiffuse><fadetime>250</fadetime></control></focusedlayout></control>
+            </control>
+            <control type="group"><left>900</left><top>792</top><height>264</height>
+              <animation type="WindowOpen" effect="slide" start="0,0" end="400,0" time="60000" tween="sine" easing="out"/>
+              <animation type="Conditional" condition="String.IsEqual(Container(290).ListItem.Label2,odd)" effect="slide" start="0,0" end="500,0" time="60000" tween="sine" easing="inout"/>
+              <animation type="Conditional" condition="String.IsEqual(Container(290).ListItem.Label2,even)" effect="slide" start="0,0" end="-500,0" time="60000" tween="sine" easing="inout"/>
+              <control type="list"><left>-4680</left><width>3600</width><height>264</height><content>library.items</content><enable>false</enable><itemlayout width="180" height="264"><control type="image"><left>6</left><top>6</top><width>168</width><height>252</height><radius>12</radius><color>wallplate</color><texture>$INFO[ListItem.Art(poster)]</texture><aspectratio>scale</aspectratio><colordiffuse>walltint</colordiffuse><fadetime>250</fadetime></control></itemlayout><focusedlayout width="180" height="264"><control type="image"><left>6</left><top>6</top><width>168</width><height>252</height><radius>12</radius><color>wallplate</color><texture>$INFO[ListItem.Art(poster)]</texture><aspectratio>scale</aspectratio><colordiffuse>walltint</colordiffuse><fadetime>250</fadetime></control></focusedlayout></control>
+              <control type="list"><left>-1080</left><width>3240</width><height>264</height><content>library.items</content><enable>false</enable><itemlayout width="180" height="264"><control type="image"><left>6</left><top>6</top><width>168</width><height>252</height><radius>12</radius><color>wallplate</color><texture>$INFO[ListItem.Art(poster)]</texture><aspectratio>scale</aspectratio><colordiffuse>walltint</colordiffuse><fadetime>250</fadetime></control></itemlayout><focusedlayout width="180" height="264"><control type="image"><left>6</left><top>6</top><width>168</width><height>252</height><radius>12</radius><color>wallplate</color><texture>$INFO[ListItem.Art(poster)]</texture><aspectratio>scale</aspectratio><colordiffuse>walltint</colordiffuse><fadetime>250</fadetime></control></focusedlayout></control>
+            </control>
+            <control type="group"><left>-900</left><top>1056</top><height>264</height>
+              <animation type="WindowOpen" effect="slide" start="0,0" end="-400,0" time="60000" tween="sine" easing="out"/>
+              <animation type="Conditional" condition="String.IsEqual(Container(290).ListItem.Label2,odd)" effect="slide" start="0,0" end="-500,0" time="60000" tween="sine" easing="inout"/>
+              <animation type="Conditional" condition="String.IsEqual(Container(290).ListItem.Label2,even)" effect="slide" start="0,0" end="500,0" time="60000" tween="sine" easing="inout"/>
+              <control type="list"><left>-1800</left><width>3600</width><height>264</height><content>library.items</content><enable>false</enable><itemlayout width="180" height="264"><control type="image"><left>6</left><top>6</top><width>168</width><height>252</height><radius>12</radius><color>wallplate</color><texture>$INFO[ListItem.Art(poster)]</texture><aspectratio>scale</aspectratio><colordiffuse>walltint</colordiffuse><fadetime>250</fadetime></control></itemlayout><focusedlayout width="180" height="264"><control type="image"><left>6</left><top>6</top><width>168</width><height>252</height><radius>12</radius><color>wallplate</color><texture>$INFO[ListItem.Art(poster)]</texture><aspectratio>scale</aspectratio><colordiffuse>walltint</colordiffuse><fadetime>250</fadetime></control></focusedlayout></control>
+              <control type="list"><left>1800</left><width>2160</width><height>264</height><content>library.items</content><enable>false</enable><itemlayout width="180" height="264"><control type="image"><left>6</left><top>6</top><width>168</width><height>252</height><radius>12</radius><color>wallplate</color><texture>$INFO[ListItem.Art(poster)]</texture><aspectratio>scale</aspectratio><colordiffuse>walltint</colordiffuse><fadetime>250</fadetime></control></itemlayout><focusedlayout width="180" height="264"><control type="image"><left>6</left><top>6</top><width>168</width><height>252</height><radius>12</radius><color>wallplate</color><texture>$INFO[ListItem.Art(poster)]</texture><aspectratio>scale</aspectratio><colordiffuse>walltint</colordiffuse><fadetime>250</fadetime></control></focusedlayout></control>
+            </control>
+          </control>
+          <control type="group">
+            <visible>!Integer.IsLess(Container(50).NumItems,8) + Integer.IsLess(Container(50).NumItems,20)</visible>
+            <animation type="Visible" effect="fade" start="0" end="100" time="400"/>
+            <control type="group"><left>-900</left><top>0</top><height>264</height>
+              <animation type="WindowOpen" effect="slide" start="0,0" end="-400,0" time="60000" tween="sine" easing="out"/>
+              <animation type="Conditional" condition="String.IsEqual(Container(290).ListItem.Label2,odd)" effect="slide" start="0,0" end="-500,0" time="60000" tween="sine" easing="inout"/>
+              <animation type="Conditional" condition="String.IsEqual(Container(290).ListItem.Label2,even)" effect="slide" start="0,0" end="500,0" time="60000" tween="sine" easing="inout"/>
+              <control type="list"><left>180</left><width>1440</width><height>264</height><content>library.items</content><enable>false</enable><itemlayout width="180" height="264"><control type="image"><left>6</left><top>6</top><width>168</width><height>252</height><radius>12</radius><color>wallplate</color><texture>$INFO[ListItem.Art(poster)]</texture><aspectratio>scale</aspectratio><colordiffuse>walltint</colordiffuse><fadetime>250</fadetime></control></itemlayout><focusedlayout width="180" height="264"><control type="image"><left>6</left><top>6</top><width>168</width><height>252</height><radius>12</radius><color>wallplate</color><texture>$INFO[ListItem.Art(poster)]</texture><aspectratio>scale</aspectratio><colordiffuse>walltint</colordiffuse><fadetime>250</fadetime></control></focusedlayout></control>
+              <control type="list"><left>1620</left><width>1260</width><height>264</height><content>library.items</content><enable>false</enable><itemlayout width="180" height="264"><control type="image"><left>6</left><top>6</top><width>168</width><height>252</height><radius>12</radius><color>wallplate</color><texture>$INFO[ListItem.Art(poster)]</texture><aspectratio>scale</aspectratio><colordiffuse>walltint</colordiffuse><fadetime>250</fadetime></control></itemlayout><focusedlayout width="180" height="264"><control type="image"><left>6</left><top>6</top><width>168</width><height>252</height><radius>12</radius><color>wallplate</color><texture>$INFO[ListItem.Art(poster)]</texture><aspectratio>scale</aspectratio><colordiffuse>walltint</colordiffuse><fadetime>250</fadetime></control></focusedlayout></control>
+            </control>
+            <control type="group"><left>900</left><top>264</top><height>264</height>
+              <animation type="WindowOpen" effect="slide" start="0,0" end="400,0" time="60000" tween="sine" easing="out"/>
+              <animation type="Conditional" condition="String.IsEqual(Container(290).ListItem.Label2,odd)" effect="slide" start="0,0" end="500,0" time="60000" tween="sine" easing="inout"/>
+              <animation type="Conditional" condition="String.IsEqual(Container(290).ListItem.Label2,even)" effect="slide" start="0,0" end="-500,0" time="60000" tween="sine" easing="inout"/>
+              <control type="list"><left>-2160</left><width>1440</width><height>264</height><content>library.items</content><enable>false</enable><itemlayout width="180" height="264"><control type="image"><left>6</left><top>6</top><width>168</width><height>252</height><radius>12</radius><color>wallplate</color><texture>$INFO[ListItem.Art(poster)]</texture><aspectratio>scale</aspectratio><colordiffuse>walltint</colordiffuse><fadetime>250</fadetime></control></itemlayout><focusedlayout width="180" height="264"><control type="image"><left>6</left><top>6</top><width>168</width><height>252</height><radius>12</radius><color>wallplate</color><texture>$INFO[ListItem.Art(poster)]</texture><aspectratio>scale</aspectratio><colordiffuse>walltint</colordiffuse><fadetime>250</fadetime></control></focusedlayout></control>
+              <control type="list"><left>-720</left><width>1440</width><height>264</height><content>library.items</content><enable>false</enable><itemlayout width="180" height="264"><control type="image"><left>6</left><top>6</top><width>168</width><height>252</height><radius>12</radius><color>wallplate</color><texture>$INFO[ListItem.Art(poster)]</texture><aspectratio>scale</aspectratio><colordiffuse>walltint</colordiffuse><fadetime>250</fadetime></control></itemlayout><focusedlayout width="180" height="264"><control type="image"><left>6</left><top>6</top><width>168</width><height>252</height><radius>12</radius><color>wallplate</color><texture>$INFO[ListItem.Art(poster)]</texture><aspectratio>scale</aspectratio><colordiffuse>walltint</colordiffuse><fadetime>250</fadetime></control></focusedlayout></control>
+              <control type="list"><left>720</left><width>1440</width><height>264</height><content>library.items</content><enable>false</enable><itemlayout width="180" height="264"><control type="image"><left>6</left><top>6</top><width>168</width><height>252</height><radius>12</radius><color>wallplate</color><texture>$INFO[ListItem.Art(poster)]</texture><aspectratio>scale</aspectratio><colordiffuse>walltint</colordiffuse><fadetime>250</fadetime></control></itemlayout><focusedlayout width="180" height="264"><control type="image"><left>6</left><top>6</top><width>168</width><height>252</height><radius>12</radius><color>wallplate</color><texture>$INFO[ListItem.Art(poster)]</texture><aspectratio>scale</aspectratio><colordiffuse>walltint</colordiffuse><fadetime>250</fadetime></control></focusedlayout></control>
+            </control>
+            <control type="group"><left>-900</left><top>528</top><height>264</height>
+              <animation type="WindowOpen" effect="slide" start="0,0" end="-400,0" time="60000" tween="sine" easing="out"/>
+              <animation type="Conditional" condition="String.IsEqual(Container(290).ListItem.Label2,odd)" effect="slide" start="0,0" end="-500,0" time="60000" tween="sine" easing="inout"/>
+              <animation type="Conditional" condition="String.IsEqual(Container(290).ListItem.Label2,even)" effect="slide" start="0,0" end="500,0" time="60000" tween="sine" easing="inout"/>
+              <control type="list"><left>180</left><width>1440</width><height>264</height><content>library.items</content><enable>false</enable><itemlayout width="180" height="264"><control type="image"><left>6</left><top>6</top><width>168</width><height>252</height><radius>12</radius><color>wallplate</color><texture>$INFO[ListItem.Art(poster)]</texture><aspectratio>scale</aspectratio><colordiffuse>walltint</colordiffuse><fadetime>250</fadetime></control></itemlayout><focusedlayout width="180" height="264"><control type="image"><left>6</left><top>6</top><width>168</width><height>252</height><radius>12</radius><color>wallplate</color><texture>$INFO[ListItem.Art(poster)]</texture><aspectratio>scale</aspectratio><colordiffuse>walltint</colordiffuse><fadetime>250</fadetime></control></focusedlayout></control>
+              <control type="list"><left>1620</left><width>1440</width><height>264</height><content>library.items</content><enable>false</enable><itemlayout width="180" height="264"><control type="image"><left>6</left><top>6</top><width>168</width><height>252</height><radius>12</radius><color>wallplate</color><texture>$INFO[ListItem.Art(poster)]</texture><aspectratio>scale</aspectratio><colordiffuse>walltint</colordiffuse><fadetime>250</fadetime></control></itemlayout><focusedlayout width="180" height="264"><control type="image"><left>6</left><top>6</top><width>168</width><height>252</height><radius>12</radius><color>wallplate</color><texture>$INFO[ListItem.Art(poster)]</texture><aspectratio>scale</aspectratio><colordiffuse>walltint</colordiffuse><fadetime>250</fadetime></control></focusedlayout></control>
+              <control type="list"><left>3060</left><width>1080</width><height>264</height><content>library.items</content><enable>false</enable><itemlayout width="180" height="264"><control type="image"><left>6</left><top>6</top><width>168</width><height>252</height><radius>12</radius><color>wallplate</color><texture>$INFO[ListItem.Art(poster)]</texture><aspectratio>scale</aspectratio><colordiffuse>walltint</colordiffuse><fadetime>250</fadetime></control></itemlayout><focusedlayout width="180" height="264"><control type="image"><left>6</left><top>6</top><width>168</width><height>252</height><radius>12</radius><color>wallplate</color><texture>$INFO[ListItem.Art(poster)]</texture><aspectratio>scale</aspectratio><colordiffuse>walltint</colordiffuse><fadetime>250</fadetime></control></focusedlayout></control>
+            </control>
+            <control type="group"><left>900</left><top>792</top><height>264</height>
+              <animation type="WindowOpen" effect="slide" start="0,0" end="400,0" time="60000" tween="sine" easing="out"/>
+              <animation type="Conditional" condition="String.IsEqual(Container(290).ListItem.Label2,odd)" effect="slide" start="0,0" end="500,0" time="60000" tween="sine" easing="inout"/>
+              <animation type="Conditional" condition="String.IsEqual(Container(290).ListItem.Label2,even)" effect="slide" start="0,0" end="-500,0" time="60000" tween="sine" easing="inout"/>
+              <control type="list"><left>-1800</left><width>1440</width><height>264</height><content>library.items</content><enable>false</enable><itemlayout width="180" height="264"><control type="image"><left>6</left><top>6</top><width>168</width><height>252</height><radius>12</radius><color>wallplate</color><texture>$INFO[ListItem.Art(poster)]</texture><aspectratio>scale</aspectratio><colordiffuse>walltint</colordiffuse><fadetime>250</fadetime></control></itemlayout><focusedlayout width="180" height="264"><control type="image"><left>6</left><top>6</top><width>168</width><height>252</height><radius>12</radius><color>wallplate</color><texture>$INFO[ListItem.Art(poster)]</texture><aspectratio>scale</aspectratio><colordiffuse>walltint</colordiffuse><fadetime>250</fadetime></control></focusedlayout></control>
+              <control type="list"><left>-360</left><width>1440</width><height>264</height><content>library.items</content><enable>false</enable><itemlayout width="180" height="264"><control type="image"><left>6</left><top>6</top><width>168</width><height>252</height><radius>12</radius><color>wallplate</color><texture>$INFO[ListItem.Art(poster)]</texture><aspectratio>scale</aspectratio><colordiffuse>walltint</colordiffuse><fadetime>250</fadetime></control></itemlayout><focusedlayout width="180" height="264"><control type="image"><left>6</left><top>6</top><width>168</width><height>252</height><radius>12</radius><color>wallplate</color><texture>$INFO[ListItem.Art(poster)]</texture><aspectratio>scale</aspectratio><colordiffuse>walltint</colordiffuse><fadetime>250</fadetime></control></focusedlayout></control>
+              <control type="list"><left>1080</left><width>1080</width><height>264</height><content>library.items</content><enable>false</enable><itemlayout width="180" height="264"><control type="image"><left>6</left><top>6</top><width>168</width><height>252</height><radius>12</radius><color>wallplate</color><texture>$INFO[ListItem.Art(poster)]</texture><aspectratio>scale</aspectratio><colordiffuse>walltint</colordiffuse><fadetime>250</fadetime></control></itemlayout><focusedlayout width="180" height="264"><control type="image"><left>6</left><top>6</top><width>168</width><height>252</height><radius>12</radius><color>wallplate</color><texture>$INFO[ListItem.Art(poster)]</texture><aspectratio>scale</aspectratio><colordiffuse>walltint</colordiffuse><fadetime>250</fadetime></control></focusedlayout></control>
+            </control>
+            <control type="group"><left>-900</left><top>1056</top><height>264</height>
+              <animation type="WindowOpen" effect="slide" start="0,0" end="-400,0" time="60000" tween="sine" easing="out"/>
+              <animation type="Conditional" condition="String.IsEqual(Container(290).ListItem.Label2,odd)" effect="slide" start="0,0" end="-500,0" time="60000" tween="sine" easing="inout"/>
+              <animation type="Conditional" condition="String.IsEqual(Container(290).ListItem.Label2,even)" effect="slide" start="0,0" end="500,0" time="60000" tween="sine" easing="inout"/>
+              <control type="list"><left>360</left><width>1440</width><height>264</height><content>library.items</content><enable>false</enable><itemlayout width="180" height="264"><control type="image"><left>6</left><top>6</top><width>168</width><height>252</height><radius>12</radius><color>wallplate</color><texture>$INFO[ListItem.Art(poster)]</texture><aspectratio>scale</aspectratio><colordiffuse>walltint</colordiffuse><fadetime>250</fadetime></control></itemlayout><focusedlayout width="180" height="264"><control type="image"><left>6</left><top>6</top><width>168</width><height>252</height><radius>12</radius><color>wallplate</color><texture>$INFO[ListItem.Art(poster)]</texture><aspectratio>scale</aspectratio><colordiffuse>walltint</colordiffuse><fadetime>250</fadetime></control></focusedlayout></control>
+              <control type="list"><left>1800</left><width>1440</width><height>264</height><content>library.items</content><enable>false</enable><itemlayout width="180" height="264"><control type="image"><left>6</left><top>6</top><width>168</width><height>252</height><radius>12</radius><color>wallplate</color><texture>$INFO[ListItem.Art(poster)]</texture><aspectratio>scale</aspectratio><colordiffuse>walltint</colordiffuse><fadetime>250</fadetime></control></itemlayout><focusedlayout width="180" height="264"><control type="image"><left>6</left><top>6</top><width>168</width><height>252</height><radius>12</radius><color>wallplate</color><texture>$INFO[ListItem.Art(poster)]</texture><aspectratio>scale</aspectratio><colordiffuse>walltint</colordiffuse><fadetime>250</fadetime></control></focusedlayout></control>
+              <control type="list"><left>3240</left><width>720</width><height>264</height><content>library.items</content><enable>false</enable><itemlayout width="180" height="264"><control type="image"><left>6</left><top>6</top><width>168</width><height>252</height><radius>12</radius><color>wallplate</color><texture>$INFO[ListItem.Art(poster)]</texture><aspectratio>scale</aspectratio><colordiffuse>walltint</colordiffuse><fadetime>250</fadetime></control></itemlayout><focusedlayout width="180" height="264"><control type="image"><left>6</left><top>6</top><width>168</width><height>252</height><radius>12</radius><color>wallplate</color><texture>$INFO[ListItem.Art(poster)]</texture><aspectratio>scale</aspectratio><colordiffuse>walltint</colordiffuse><fadetime>250</fadetime></control></focusedlayout></control>
+            </control>
+          </control>
+        </control>
+        <control type="image">
+          <width>1920</width><height>712</height><texture>wall-empty.png</texture><visible>Integer.IsLess(Container(50).NumItems,8) + !Page.IsLoading</visible>
+          <animation type="Visible" effect="fade" start="0" end="100" time="400"/>
+        </control>
+        <control type="image"><width>1920</width><height>712</height><texture>wall-shade.png</texture></control>
+        <control type="label">
+          <left>90</left><top>446</top><width>1200</width><height>40</height><aligny>center</aligny><font>bodybold</font><textcolor>grey</textcolor>
+          <label>$VAR[Greeting]</label>
+        </control>
+        <control type="button" id="300">
+          <left>68</left><top>484</top><width>auto</width><height>100</height><radius>18</radius><textoffsetx>22</textoffsetx>
+          <font>profile</font><color>none</color><focuscolor>focus</focuscolor><textcolor>text</textcolor><focusedcolor>onfocus</focusedcolor>
+          <label>$INFO[Page.Title] ⌄</label><visible>Integer.IsGreater(Container(210).NumItems,1) + !Page.IsWatchlist</visible>
+          <onclick>SetProperty(menu,libraries)</onclick><onclick>SetFocus(210)</onclick>
+          <onup>SetFocus(903)</onup><ondown>SetFocus(310)</ondown><onleft>noop</onleft><onright>noop</onright><onback>Skin.SetString(holdat,$INFO[Skin.String(holdwas)])</onback><onback>Skin.SetString(holdwas,$INFO[Skin.String(holdwas2)])</onback><onback>Back</onback>
+        </control>
+        <control type="label">
+          <left>90</left><top>484</top><width>1700</width><height>100</height><aligny>center</aligny><font>profile</font><label>$VAR[LibraryName]</label><visible>![Integer.IsGreater(Container(210).NumItems,1) + !Page.IsWatchlist]</visible>
+        </control>
+        <control type="grouplist" id="310">
+          <left>90</left><top>600</top><width>1780</width><height>60</height><orientation>horizontal</orientation><itemgap>18</itemgap>
+          <onup condition="Integer.IsGreater(Container(210).NumItems,1) + !Page.IsWatchlist">SetFocus(300)</onup><onup condition="Page.IsWatchlist">SetFocus(904)</onup><onup condition="!Page.IsWatchlist + ![Integer.IsGreater(Container(210).NumItems,1) + !Page.IsWatchlist]">SetFocus(903)</onup>
+          <ondown condition="!Page.IsEmpty">SetFocus(50)</ondown><ondown condition="Page.IsEmpty">noop</ondown>
+          <onleft>noop</onleft><onright>noop</onright><onback>Skin.SetString(holdat,$INFO[Skin.String(holdwas)])</onback><onback>Skin.SetString(holdwas,$INFO[Skin.String(holdwas2)])</onback><onback>Back</onback>
+            <control type="button" id="301">
+              <width>auto</width><height>60</height><radius>12</radius><textoffsetx>28</textoffsetx><icon size="26" gap="13">shuffle</icon><font>button</font><color>fill</color><focuscolor>focus</focuscolor><textcolor>text</textcolor><focusedcolor>onfocus</focusedcolor>
+              <label>$LOCALIZE[Shuffle]</label><visible>!Page.IsEmpty</visible><onclick>Shuffle</onclick>
+            </control>
+            <control type="button" id="305">
+              <width>auto</width><height>60</height><radius>12</radius><textoffsetx>28</textoffsetx><font>button</font><color>fill</color><focuscolor>focus</focuscolor><textcolor>text</textcolor><focusedcolor>onfocus</focusedcolor>
+              <label>$INFO[Page.Kind]  ⌄</label><visible>Page.IsMixed</visible><onclick>SetProperty(menu,kinds)</onclick><onclick>SetFocus(211)</onclick>
+            </control>
+            <control type="button" id="302">
+              <width>auto</width><height>60</height><radius>12</radius><textoffsetx>28</textoffsetx><font>button</font><color>fill</color><focuscolor>focus</focuscolor><textcolor>text</textcolor><focusedcolor>onfocus</focusedcolor>
+              <label>$INFO[Page.Genre]  ⌄</label><visible>Integer.IsGreater(Container(212).NumItems,1)</visible><onclick>SetProperty(menu,genres)</onclick><onclick>SetFocus(212)</onclick>
+            </control>
+            <control type="button" id="303">
+              <width>auto</width><height>60</height><radius>12</radius><textoffsetx>28</textoffsetx><font>button</font><color>fill</color><focuscolor>focus</focuscolor><textcolor>text</textcolor><focusedcolor>onfocus</focusedcolor>
+              <label>$INFO[Page.Show]  ⌄</label><onclick>SetProperty(menu,shows)</onclick><onclick>SetFocus(213)</onclick>
+            </control>
+            <control type="button" id="304">
+              <width>auto</width><height>60</height><radius>12</radius><textoffsetx>28</textoffsetx><font>button</font><color>fill</color><focuscolor>focus</focuscolor><textcolor>text</textcolor><focusedcolor>onfocus</focusedcolor>
+              <label>$INFO[Page.Sort]  ⌄</label><visible>Page.IsSortable</visible><onclick>SetProperty(menu,sorts)</onclick><onclick>SetFocus(214)</onclick>
+            </control>
+        </control>
+      </control>
+
+      <control type="group" id="30">
+        <height>1080</height>
+        <!-- The colours of the title you're on, once the page has stopped moving. -->
+        <control type="image"><color>background</color><texture>$INFO[Container(50).ListItem.Art(fanart)]</texture><aspectratio>scale</aspectratio><blur>90</blur><fadetime wait="500">500</fadetime></control>
+        <control type="gradient"><direction>down</direction><from>background</from><to>gridbottom</to></control>
+        <control type="grouplist">
+          <left>90</left><top>48</top><width>1200</width><height>48</height><orientation>horizontal</orientation><itemgap>16</itemgap>
+          <control type="label"><width>auto</width><height>48</height><aligny>center</aligny><font>heading</font><label>$INFO[Page.Show]</label></control>
+          <control type="label"><width>auto</width><height>52</height><aligny>center</aligny><font>info</font><textcolor>dim</textcolor><label>$INFO[Page.Count]</label><visible>!Page.IsEmpty</visible></control>
+        </control>
+        <control type="panel" id="50">
+          <onfocus condition="!String.IsEmpty(Skin.String(holdat))">Skin.Reset(holdat)</onfocus>
+          <left>70</left><top>90</top><width>1784</width><height>990</height><content>library.items</content><scrolltime>300</scrolltime><focusposition>0</focusposition><padding start="0" end="254"/>
+          <onup>SetFocus(310)</onup><ondown>noop</ondown><onleft>noop</onleft>
+          <onright condition="Integer.IsGreater(Container(216).NumItems,1)">SetFocus(216)</onright><onright condition="!Integer.IsGreater(Container(216).NumItems,1)">noop</onright>
+          <!-- Back: up to the buttons, with the first titles below them again. -->
+          <onback>Control.Move(50,-9999)</onback><onback>SetFocus(310)</onback>
+          <!-- 990 high = two rows of 368 and the 254 of the padding: so it always stops at whole rows, at the end too. -->
+          <itemlayout width="446" height="368" condition="Page.IsLandscape">
+            <include content="GlassPicture"><param name="width" value="406"/><param name="height" value="228"/><param name="art" value="thumb"/><param name="edge" value="edge-wide.png"/><param name="center" value="223,136"/><param name="under" value="260"/><param name="lifted" value="270"/><param name="grown" value="426"/></include>
+          </itemlayout>
+          <itemlayout width="220" height="368">
+            <include content="GlassPicture"/>
+          </itemlayout>
+        </control>
+        <control type="list" id="216">
+          <left>1862</left><top>112</top><width>40</width><height>900</height><orientation>vertical</orientation><content>library.letters</content><scrolltime>150</scrolltime>
+          <onleft>SetFocus(50)</onleft><onright>noop</onright><onup>noop</onup><ondown>noop</ondown><onback>SetFocus(50)</onback>
+          <visible>Integer.IsGreater(Container(216).NumItems,1)</visible>
+          <itemlayout height="32">
+            <control type="image"><left>2</left><width>36</width><height>32</height><radius>8</radius><color>focus</color><visible>ListItem.HasFocus</visible></control>
+            <control type="label"><height>32</height><align>center</align><aligny>center</aligny><font>smallbold</font><textcolor>dim</textcolor><focusedcolor>onfocus</focusedcolor><label>$INFO[ListItem.Label]</label></control>
+          </itemlayout>
+        </control>
+        <control type="textbox">
+          <left>90</left><top>150</top><width>1000</width><textcolor>grey</textcolor><maxlines>2</maxlines><label>$LOCALIZE[Nothing in this library yet.]</label><visible>Page.IsEmpty + Page.IsWatchlist</visible>
+        </control>
+        <control type="textbox">
+          <left>90</left><top>150</top><width>1000</width><textcolor>grey</textcolor><maxlines>2</maxlines><label>$LOCALIZE[Nothing matches. Try another genre, or show all titles.]</label><visible>Page.IsEmpty + !Page.IsWatchlist</visible>
+        </control>
+        <control type="spinner"><centerleft>50%</centerleft><top>200</top><width>64</width><height>64</height><visible>Page.IsLoading</visible></control>
+      </control>
+    </control>
+
+    <!-- The menu goes up and comes back together with the page. -->
+    <control type="group">
+      <visible>!Control.HasFocus(50) + !Control.HasFocus(216)</visible>
+      <animation type="Visible" effect="slide" start="0,-712" end="0,0" time="450" tween="cubic" easing="out"/>
+      <animation type="Hidden" effect="slide" start="0,0" end="0,-712" time="450" tween="cubic" easing="out"/>
+      <include content="TopMenu"><param name="first" value="901"/><param name="library" value="!Page.IsWatchlist"/><param name="libraryfill" value="$VAR[LibraryFill]"/><param name="librarytext" value="$VAR[LibraryText]"/><param name="watchlist" value="Page.IsWatchlist"/><param name="watchlistfill" value="$VAR[ListFill]"/><param name="watchlisttext" value="$VAR[ListText]"/><param name="content" value="SetFocus(310)"/><param name="back" value="Back"/></include>
+    </control>
+
+    <!-- The lists behind the title and the buttons. The buttons in front of each are not seen, they only push it to its place. -->
+    <control type="group">
+      <visible>String.IsEqual(Window.Property(menu),libraries)</visible>
+      <animation type="Visible"><effect type="fade" start="0" end="100" time="140"/><effect type="slide" start="0,-14" end="0,0" time="200" tween="cubic" easing="out"/></animation><animation type="Hidden" effect="fade" start="100" end="0" time="120"/>
+      <control type="grouplist">
+        <left>90</left><top>596</top><width>1760</width><height>438</height><orientation>horizontal</orientation><itemgap>18</itemgap>
+            <control type="group">
+              <width>440</width><height>406</height>
+              <control type="grouplist">
+                <width>440</width><height>auto</height><maxheight>406</maxheight><orientation>vertical</orientation><radius>20</radius><color>sheet</color><shadow>postershade</shadow><padding start="14" end="14"/>
+                <control type="list" id="210">
+                  <left>12</left><width>416</width><height>auto</height><maxheight>378</maxheight><orientation>vertical</orientation><focusposition>162</focusposition><scrolltime>180</scrolltime><content>library.libraries</content>
+                  <onclick>Select</onclick><onclick>SetFocus(300)</onclick><onclick>ClearProperty(menu)</onclick>
+                  <onback>SetFocus(300)</onback><onback>ClearProperty(menu)</onback>
+                  <onup>noop</onup><ondown>noop</ondown><onleft>noop</onleft><onright>noop</onright>
+                  <itemlayout width="416" height="54"><include content="LibraryChoice"/></itemlayout>
+                </control>
+              </control>
+            </control>
+      </control>
+    </control>
+    <control type="group">
+      <visible>String.IsEqual(Window.Property(menu),kinds)</visible>
+      <animation type="Visible"><effect type="fade" start="0" end="100" time="140"/><effect type="slide" start="0,-14" end="0,0" time="200" tween="cubic" easing="out"/></animation><animation type="Hidden" effect="fade" start="100" end="0" time="120"/>
+      <control type="grouplist">
+        <left>90</left><top>676</top><width>1760</width><height>384</height><orientation>horizontal</orientation><itemgap>18</itemgap>
+            <control type="button">
+              <width>auto</width><height>60</height><radius>12</radius><textoffsetx>28</textoffsetx><icon size="26" gap="13">shuffle</icon><font>button</font><color>none</color><focuscolor>none</focuscolor><textcolor>none</textcolor><enable>false</enable>
+              <label>$LOCALIZE[Shuffle]</label><visible>!Page.IsEmpty</visible>
+            </control>
+            <control type="group">
+              <width>440</width><height>352</height>
+              <control type="grouplist">
+                <width>440</width><height>auto</height><maxheight>352</maxheight><orientation>vertical</orientation><radius>20</radius><color>sheet</color><shadow>postershade</shadow><padding start="14" end="14"/>
+                <control type="list" id="211">
+                  <left>12</left><width>416</width><height>auto</height><maxheight>324</maxheight><orientation>vertical</orientation><focusposition>162</focusposition><scrolltime>180</scrolltime><content>library.kinds</content>
+                  <onclick>Select</onclick><onclick>SetFocus(305)</onclick><onclick>ClearProperty(menu)</onclick>
+                  <onback>SetFocus(305)</onback><onback>ClearProperty(menu)</onback>
+                  <onup>noop</onup><ondown>noop</ondown><onleft>noop</onleft><onright>noop</onright>
+                  <itemlayout width="416" height="54"><include content="LibraryChoice"/></itemlayout>
+                </control>
+              </control>
+            </control>
+      </control>
+    </control>
+    <control type="group">
+      <visible>String.IsEqual(Window.Property(menu),genres)</visible>
+      <animation type="Visible"><effect type="fade" start="0" end="100" time="140"/><effect type="slide" start="0,-14" end="0,0" time="200" tween="cubic" easing="out"/></animation><animation type="Hidden" effect="fade" start="100" end="0" time="120"/>
+      <control type="grouplist">
+        <left>90</left><top>676</top><width>1760</width><height>384</height><orientation>horizontal</orientation><itemgap>18</itemgap>
+            <control type="button">
+              <width>auto</width><height>60</height><radius>12</radius><textoffsetx>28</textoffsetx><icon size="26" gap="13">shuffle</icon><font>button</font><color>none</color><focuscolor>none</focuscolor><textcolor>none</textcolor><enable>false</enable>
+              <label>$LOCALIZE[Shuffle]</label><visible>!Page.IsEmpty</visible>
+            </control>
+            <control type="button">
+              <width>auto</width><height>60</height><radius>12</radius><textoffsetx>28</textoffsetx><font>button</font><color>none</color><focuscolor>none</focuscolor><textcolor>none</textcolor><enable>false</enable>
+              <label>$INFO[Page.Kind]  ⌄</label><visible>Page.IsMixed</visible>
+            </control>
+            <control type="group">
+              <width>440</width><height>352</height>
+              <control type="grouplist">
+                <width>440</width><height>auto</height><maxheight>352</maxheight><orientation>vertical</orientation><radius>20</radius><color>sheet</color><shadow>postershade</shadow><padding start="14" end="14"/>
+                <control type="list" id="212">
+                  <left>12</left><width>416</width><height>auto</height><maxheight>324</maxheight><orientation>vertical</orientation><focusposition>162</focusposition><scrolltime>180</scrolltime><content>library.genres</content>
+                  <onclick>Select</onclick><onclick>SetFocus(302)</onclick><onclick>ClearProperty(menu)</onclick>
+                  <onback>SetFocus(302)</onback><onback>ClearProperty(menu)</onback>
+                  <onup>noop</onup><ondown>noop</ondown><onleft>noop</onleft><onright>noop</onright>
+                  <itemlayout width="416" height="54"><include content="LibraryChoice"/></itemlayout>
+                </control>
+              </control>
+            </control>
+      </control>
+    </control>
+    <control type="group">
+      <visible>String.IsEqual(Window.Property(menu),shows)</visible>
+      <animation type="Visible"><effect type="fade" start="0" end="100" time="140"/><effect type="slide" start="0,-14" end="0,0" time="200" tween="cubic" easing="out"/></animation><animation type="Hidden" effect="fade" start="100" end="0" time="120"/>
+      <control type="grouplist">
+        <left>90</left><top>676</top><width>1760</width><height>384</height><orientation>horizontal</orientation><itemgap>18</itemgap>
+            <control type="button">
+              <width>auto</width><height>60</height><radius>12</radius><textoffsetx>28</textoffsetx><icon size="26" gap="13">shuffle</icon><font>button</font><color>none</color><focuscolor>none</focuscolor><textcolor>none</textcolor><enable>false</enable>
+              <label>$LOCALIZE[Shuffle]</label><visible>!Page.IsEmpty</visible>
+            </control>
+            <control type="button">
+              <width>auto</width><height>60</height><radius>12</radius><textoffsetx>28</textoffsetx><font>button</font><color>none</color><focuscolor>none</focuscolor><textcolor>none</textcolor><enable>false</enable>
+              <label>$INFO[Page.Kind]  ⌄</label><visible>Page.IsMixed</visible>
+            </control>
+            <control type="button">
+              <width>auto</width><height>60</height><radius>12</radius><textoffsetx>28</textoffsetx><font>button</font><color>none</color><focuscolor>none</focuscolor><textcolor>none</textcolor><enable>false</enable>
+              <label>$INFO[Page.Genre]  ⌄</label><visible>Integer.IsGreater(Container(212).NumItems,1)</visible>
+            </control>
+            <control type="group">
+              <width>440</width><height>352</height>
+              <control type="grouplist">
+                <width>440</width><height>auto</height><maxheight>352</maxheight><orientation>vertical</orientation><radius>20</radius><color>sheet</color><shadow>postershade</shadow><padding start="14" end="14"/>
+                <control type="list" id="213">
+                  <left>12</left><width>416</width><height>auto</height><maxheight>324</maxheight><orientation>vertical</orientation><focusposition>162</focusposition><scrolltime>180</scrolltime><content>library.shows</content>
+                  <onclick>Select</onclick><onclick>SetFocus(303)</onclick><onclick>ClearProperty(menu)</onclick>
+                  <onback>SetFocus(303)</onback><onback>ClearProperty(menu)</onback>
+                  <onup>noop</onup><ondown>noop</ondown><onleft>noop</onleft><onright>noop</onright>
+                  <itemlayout width="416" height="54"><include content="LibraryChoice"/></itemlayout>
+                </control>
+              </control>
+            </control>
+      </control>
+    </control>
+    <control type="group">
+      <visible>String.IsEqual(Window.Property(menu),sorts)</visible>
+      <animation type="Visible"><effect type="fade" start="0" end="100" time="140"/><effect type="slide" start="0,-14" end="0,0" time="200" tween="cubic" easing="out"/></animation><animation type="Hidden" effect="fade" start="100" end="0" time="120"/>
+      <control type="grouplist">
+        <left>90</left><top>676</top><width>1760</width><height>384</height><orientation>horizontal</orientation><itemgap>18</itemgap>
+            <control type="button">
+              <width>auto</width><height>60</height><radius>12</radius><textoffsetx>28</textoffsetx><icon size="26" gap="13">shuffle</icon><font>button</font><color>none</color><focuscolor>none</focuscolor><textcolor>none</textcolor><enable>false</enable>
+              <label>$LOCALIZE[Shuffle]</label><visible>!Page.IsEmpty</visible>
+            </control>
+            <control type="button">
+              <width>auto</width><height>60</height><radius>12</radius><textoffsetx>28</textoffsetx><font>button</font><color>none</color><focuscolor>none</focuscolor><textcolor>none</textcolor><enable>false</enable>
+              <label>$INFO[Page.Kind]  ⌄</label><visible>Page.IsMixed</visible>
+            </control>
+            <control type="button">
+              <width>auto</width><height>60</height><radius>12</radius><textoffsetx>28</textoffsetx><font>button</font><color>none</color><focuscolor>none</focuscolor><textcolor>none</textcolor><enable>false</enable>
+              <label>$INFO[Page.Genre]  ⌄</label><visible>Integer.IsGreater(Container(212).NumItems,1)</visible>
+            </control>
+            <control type="button">
+              <width>auto</width><height>60</height><radius>12</radius><textoffsetx>28</textoffsetx><font>button</font><color>none</color><focuscolor>none</focuscolor><textcolor>none</textcolor><enable>false</enable>
+              <label>$INFO[Page.Show]  ⌄</label>
+            </control>
+            <control type="group">
+              <width>440</width><height>352</height>
+              <control type="grouplist">
+                <width>440</width><height>auto</height><maxheight>352</maxheight><orientation>vertical</orientation><radius>20</radius><color>sheet</color><shadow>postershade</shadow><padding start="14" end="14"/>
+                <control type="list" id="214">
+                  <left>12</left><width>416</width><height>auto</height><maxheight>324</maxheight><orientation>vertical</orientation><focusposition>162</focusposition><scrolltime>180</scrolltime><content>library.sorts</content>
+                  <onclick>Select</onclick><onclick>SetFocus(304)</onclick><onclick>ClearProperty(menu)</onclick>
+                  <onback>SetFocus(304)</onback><onback>ClearProperty(menu)</onback>
+                  <onup>noop</onup><ondown>noop</ondown><onleft>noop</onleft><onright>noop</onright>
+                  <itemlayout width="416" height="54"><include content="LibraryChoice"/></itemlayout>
+                </control>
+              </control>
+            </control>
+      </control>
+    </control>
+
+    <!-- Never seen: the last list in this file says how many titles RealFin loads at first, and the wall needs 92 of them. -->
+    <control type="list" id="49"><width>368</width><height>4</height><content>library.items</content><enable>false</enable><itemlayout width="4" height="4"><control type="image"><color>clear</color></control></itemlayout></control>
+  </controls>
+</window>

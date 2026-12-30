@@ -1,0 +1,8 @@
+<settings>
+  <text>text</text>
+  <focus>focus</focus>
+  <onfocus>onfocus</onfocus>
+  <background>background</background>
+  <panel>card</panel>
+  <danger>danger</danger>
+</settings>

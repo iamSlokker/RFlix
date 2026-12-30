@@ -1,0 +1,301 @@
+<includes>
+  <!-- The selected picture like in RealFin's own look: it lifts, a soft band of light sweeps over it as over glass, and a fine edge stays,
+       brightest at the top. Only the selected one has the extra pieces, in all others they would cost too much drawing. -->
+
+  <!-- The light. For an entry of a list: it starts when the entry gets the focus. -->
+  <include name="Sweep">
+    <param name="width"/>
+    <param name="height"/>
+    <param name="light" default="340"/>
+    <param name="time" default="520"/>
+    <param name="texture" default="sheen.png"/>
+    <definition>
+      <!-- A list only cuts off what sticks out if it holds more than fits: hence the strip at the end. -->
+      <control type="grouplist">
+        <width>$PARAM[width]</width>
+        <height>$PARAM[height]</height>
+        <orientation>horizontal</orientation>
+        <visible>ListItem.HasFocus</visible>
+        <control type="group">
+          <width>$PARAM[width]</width>
+          <height>$PARAM[height]</height>
+          <control type="image">
+            <width>$PARAM[light]</width>
+            <height>$PARAM[height]</height>
+            <texture>$PARAM[texture]</texture>
+            <animation type="Focus" effect="slide" start="-$PARAM[light],0" end="$PARAM[width],0" delay="60" time="$PARAM[time]"/>
+          </control>
+        </control>
+        <control type="image">
+          <width>40</width>
+          <height>$PARAM[height]</height>
+          <color>clear</color>
+        </control>
+      </control>
+    </definition>
+  </include>
+
+  <!-- The light for an open card, which stands over its list and only changes its picture. Two lights take turns, for the 1st, 3rd, 5th
+       title and for the others, so that it starts again at every step. -->
+  <include name="SweepCard">
+    <param name="id"/>
+    <param name="on"/>
+    <param name="width" default="640"/>
+    <param name="height" default="300"/>
+    <param name="light" default="460"/>
+    <param name="wait" default="110"/>
+    <param name="time" default="640"/>
+    <definition>
+      <control type="grouplist">
+        <width>$PARAM[width]</width>
+        <height>$PARAM[height]</height>
+        <orientation>horizontal</orientation>
+        <control type="group">
+          <width>$PARAM[width]</width>
+          <height>$PARAM[height]</height>
+          <control type="image">
+            <width>$PARAM[light]</width>
+            <height>$PARAM[height]</height>
+            <texture>sheen.png</texture>
+            <visible>[$PARAM[on]] + [Integer.IsEqual(Container($PARAM[id]).CurrentItem,1) | Integer.IsEqual(Container($PARAM[id]).CurrentItem,3) | Integer.IsEqual(Container($PARAM[id]).CurrentItem,5) | Integer.IsEqual(Container($PARAM[id]).CurrentItem,7) | Integer.IsEqual(Container($PARAM[id]).CurrentItem,9) | Integer.IsEqual(Container($PARAM[id]).CurrentItem,11) | Integer.IsEqual(Container($PARAM[id]).CurrentItem,13) | Integer.IsEqual(Container($PARAM[id]).CurrentItem,15) | Integer.IsEqual(Container($PARAM[id]).CurrentItem,17) | Integer.IsEqual(Container($PARAM[id]).CurrentItem,19) | Integer.IsEqual(Container($PARAM[id]).CurrentItem,21) | Integer.IsEqual(Container($PARAM[id]).CurrentItem,23) | Integer.IsEqual(Container($PARAM[id]).CurrentItem,25) | Integer.IsEqual(Container($PARAM[id]).CurrentItem,27) | Integer.IsEqual(Container($PARAM[id]).CurrentItem,29) | Integer.IsEqual(Container($PARAM[id]).CurrentItem,31) | Integer.IsEqual(Container($PARAM[id]).CurrentItem,33) | Integer.IsEqual(Container($PARAM[id]).CurrentItem,35) | Integer.IsEqual(Container($PARAM[id]).CurrentItem,37) | Integer.IsEqual(Container($PARAM[id]).CurrentItem,39)]</visible>
+            <animation type="Visible" effect="slide" start="-$PARAM[light],0" end="$PARAM[width],0" delay="$PARAM[wait]" time="$PARAM[time]"/>
+            <animation type="Hidden" effect="fade" start="0" end="0" time="1"/>
+          </control>
+          <control type="image">
+            <width>$PARAM[light]</width>
+            <height>$PARAM[height]</height>
+            <texture>sheen.png</texture>
+            <visible>[$PARAM[on]] + ![Integer.IsEqual(Container($PARAM[id]).CurrentItem,1) | Integer.IsEqual(Container($PARAM[id]).CurrentItem,3) | Integer.IsEqual(Container($PARAM[id]).CurrentItem,5) | Integer.IsEqual(Container($PARAM[id]).CurrentItem,7) | Integer.IsEqual(Container($PARAM[id]).CurrentItem,9) | Integer.IsEqual(Container($PARAM[id]).CurrentItem,11) | Integer.IsEqual(Container($PARAM[id]).CurrentItem,13) | Integer.IsEqual(Container($PARAM[id]).CurrentItem,15) | Integer.IsEqual(Container($PARAM[id]).CurrentItem,17) | Integer.IsEqual(Container($PARAM[id]).CurrentItem,19) | Integer.IsEqual(Container($PARAM[id]).CurrentItem,21) | Integer.IsEqual(Container($PARAM[id]).CurrentItem,23) | Integer.IsEqual(Container($PARAM[id]).CurrentItem,25) | Integer.IsEqual(Container($PARAM[id]).CurrentItem,27) | Integer.IsEqual(Container($PARAM[id]).CurrentItem,29) | Integer.IsEqual(Container($PARAM[id]).CurrentItem,31) | Integer.IsEqual(Container($PARAM[id]).CurrentItem,33) | Integer.IsEqual(Container($PARAM[id]).CurrentItem,35) | Integer.IsEqual(Container($PARAM[id]).CurrentItem,37) | Integer.IsEqual(Container($PARAM[id]).CurrentItem,39)]</visible>
+            <animation type="Visible" effect="slide" start="-$PARAM[light],0" end="$PARAM[width],0" delay="$PARAM[wait]" time="$PARAM[time]"/>
+            <animation type="Hidden" effect="fade" start="0" end="0" time="1"/>
+          </control>
+        </control>
+        <control type="image">
+          <width>40</width>
+          <height>$PARAM[height]</height>
+          <color>clear</color>
+        </control>
+      </control>
+    </definition>
+  </include>
+
+  <!-- The same, for a card that belongs to several lists: odd says if it is the 1st, 3rd, 5th title. -->
+  <include name="SweepTurns">
+    <param name="odd"/>
+    <param name="on"/>
+    <param name="width" default="640"/>
+    <param name="height" default="300"/>
+    <param name="light" default="460"/>
+    <param name="wait" default="110"/>
+    <param name="time" default="640"/>
+    <definition>
+      <control type="grouplist">
+        <width>$PARAM[width]</width>
+        <height>$PARAM[height]</height>
+        <orientation>horizontal</orientation>
+        <control type="group">
+          <width>$PARAM[width]</width>
+          <height>$PARAM[height]</height>
+          <control type="image">
+            <width>$PARAM[light]</width>
+            <height>$PARAM[height]</height>
+            <texture>sheen.png</texture>
+            <visible>[$PARAM[on]] + [$PARAM[odd]]</visible>
+            <animation type="Visible" effect="slide" start="-$PARAM[light],0" end="$PARAM[width],0" delay="$PARAM[wait]" time="$PARAM[time]"/>
+            <animation type="Hidden" effect="fade" start="0" end="0" time="1"/>
+          </control>
+          <control type="image">
+            <width>$PARAM[light]</width>
+            <height>$PARAM[height]</height>
+            <texture>sheen.png</texture>
+            <visible>[$PARAM[on]] + ![$PARAM[odd]]</visible>
+            <animation type="Visible" effect="slide" start="-$PARAM[light],0" end="$PARAM[width],0" delay="$PARAM[wait]" time="$PARAM[time]"/>
+            <animation type="Hidden" effect="fade" start="0" end="0" time="1"/>
+          </control>
+        </control>
+        <control type="image">
+          <width>40</width>
+          <height>$PARAM[height]</height>
+          <color>clear</color>
+        </control>
+      </control>
+    </definition>
+  </include>
+
+  <!-- A picture with its title below, for the library page. -->
+  <include name="GlassPicture">
+    <param name="width" default="200"/>
+    <param name="height" default="300"/>
+    <param name="art" default="poster"/>
+    <param name="edge" default="edge-poster.png"/>
+    <param name="center" default="120,172"/>
+    <param name="under" default="332"/>
+    <param name="lifted" default="345"/>
+    <param name="grown" default="212"/>
+    <definition>
+      <control type="group">
+        <left>20</left>
+        <top>22</top>
+        <width>$PARAM[width]</width>
+        <height>$PARAM[height]</height>
+        <animation type="Conditional" condition="ListItem.HasFocus" effect="zoom" start="100" end="110" center="$PARAM[center]" time="220" tween="cubic" easing="out"/>
+        <control type="image">
+          <radius>14</radius>
+          <color>card</color>
+          <shadow>postershade</shadow>
+          <visible>ListItem.HasFocus</visible>
+        </control>
+        <control type="image">
+          <radius>14</radius>
+          <color>card</color>
+          <texture>$INFO[ListItem.Art($PARAM[art])]</texture>
+          <aspectratio>scale</aspectratio>
+          <fadetime>200</fadetime>
+        </control>
+        <control type="textbox">
+          <left>14</left>
+          <right>14</right>
+          <height>$PARAM[height]</height>
+          <align>center</align>
+          <aligny>center</aligny>
+          <font>infobold</font>
+          <textcolor>text</textcolor>
+          <maxlines>4</maxlines>
+          <label>$INFO[ListItem.Title]</label>
+          <visible>String.IsEmpty(ListItem.Art($PARAM[art]))</visible>
+        </control>
+        <control type="progress">
+          <left>14</left>
+          <right>14</right>
+          <bottom>9</bottom>
+          <height>5</height>
+          <radius>3</radius>
+          <color>accent</color>
+          <trackcolor>track</trackcolor>
+          <info>ListItem.PercentPlayed</info>
+          <visible>!String.IsEmpty(ListItem.PercentPlayed)</visible>
+        </control>
+        <!-- Watched. -->
+        <control type="group">
+          <right>10</right>
+          <top>10</top>
+          <width>32</width>
+          <height>32</height>
+          <visible>ListItem.IsWatched</visible>
+          <control type="image">
+            <radius>16</radius>
+            <color>focus</color>
+          </control>
+          <control type="icon">
+            <left>6</left>
+            <top>6</top>
+            <width>20</width>
+            <height>20</height>
+            <icon size="20">check</icon>
+            <color>onfocus</color>
+          </control>
+        </control>
+        <include content="Sweep"><param name="width" value="$PARAM[width]"/><param name="height" value="$PARAM[height]"/></include>
+        <control type="image">
+          <texture>$PARAM[edge]</texture>
+          <radius>14</radius>
+          <visible>ListItem.HasFocus</visible>
+          <animation type="Visible" effect="fade" start="0" end="100" time="200"/>
+        </control>
+      </control>
+      <control type="label">
+        <left>22</left>
+        <top>$PARAM[under]</top>
+        <width>$PARAM[width]</width>
+        <height>34</height>
+        <aligny>center</aligny>
+        <font>small</font>
+        <textcolor>grey</textcolor>
+        <label>$INFO[ListItem.Title]</label>
+        <visible>!ListItem.HasFocus</visible>
+      </control>
+      <control type="label">
+        <left>14</left>
+        <top>$PARAM[lifted]</top>
+        <width>$PARAM[grown]</width>
+        <height>34</height>
+        <aligny>center</aligny>
+        <font>smallbold</font>
+        <textcolor>text</textcolor>
+        <scroll>true</scroll>
+        <label>$INFO[ListItem.Title]</label>
+        <visible>ListItem.HasFocus</visible>
+      </control>
+    </definition>
+  </include>
+
+  <!-- One line of the lists on the library page, like in the hold menu; a check in front of the one in use. -->
+  <include name="LibraryChoice">
+    <definition>
+      <control type="image">
+        <top>2</top>
+        <height>50</height>
+        <radius>11</radius>
+        <color>focus</color>
+        <visible>ListItem.HasFocus</visible>
+      </control>
+      <control type="icon">
+        <left>18</left>
+        <width>24</width>
+        <height>54</height>
+        <icon size="24">check</icon>
+        <color>text</color>
+        <visible>ListItem.IsChecked + !ListItem.HasFocus</visible>
+      </control>
+      <control type="icon">
+        <left>18</left>
+        <width>24</width>
+        <height>54</height>
+        <icon size="24">check</icon>
+        <color>onfocus</color>
+        <visible>ListItem.IsChecked + ListItem.HasFocus</visible>
+      </control>
+      <control type="label">
+        <left>58</left>
+        <right>18</right>
+        <height>54</height>
+        <aligny>center</aligny>
+        <font>info</font>
+        <textcolor>soft</textcolor>
+        <focusedcolor>onfocus</focusedcolor>
+        <scroll>true</scroll>
+        <label>$INFO[ListItem.Label]</label>
+      </control>
+    </definition>
+  </include>
+
+  <!-- The library page is also "My List": its name, and which entry of the menu is the white one. -->
+  <variable name="LibraryName">
+    <value condition="Page.IsWatchlist">$LOCALIZE[mylist]</value>
+    <value>$INFO[Page.Title]</value>
+  </variable>
+  <variable name="LibraryFill">
+    <value condition="Page.IsWatchlist">none</value>
+    <value>focus</value>
+  </variable>
+  <variable name="LibraryText">
+    <value condition="Page.IsWatchlist">menutext</value>
+    <value>onfocus</value>
+  </variable>
+  <variable name="ListFill">
+    <value condition="Page.IsWatchlist">focus</value>
+    <value>none</value>
+  </variable>
+  <variable name="ListText">
+    <value condition="Page.IsWatchlist">onfocus</value>
+    <value>menutext</value>
+  </variable>
+
+  <!-- Above the name of the library. -->
+  <variable name="Greeting">
+    <value condition="Skin.HasSetting(clock24) + [String.Contains(System.Time,05:) | String.Contains(System.Time,06:) | String.Contains(System.Time,07:) | String.Contains(System.Time,08:) | String.Contains(System.Time,09:) | String.Contains(System.Time,10:) | String.Contains(System.Time,11:) | [String.Contains(System.Time,5:) + !String.Contains(System.Time,15:)] | [String.Contains(System.Time,6:) + !String.Contains(System.Time,16:)] | [String.Contains(System.Time,7:) + !String.Contains(System.Time,17:)] | [String.Contains(System.Time,8:) + !String.Contains(System.Time,18:)] | [String.Contains(System.Time,9:) + !String.Contains(System.Time,19:)]]">$LOCALIZE[Good Morning]</value>
+    <value condition="Skin.HasSetting(clock24) + [String.Contains(System.Time,12:) | String.Contains(System.Time,13:) | String.Contains(System.Time,14:) | String.Contains(System.Time,15:) | String.Contains(System.Time,16:) | String.Contains(System.Time,17:)]">$LOCALIZE[Good Afternoon]</value>
+    <value condition="Skin.HasSetting(clock24)">$LOCALIZE[Good Evening]</value>
+    <value/>
+  </variable>
+</includes>

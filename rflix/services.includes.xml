@@ -1,0 +1,594 @@
+<includes>
+  <!-- All streaming services in one row: their logos, and below them the titles of the one you're on.
+       Which catalogs belong here: sort.includes.xml. List 200 has one entry for each service, its second label is the number of the
+       library: the titles of library 5 are in list 245. -->
+  <variable name="ServicePicture">
+    <value condition="String.Contains(ListItem.Label,netflix)">service-netflix.png</value>
+    <value condition="String.Contains(ListItem.Label,disney)">service-disney.png</value>
+    <value condition="String.Contains(ListItem.Label,apple tv) | String.Contains(ListItem.Label,appletv)">service-apple.png</value>
+    <value condition="String.Contains(ListItem.Label,hbo) | String.IsEqual(ListItem.Label,max)">service-hbo.png</value>
+    <value condition="String.Contains(ListItem.Label,paramount)">service-paramount.png</value>
+    <value condition="String.Contains(ListItem.Label,peacock)">service-peacock.png</value>
+    <value condition="String.Contains(ListItem.Label,hulu)">service-hulu.png</value>
+    <value condition="String.Contains(ListItem.Label,prime video) | String.Contains(ListItem.Label,amazon) | [String.Contains(ListItem.Label,prime) + !String.Contains(ListItem.Label,primet) + !String.Contains(ListItem.Label,primei) + !String.Contains(ListItem.Label,primer)]">service-prime.png</value>
+    <value>service-other.png</value>
+  </variable>
+
+  <!-- What tells two catalogs of one service apart. -->
+  <variable name="ServiceKind">
+    <value condition="[String.Contains(ListItem.Label,movie) | String.Contains(ListItem.Label,film) | String.Contains(ListItem.Label,película) | String.Contains(ListItem.Label,pelicula)] + ![String.Contains(ListItem.Label,show) | String.Contains(ListItem.Label,serie) | String.Contains(ListItem.Label,série)]">$LOCALIZE[Movies]</value>
+    <value condition="[String.Contains(ListItem.Label,show) | String.Contains(ListItem.Label,serie) | String.Contains(ListItem.Label,série)] + ![String.Contains(ListItem.Label,movie) | String.Contains(ListItem.Label,film) | String.Contains(ListItem.Label,película) | String.Contains(ListItem.Label,pelicula)]">$LOCALIZE[Shows]</value>
+  </variable>
+
+  <!-- The page's colours: the picture of the title or the logo you're on. On a button that has none, the one it opens. -->
+  <variable name="PageColours">
+    <value condition="!String.IsEqual(Window.Property(place),rows)">$INFO[Container(40).ListItem.Art(fanart)]</value>
+    <value condition="String.IsEqual(Window.Property(on),trend) + String.IsEqual(Window.Property(trend),1)">$INFO[Container(641).ListItem.Art(fanart)]</value>
+    <value condition="String.IsEqual(Window.Property(on),trend) + String.IsEqual(Window.Property(trend),2)">$INFO[Container(642).ListItem.Art(fanart)]</value>
+    <value condition="String.IsEqual(Window.Property(on),trend) + String.IsEqual(Window.Property(trend),3)">$INFO[Container(643).ListItem.Art(fanart)]</value>
+    <value condition="String.IsEqual(Window.Property(on),trend) + String.IsEqual(Window.Property(trend),4)">$INFO[Container(644).ListItem.Art(fanart)]</value>
+    <value condition="String.IsEqual(Window.Property(on),trend) + String.IsEqual(Window.Property(trend),5)">$INFO[Container(645).ListItem.Art(fanart)]</value>
+    <value condition="String.IsEqual(Window.Property(on),trend) + String.IsEqual(Window.Property(trend),6)">$INFO[Container(646).ListItem.Art(fanart)]</value>
+    <value condition="String.IsEqual(Window.Property(on),trend) + String.IsEqual(Window.Property(trend),7)">$INFO[Container(647).ListItem.Art(fanart)]</value>
+    <value condition="String.IsEqual(Window.Property(on),trend) + String.IsEqual(Window.Property(trend),8)">$INFO[Container(648).ListItem.Art(fanart)]</value>
+    <value condition="String.IsEqual(Window.Property(on),trend) + String.IsEqual(Window.Property(trend),9)">$INFO[Container(649).ListItem.Art(fanart)]</value>
+    <value condition="String.IsEqual(Window.Property(on),trend) + String.IsEqual(Window.Property(trend),10)">$INFO[Container(6410).ListItem.Art(fanart)]</value>
+    <value condition="String.IsEqual(Window.Property(on),trend) + String.IsEqual(Window.Property(trend),11)">$INFO[Container(6411).ListItem.Art(fanart)]</value>
+    <value condition="String.IsEqual(Window.Property(on),trend) + String.IsEqual(Window.Property(trend),12)">$INFO[Container(6412).ListItem.Art(fanart)]</value>
+    <value condition="String.IsEqual(Window.Property(on),trend) + String.IsEqual(Window.Property(trend),13)">$INFO[Container(6413).ListItem.Art(fanart)]</value>
+    <value condition="String.IsEqual(Window.Property(on),trend) + String.IsEqual(Window.Property(trend),14)">$INFO[Container(6414).ListItem.Art(fanart)]</value>
+    <value condition="String.IsEqual(Window.Property(on),trend) + String.IsEqual(Window.Property(trend),15)">$INFO[Container(6415).ListItem.Art(fanart)]</value>
+    <value condition="String.IsEqual(Window.Property(on),trend) + String.IsEqual(Window.Property(trend),16)">$INFO[Container(6416).ListItem.Art(fanart)]</value>
+    <value condition="String.IsEqual(Window.Property(on),trend) + String.IsEqual(Window.Property(trend),17)">$INFO[Container(6417).ListItem.Art(fanart)]</value>
+    <value condition="String.IsEqual(Window.Property(on),trend) + String.IsEqual(Window.Property(trend),18)">$INFO[Container(6418).ListItem.Art(fanart)]</value>
+    <value condition="String.IsEqual(Window.Property(on),trend) + String.IsEqual(Window.Property(trend),19)">$INFO[Container(6419).ListItem.Art(fanart)]</value>
+    <value condition="String.IsEqual(Window.Property(on),trend) + String.IsEqual(Window.Property(trend),20)">$INFO[Container(6420).ListItem.Art(fanart)]</value>
+    <value condition="String.IsEqual(Window.Property(on),trend) + String.IsEqual(Window.Property(trend),21)">$INFO[Container(6421).ListItem.Art(fanart)]</value>
+    <value condition="String.IsEqual(Window.Property(on),trend) + String.IsEqual(Window.Property(trend),22)">$INFO[Container(6422).ListItem.Art(fanart)]</value>
+    <value condition="String.IsEqual(Window.Property(on),trend) + String.IsEqual(Window.Property(trend),23)">$INFO[Container(6423).ListItem.Art(fanart)]</value>
+    <value condition="String.IsEqual(Window.Property(on),trend) + String.IsEqual(Window.Property(trend),24)">$INFO[Container(6424).ListItem.Art(fanart)]</value>
+    <value condition="String.IsEqual(Window.Property(on),trend) + String.IsEqual(Window.Property(trend),25)">$INFO[Container(6425).ListItem.Art(fanart)]</value>
+    <value condition="String.IsEqual(Window.Property(on),trend) + String.IsEqual(Window.Property(trend),26)">$INFO[Container(6426).ListItem.Art(fanart)]</value>
+    <value condition="String.IsEqual(Window.Property(on),trend) + String.IsEqual(Window.Property(trend),27)">$INFO[Container(6427).ListItem.Art(fanart)]</value>
+    <value condition="String.IsEqual(Window.Property(on),trend) + String.IsEqual(Window.Property(trend),28)">$INFO[Container(6428).ListItem.Art(fanart)]</value>
+    <value condition="String.IsEqual(Window.Property(on),trend) + String.IsEqual(Window.Property(trend),29)">$INFO[Container(6429).ListItem.Art(fanart)]</value>
+    <value condition="String.IsEqual(Window.Property(on),trend) + String.IsEqual(Window.Property(trend),30)">$INFO[Container(6430).ListItem.Art(fanart)]</value>
+    <value condition="String.IsEqual(Window.Property(on),trend) + String.IsEqual(Window.Property(trend),31)">$INFO[Container(6431).ListItem.Art(fanart)]</value>
+    <value condition="String.IsEqual(Window.Property(on),trend) + String.IsEqual(Window.Property(trend),32)">$INFO[Container(6432).ListItem.Art(fanart)]</value>
+    <value condition="String.IsEqual(Window.Property(on),trend) + String.IsEqual(Window.Property(trend),33)">$INFO[Container(6433).ListItem.Art(fanart)]</value>
+    <value condition="Container(200).HasFocus + [String.Contains(Container(200).ListItem.Label,netflix)]">service-netflix.png</value>
+    <value condition="Container(200).HasFocus + [String.Contains(Container(200).ListItem.Label,disney)]">service-disney.png</value>
+    <value condition="Container(200).HasFocus + [String.Contains(Container(200).ListItem.Label,apple tv) | String.Contains(Container(200).ListItem.Label,appletv)]">service-apple.png</value>
+    <value condition="Container(200).HasFocus + [String.Contains(Container(200).ListItem.Label,hbo) | String.IsEqual(Container(200).ListItem.Label,max)]">service-hbo.png</value>
+    <value condition="Container(200).HasFocus + [String.Contains(Container(200).ListItem.Label,paramount)]">service-paramount.png</value>
+    <value condition="Container(200).HasFocus + [String.Contains(Container(200).ListItem.Label,peacock)]">service-peacock.png</value>
+    <value condition="Container(200).HasFocus + [String.Contains(Container(200).ListItem.Label,hulu)]">service-hulu.png</value>
+    <value condition="Container(200).HasFocus + [String.Contains(Container(200).ListItem.Label,prime video) | String.Contains(Container(200).ListItem.Label,amazon) | [String.Contains(Container(200).ListItem.Label,prime) + !String.Contains(Container(200).ListItem.Label,primet) + !String.Contains(Container(200).ListItem.Label,primei) + !String.Contains(Container(200).ListItem.Label,primer)]]">service-prime.png</value>
+    <value condition="Container(200).HasFocus">service-other.png</value>
+    <value>$INFO[Container.ListItem.Art(fanart)]</value>
+  </variable>
+
+  <!-- One logo, 200 x 112. -->
+  <include name="ServiceTile">
+    <definition>
+      <control type="group">
+        <left>8</left>
+        <top>8</top>
+        <width>200</width>
+        <height>112</height>
+        <!-- The others step back while you are in the titles of the chosen one. -->
+        <animation type="Conditional" condition="ControlGroup(504).HasFocus + !Control.HasFocus(200) + !ListItem.IsSelected" effect="fade" start="100" end="45" time="200"/>
+        <control type="image">
+          <radius>14</radius>
+          <color>card</color>
+          <texture>$VAR[ServicePicture]</texture>
+        </control>
+        <!-- A service without a logo of its own. -->
+        <control type="textbox">
+          <left>12</left>
+          <width>176</width>
+          <height>112</height>
+          <align>center</align>
+          <aligny>center</aligny>
+          <font>infobold</font>
+          <textcolor>text</textcolor>
+          <maxlines>2</maxlines>
+          <label>$INFO[ListItem.Label]</label>
+          <visible>![String.Contains(ListItem.Label,netflix) | String.Contains(ListItem.Label,disney) | String.Contains(ListItem.Label,apple tv) | String.Contains(ListItem.Label,appletv) | String.Contains(ListItem.Label,hbo) | String.IsEqual(ListItem.Label,max) | String.Contains(ListItem.Label,paramount) | String.Contains(ListItem.Label,peacock) | String.Contains(ListItem.Label,hulu) | String.Contains(ListItem.Label,prime video) | String.Contains(ListItem.Label,amazon) | [String.Contains(ListItem.Label,prime) + !String.Contains(ListItem.Label,primet) + !String.Contains(ListItem.Label,primei) + !String.Contains(ListItem.Label,primer)]]</visible>
+        </control>
+        <control type="label">
+          <top>82</top>
+          <width>200</width>
+          <height>26</height>
+          <align>center</align>
+          <aligny>center</aligny>
+          <font>tag</font>
+          <textcolor>text</textcolor>
+          <label>$VAR[ServiceKind]</label>
+          <visible>String.Contains(ListItem.Label,netflix) | String.Contains(ListItem.Label,disney) | String.Contains(ListItem.Label,apple tv) | String.Contains(ListItem.Label,appletv) | String.Contains(ListItem.Label,hbo) | String.IsEqual(ListItem.Label,max) | String.Contains(ListItem.Label,paramount) | String.Contains(ListItem.Label,peacock) | String.Contains(ListItem.Label,hulu) | String.Contains(ListItem.Label,prime video) | String.Contains(ListItem.Label,amazon) | [String.Contains(ListItem.Label,prime) + !String.Contains(ListItem.Label,primet) + !String.Contains(ListItem.Label,primei) + !String.Contains(ListItem.Label,primer)]</visible>
+        </control>
+        <include content="Sweep"><param name="width" value="200"/><param name="height" value="112"/><param name="light" value="170"/><param name="time" value="420"/></include>
+        <control type="image">
+          <left>-7</left>
+          <top>-7</top>
+          <width>214</width>
+          <height>126</height>
+          <radius>20</radius>
+          <border size="4">focus</border>
+          <visible>ListItem.HasFocus</visible>
+        </control>
+      </control>
+    </definition>
+  </include>
+
+  <!-- The titles of library k. The first title is open as soon as you are on the row, so nothing moves when you go down
+       to it, only the white frame. -->
+  <include name="ServiceTitles">
+    <param name="k"/>
+    <definition>
+      <control type="list" id="24$PARAM[k]">
+        <left>82</left>
+        <top>132</top>
+        <width>1760</width>
+        <height>316</height>
+        <content>home.library($PARAM[k])</content>
+        <visible>String.IsEqual(Container(200).ListItem.Label2,$PARAM[k])</visible>
+        <animation type="Visible" effect="fade" start="0" end="100" time="200"/>
+        <focusposition>0</focusposition>
+        <padding start="0" end="1100"/>
+        <scrolltime>280</scrolltime>
+        <keepfocusedlayout>true</keepfocusedlayout>
+        <onfocus condition="!String.IsEqual(Skin.String(holdat),card)">Skin.SetString(holdat,card)</onfocus>
+        <onfocus>SetProperty(place,rows)</onfocus>
+        <onfocus>ClearProperty(row)</onfocus>
+        <onfocus>SetProperty(at,10)</onfocus>
+        <onfocus>ClearProperty(on)</onfocus>
+        <onleft>noop</onleft>
+        <onright>noop</onright>
+        <onup>SetFocus(200)</onup>
+        <itemlayout width="220" height="316">
+          <include content="HomePoster"><param name="near" value="ControlGroup(504).HasFocus"/></include>
+        </itemlayout>
+        <focusedlayout width="660" height="316" condition="ControlGroup(504).HasFocus">
+          <include content="BehindCard"/>
+        </focusedlayout>
+      </control>
+    </definition>
+  </include>
+
+  <!-- Under the row: the title with its facts in one line, then two lines about it. -->
+  <include name="ServiceWords">
+    <param name="top"/>
+    <definition>
+      <control type="group">
+        <left>90</left>
+        <top>$PARAM[top]</top>
+        <width>1500</width>
+        <height>136</height>
+        <visible>ControlGroup(504).HasFocus + ![[String.IsEqual(Container(200).ListItem.Label2,1) + Container(241).ListItem.IsSeeAll] | [String.IsEqual(Container(200).ListItem.Label2,2) + Container(242).ListItem.IsSeeAll] | [String.IsEqual(Container(200).ListItem.Label2,3) + Container(243).ListItem.IsSeeAll] | [String.IsEqual(Container(200).ListItem.Label2,4) + Container(244).ListItem.IsSeeAll] | [String.IsEqual(Container(200).ListItem.Label2,5) + Container(245).ListItem.IsSeeAll] | [String.IsEqual(Container(200).ListItem.Label2,6) + Container(246).ListItem.IsSeeAll] | [String.IsEqual(Container(200).ListItem.Label2,7) + Container(247).ListItem.IsSeeAll] | [String.IsEqual(Container(200).ListItem.Label2,8) + Container(248).ListItem.IsSeeAll] | [String.IsEqual(Container(200).ListItem.Label2,9) + Container(249).ListItem.IsSeeAll] | [String.IsEqual(Container(200).ListItem.Label2,10) + Container(2410).ListItem.IsSeeAll] | [String.IsEqual(Container(200).ListItem.Label2,11) + Container(2411).ListItem.IsSeeAll] | [String.IsEqual(Container(200).ListItem.Label2,12) + Container(2412).ListItem.IsSeeAll] | [String.IsEqual(Container(200).ListItem.Label2,13) + Container(2413).ListItem.IsSeeAll] | [String.IsEqual(Container(200).ListItem.Label2,14) + Container(2414).ListItem.IsSeeAll] | [String.IsEqual(Container(200).ListItem.Label2,15) + Container(2415).ListItem.IsSeeAll] | [String.IsEqual(Container(200).ListItem.Label2,16) + Container(2416).ListItem.IsSeeAll] | [String.IsEqual(Container(200).ListItem.Label2,17) + Container(2417).ListItem.IsSeeAll] | [String.IsEqual(Container(200).ListItem.Label2,18) + Container(2418).ListItem.IsSeeAll] | [String.IsEqual(Container(200).ListItem.Label2,19) + Container(2419).ListItem.IsSeeAll] | [String.IsEqual(Container(200).ListItem.Label2,20) + Container(2420).ListItem.IsSeeAll] | [String.IsEqual(Container(200).ListItem.Label2,21) + Container(2421).ListItem.IsSeeAll] | [String.IsEqual(Container(200).ListItem.Label2,22) + Container(2422).ListItem.IsSeeAll] | [String.IsEqual(Container(200).ListItem.Label2,23) + Container(2423).ListItem.IsSeeAll] | [String.IsEqual(Container(200).ListItem.Label2,24) + Container(2424).ListItem.IsSeeAll] | [String.IsEqual(Container(200).ListItem.Label2,25) + Container(2425).ListItem.IsSeeAll] | [String.IsEqual(Container(200).ListItem.Label2,26) + Container(2426).ListItem.IsSeeAll] | [String.IsEqual(Container(200).ListItem.Label2,27) + Container(2427).ListItem.IsSeeAll] | [String.IsEqual(Container(200).ListItem.Label2,28) + Container(2428).ListItem.IsSeeAll] | [String.IsEqual(Container(200).ListItem.Label2,29) + Container(2429).ListItem.IsSeeAll] | [String.IsEqual(Container(200).ListItem.Label2,30) + Container(2430).ListItem.IsSeeAll] | [String.IsEqual(Container(200).ListItem.Label2,31) + Container(2431).ListItem.IsSeeAll] | [String.IsEqual(Container(200).ListItem.Label2,32) + Container(2432).ListItem.IsSeeAll] | [String.IsEqual(Container(200).ListItem.Label2,33) + Container(2433).ListItem.IsSeeAll]]</visible>
+        <animation type="Visible" effect="fade" start="0" end="100" delay="150" time="250"/>
+        <animation type="Hidden" effect="fade" start="100" end="0" time="120"/>
+        <control type="grouplist">
+          <width>1500</width>
+          <height>40</height>
+          <orientation>horizontal</orientation>
+          <itemgap>18</itemgap>
+          <control type="label">
+            <width>auto</width>
+            <height>36</height>
+            <aligny>center</aligny>
+            <font>line</font>
+            <label>$VAR[ServiceTitle]</label>
+          </control>
+          <control type="grouplist">
+            <width>1000</width>
+            <height>36</height>
+            <orientation>horizontal</orientation>
+            <itemgap>15</itemgap>
+            <control type="label">
+              <height>36</height>
+              <width>auto</width>
+              <aligny>center</aligny>
+              <font>smallbold</font>
+              <textcolor>match</textcolor>
+              <label>$VAR[ServiceMatch]</label>
+              <visible>[[String.IsEqual(Container(200).ListItem.Label2,1) + !String.IsEmpty(Container(241).ListItem.Match)] | [String.IsEqual(Container(200).ListItem.Label2,2) + !String.IsEmpty(Container(242).ListItem.Match)] | [String.IsEqual(Container(200).ListItem.Label2,3) + !String.IsEmpty(Container(243).ListItem.Match)] | [String.IsEqual(Container(200).ListItem.Label2,4) + !String.IsEmpty(Container(244).ListItem.Match)] | [String.IsEqual(Container(200).ListItem.Label2,5) + !String.IsEmpty(Container(245).ListItem.Match)] | [String.IsEqual(Container(200).ListItem.Label2,6) + !String.IsEmpty(Container(246).ListItem.Match)] | [String.IsEqual(Container(200).ListItem.Label2,7) + !String.IsEmpty(Container(247).ListItem.Match)] | [String.IsEqual(Container(200).ListItem.Label2,8) + !String.IsEmpty(Container(248).ListItem.Match)] | [String.IsEqual(Container(200).ListItem.Label2,9) + !String.IsEmpty(Container(249).ListItem.Match)] | [String.IsEqual(Container(200).ListItem.Label2,10) + !String.IsEmpty(Container(2410).ListItem.Match)] | [String.IsEqual(Container(200).ListItem.Label2,11) + !String.IsEmpty(Container(2411).ListItem.Match)] | [String.IsEqual(Container(200).ListItem.Label2,12) + !String.IsEmpty(Container(2412).ListItem.Match)] | [String.IsEqual(Container(200).ListItem.Label2,13) + !String.IsEmpty(Container(2413).ListItem.Match)] | [String.IsEqual(Container(200).ListItem.Label2,14) + !String.IsEmpty(Container(2414).ListItem.Match)] | [String.IsEqual(Container(200).ListItem.Label2,15) + !String.IsEmpty(Container(2415).ListItem.Match)] | [String.IsEqual(Container(200).ListItem.Label2,16) + !String.IsEmpty(Container(2416).ListItem.Match)] | [String.IsEqual(Container(200).ListItem.Label2,17) + !String.IsEmpty(Container(2417).ListItem.Match)] | [String.IsEqual(Container(200).ListItem.Label2,18) + !String.IsEmpty(Container(2418).ListItem.Match)] | [String.IsEqual(Container(200).ListItem.Label2,19) + !String.IsEmpty(Container(2419).ListItem.Match)] | [String.IsEqual(Container(200).ListItem.Label2,20) + !String.IsEmpty(Container(2420).ListItem.Match)] | [String.IsEqual(Container(200).ListItem.Label2,21) + !String.IsEmpty(Container(2421).ListItem.Match)] | [String.IsEqual(Container(200).ListItem.Label2,22) + !String.IsEmpty(Container(2422).ListItem.Match)] | [String.IsEqual(Container(200).ListItem.Label2,23) + !String.IsEmpty(Container(2423).ListItem.Match)] | [String.IsEqual(Container(200).ListItem.Label2,24) + !String.IsEmpty(Container(2424).ListItem.Match)] | [String.IsEqual(Container(200).ListItem.Label2,25) + !String.IsEmpty(Container(2425).ListItem.Match)] | [String.IsEqual(Container(200).ListItem.Label2,26) + !String.IsEmpty(Container(2426).ListItem.Match)] | [String.IsEqual(Container(200).ListItem.Label2,27) + !String.IsEmpty(Container(2427).ListItem.Match)] | [String.IsEqual(Container(200).ListItem.Label2,28) + !String.IsEmpty(Container(2428).ListItem.Match)] | [String.IsEqual(Container(200).ListItem.Label2,29) + !String.IsEmpty(Container(2429).ListItem.Match)] | [String.IsEqual(Container(200).ListItem.Label2,30) + !String.IsEmpty(Container(2430).ListItem.Match)] | [String.IsEqual(Container(200).ListItem.Label2,31) + !String.IsEmpty(Container(2431).ListItem.Match)] | [String.IsEqual(Container(200).ListItem.Label2,32) + !String.IsEmpty(Container(2432).ListItem.Match)] | [String.IsEqual(Container(200).ListItem.Label2,33) + !String.IsEmpty(Container(2433).ListItem.Match)]]</visible>
+            </control>
+            <control type="label">
+              <height>36</height>
+              <width>auto</width>
+              <aligny>center</aligny>
+              <font>info</font>
+              <textcolor>grey</textcolor>
+              <label>$VAR[ServiceYear]</label>
+              <visible>[[String.IsEqual(Container(200).ListItem.Label2,1) + !String.IsEmpty(Container(241).ListItem.Year)] | [String.IsEqual(Container(200).ListItem.Label2,2) + !String.IsEmpty(Container(242).ListItem.Year)] | [String.IsEqual(Container(200).ListItem.Label2,3) + !String.IsEmpty(Container(243).ListItem.Year)] | [String.IsEqual(Container(200).ListItem.Label2,4) + !String.IsEmpty(Container(244).ListItem.Year)] | [String.IsEqual(Container(200).ListItem.Label2,5) + !String.IsEmpty(Container(245).ListItem.Year)] | [String.IsEqual(Container(200).ListItem.Label2,6) + !String.IsEmpty(Container(246).ListItem.Year)] | [String.IsEqual(Container(200).ListItem.Label2,7) + !String.IsEmpty(Container(247).ListItem.Year)] | [String.IsEqual(Container(200).ListItem.Label2,8) + !String.IsEmpty(Container(248).ListItem.Year)] | [String.IsEqual(Container(200).ListItem.Label2,9) + !String.IsEmpty(Container(249).ListItem.Year)] | [String.IsEqual(Container(200).ListItem.Label2,10) + !String.IsEmpty(Container(2410).ListItem.Year)] | [String.IsEqual(Container(200).ListItem.Label2,11) + !String.IsEmpty(Container(2411).ListItem.Year)] | [String.IsEqual(Container(200).ListItem.Label2,12) + !String.IsEmpty(Container(2412).ListItem.Year)] | [String.IsEqual(Container(200).ListItem.Label2,13) + !String.IsEmpty(Container(2413).ListItem.Year)] | [String.IsEqual(Container(200).ListItem.Label2,14) + !String.IsEmpty(Container(2414).ListItem.Year)] | [String.IsEqual(Container(200).ListItem.Label2,15) + !String.IsEmpty(Container(2415).ListItem.Year)] | [String.IsEqual(Container(200).ListItem.Label2,16) + !String.IsEmpty(Container(2416).ListItem.Year)] | [String.IsEqual(Container(200).ListItem.Label2,17) + !String.IsEmpty(Container(2417).ListItem.Year)] | [String.IsEqual(Container(200).ListItem.Label2,18) + !String.IsEmpty(Container(2418).ListItem.Year)] | [String.IsEqual(Container(200).ListItem.Label2,19) + !String.IsEmpty(Container(2419).ListItem.Year)] | [String.IsEqual(Container(200).ListItem.Label2,20) + !String.IsEmpty(Container(2420).ListItem.Year)] | [String.IsEqual(Container(200).ListItem.Label2,21) + !String.IsEmpty(Container(2421).ListItem.Year)] | [String.IsEqual(Container(200).ListItem.Label2,22) + !String.IsEmpty(Container(2422).ListItem.Year)] | [String.IsEqual(Container(200).ListItem.Label2,23) + !String.IsEmpty(Container(2423).ListItem.Year)] | [String.IsEqual(Container(200).ListItem.Label2,24) + !String.IsEmpty(Container(2424).ListItem.Year)] | [String.IsEqual(Container(200).ListItem.Label2,25) + !String.IsEmpty(Container(2425).ListItem.Year)] | [String.IsEqual(Container(200).ListItem.Label2,26) + !String.IsEmpty(Container(2426).ListItem.Year)] | [String.IsEqual(Container(200).ListItem.Label2,27) + !String.IsEmpty(Container(2427).ListItem.Year)] | [String.IsEqual(Container(200).ListItem.Label2,28) + !String.IsEmpty(Container(2428).ListItem.Year)] | [String.IsEqual(Container(200).ListItem.Label2,29) + !String.IsEmpty(Container(2429).ListItem.Year)] | [String.IsEqual(Container(200).ListItem.Label2,30) + !String.IsEmpty(Container(2430).ListItem.Year)] | [String.IsEqual(Container(200).ListItem.Label2,31) + !String.IsEmpty(Container(2431).ListItem.Year)] | [String.IsEqual(Container(200).ListItem.Label2,32) + !String.IsEmpty(Container(2432).ListItem.Year)] | [String.IsEqual(Container(200).ListItem.Label2,33) + !String.IsEmpty(Container(2433).ListItem.Year)]]</visible>
+            </control>
+            <control type="grouplist">
+              <width>auto</width>
+              <height>36</height>
+              <radius>4</radius>
+              <color>age</color>
+              <orientation>horizontal</orientation>
+              <padding start="10" end="10"/>
+              <visible>[[String.IsEqual(Container(200).ListItem.Label2,1) + !String.IsEmpty(Container(241).ListItem.AgeRating)] | [String.IsEqual(Container(200).ListItem.Label2,2) + !String.IsEmpty(Container(242).ListItem.AgeRating)] | [String.IsEqual(Container(200).ListItem.Label2,3) + !String.IsEmpty(Container(243).ListItem.AgeRating)] | [String.IsEqual(Container(200).ListItem.Label2,4) + !String.IsEmpty(Container(244).ListItem.AgeRating)] | [String.IsEqual(Container(200).ListItem.Label2,5) + !String.IsEmpty(Container(245).ListItem.AgeRating)] | [String.IsEqual(Container(200).ListItem.Label2,6) + !String.IsEmpty(Container(246).ListItem.AgeRating)] | [String.IsEqual(Container(200).ListItem.Label2,7) + !String.IsEmpty(Container(247).ListItem.AgeRating)] | [String.IsEqual(Container(200).ListItem.Label2,8) + !String.IsEmpty(Container(248).ListItem.AgeRating)] | [String.IsEqual(Container(200).ListItem.Label2,9) + !String.IsEmpty(Container(249).ListItem.AgeRating)] | [String.IsEqual(Container(200).ListItem.Label2,10) + !String.IsEmpty(Container(2410).ListItem.AgeRating)] | [String.IsEqual(Container(200).ListItem.Label2,11) + !String.IsEmpty(Container(2411).ListItem.AgeRating)] | [String.IsEqual(Container(200).ListItem.Label2,12) + !String.IsEmpty(Container(2412).ListItem.AgeRating)] | [String.IsEqual(Container(200).ListItem.Label2,13) + !String.IsEmpty(Container(2413).ListItem.AgeRating)] | [String.IsEqual(Container(200).ListItem.Label2,14) + !String.IsEmpty(Container(2414).ListItem.AgeRating)] | [String.IsEqual(Container(200).ListItem.Label2,15) + !String.IsEmpty(Container(2415).ListItem.AgeRating)] | [String.IsEqual(Container(200).ListItem.Label2,16) + !String.IsEmpty(Container(2416).ListItem.AgeRating)] | [String.IsEqual(Container(200).ListItem.Label2,17) + !String.IsEmpty(Container(2417).ListItem.AgeRating)] | [String.IsEqual(Container(200).ListItem.Label2,18) + !String.IsEmpty(Container(2418).ListItem.AgeRating)] | [String.IsEqual(Container(200).ListItem.Label2,19) + !String.IsEmpty(Container(2419).ListItem.AgeRating)] | [String.IsEqual(Container(200).ListItem.Label2,20) + !String.IsEmpty(Container(2420).ListItem.AgeRating)] | [String.IsEqual(Container(200).ListItem.Label2,21) + !String.IsEmpty(Container(2421).ListItem.AgeRating)] | [String.IsEqual(Container(200).ListItem.Label2,22) + !String.IsEmpty(Container(2422).ListItem.AgeRating)] | [String.IsEqual(Container(200).ListItem.Label2,23) + !String.IsEmpty(Container(2423).ListItem.AgeRating)] | [String.IsEqual(Container(200).ListItem.Label2,24) + !String.IsEmpty(Container(2424).ListItem.AgeRating)] | [String.IsEqual(Container(200).ListItem.Label2,25) + !String.IsEmpty(Container(2425).ListItem.AgeRating)] | [String.IsEqual(Container(200).ListItem.Label2,26) + !String.IsEmpty(Container(2426).ListItem.AgeRating)] | [String.IsEqual(Container(200).ListItem.Label2,27) + !String.IsEmpty(Container(2427).ListItem.AgeRating)] | [String.IsEqual(Container(200).ListItem.Label2,28) + !String.IsEmpty(Container(2428).ListItem.AgeRating)] | [String.IsEqual(Container(200).ListItem.Label2,29) + !String.IsEmpty(Container(2429).ListItem.AgeRating)] | [String.IsEqual(Container(200).ListItem.Label2,30) + !String.IsEmpty(Container(2430).ListItem.AgeRating)] | [String.IsEqual(Container(200).ListItem.Label2,31) + !String.IsEmpty(Container(2431).ListItem.AgeRating)] | [String.IsEqual(Container(200).ListItem.Label2,32) + !String.IsEmpty(Container(2432).ListItem.AgeRating)] | [String.IsEqual(Container(200).ListItem.Label2,33) + !String.IsEmpty(Container(2433).ListItem.AgeRating)]]</visible>
+              <control type="label">
+                <height>36</height>
+                <width>auto</width>
+                <aligny>center</aligny>
+                <font>smallbold</font>
+                <textcolor>soft</textcolor>
+                <label>$VAR[ServiceAge]</label>
+              </control>
+            </control>
+            <control type="label">
+              <height>36</height>
+              <width>auto</width>
+              <aligny>center</aligny>
+              <font>info</font>
+              <textcolor>grey</textcolor>
+              <label>$VAR[ServiceLength]</label>
+              <visible>[[String.IsEqual(Container(200).ListItem.Label2,1) + !String.IsEmpty(Container(241).ListItem.Length)] | [String.IsEqual(Container(200).ListItem.Label2,2) + !String.IsEmpty(Container(242).ListItem.Length)] | [String.IsEqual(Container(200).ListItem.Label2,3) + !String.IsEmpty(Container(243).ListItem.Length)] | [String.IsEqual(Container(200).ListItem.Label2,4) + !String.IsEmpty(Container(244).ListItem.Length)] | [String.IsEqual(Container(200).ListItem.Label2,5) + !String.IsEmpty(Container(245).ListItem.Length)] | [String.IsEqual(Container(200).ListItem.Label2,6) + !String.IsEmpty(Container(246).ListItem.Length)] | [String.IsEqual(Container(200).ListItem.Label2,7) + !String.IsEmpty(Container(247).ListItem.Length)] | [String.IsEqual(Container(200).ListItem.Label2,8) + !String.IsEmpty(Container(248).ListItem.Length)] | [String.IsEqual(Container(200).ListItem.Label2,9) + !String.IsEmpty(Container(249).ListItem.Length)] | [String.IsEqual(Container(200).ListItem.Label2,10) + !String.IsEmpty(Container(2410).ListItem.Length)] | [String.IsEqual(Container(200).ListItem.Label2,11) + !String.IsEmpty(Container(2411).ListItem.Length)] | [String.IsEqual(Container(200).ListItem.Label2,12) + !String.IsEmpty(Container(2412).ListItem.Length)] | [String.IsEqual(Container(200).ListItem.Label2,13) + !String.IsEmpty(Container(2413).ListItem.Length)] | [String.IsEqual(Container(200).ListItem.Label2,14) + !String.IsEmpty(Container(2414).ListItem.Length)] | [String.IsEqual(Container(200).ListItem.Label2,15) + !String.IsEmpty(Container(2415).ListItem.Length)] | [String.IsEqual(Container(200).ListItem.Label2,16) + !String.IsEmpty(Container(2416).ListItem.Length)] | [String.IsEqual(Container(200).ListItem.Label2,17) + !String.IsEmpty(Container(2417).ListItem.Length)] | [String.IsEqual(Container(200).ListItem.Label2,18) + !String.IsEmpty(Container(2418).ListItem.Length)] | [String.IsEqual(Container(200).ListItem.Label2,19) + !String.IsEmpty(Container(2419).ListItem.Length)] | [String.IsEqual(Container(200).ListItem.Label2,20) + !String.IsEmpty(Container(2420).ListItem.Length)] | [String.IsEqual(Container(200).ListItem.Label2,21) + !String.IsEmpty(Container(2421).ListItem.Length)] | [String.IsEqual(Container(200).ListItem.Label2,22) + !String.IsEmpty(Container(2422).ListItem.Length)] | [String.IsEqual(Container(200).ListItem.Label2,23) + !String.IsEmpty(Container(2423).ListItem.Length)] | [String.IsEqual(Container(200).ListItem.Label2,24) + !String.IsEmpty(Container(2424).ListItem.Length)] | [String.IsEqual(Container(200).ListItem.Label2,25) + !String.IsEmpty(Container(2425).ListItem.Length)] | [String.IsEqual(Container(200).ListItem.Label2,26) + !String.IsEmpty(Container(2426).ListItem.Length)] | [String.IsEqual(Container(200).ListItem.Label2,27) + !String.IsEmpty(Container(2427).ListItem.Length)] | [String.IsEqual(Container(200).ListItem.Label2,28) + !String.IsEmpty(Container(2428).ListItem.Length)] | [String.IsEqual(Container(200).ListItem.Label2,29) + !String.IsEmpty(Container(2429).ListItem.Length)] | [String.IsEqual(Container(200).ListItem.Label2,30) + !String.IsEmpty(Container(2430).ListItem.Length)] | [String.IsEqual(Container(200).ListItem.Label2,31) + !String.IsEmpty(Container(2431).ListItem.Length)] | [String.IsEqual(Container(200).ListItem.Label2,32) + !String.IsEmpty(Container(2432).ListItem.Length)] | [String.IsEqual(Container(200).ListItem.Label2,33) + !String.IsEmpty(Container(2433).ListItem.Length)]]</visible>
+            </control>
+          </control>
+        </control>
+        <control type="textbox">
+          <top>48</top>
+          <width>1140</width>
+          <maxlines>2</maxlines>
+          <label>$VAR[ServicePlot]</label>
+        </control>
+      </control>
+    </definition>
+  </include>
+
+  <!-- The wide picture, or the poster if there is none. -->
+  <variable name="ServiceWide">
+    <value condition="String.IsEqual(Container(200).ListItem.Label2,1) + !String.IsEmpty(Container(241).ListItem.Art(fanart))">$INFO[Container(241).ListItem.Art(fanart)]</value>
+    <value condition="String.IsEqual(Container(200).ListItem.Label2,1)">$INFO[Container(241).ListItem.Art(poster)]</value>
+    <value condition="String.IsEqual(Container(200).ListItem.Label2,2) + !String.IsEmpty(Container(242).ListItem.Art(fanart))">$INFO[Container(242).ListItem.Art(fanart)]</value>
+    <value condition="String.IsEqual(Container(200).ListItem.Label2,2)">$INFO[Container(242).ListItem.Art(poster)]</value>
+    <value condition="String.IsEqual(Container(200).ListItem.Label2,3) + !String.IsEmpty(Container(243).ListItem.Art(fanart))">$INFO[Container(243).ListItem.Art(fanart)]</value>
+    <value condition="String.IsEqual(Container(200).ListItem.Label2,3)">$INFO[Container(243).ListItem.Art(poster)]</value>
+    <value condition="String.IsEqual(Container(200).ListItem.Label2,4) + !String.IsEmpty(Container(244).ListItem.Art(fanart))">$INFO[Container(244).ListItem.Art(fanart)]</value>
+    <value condition="String.IsEqual(Container(200).ListItem.Label2,4)">$INFO[Container(244).ListItem.Art(poster)]</value>
+    <value condition="String.IsEqual(Container(200).ListItem.Label2,5) + !String.IsEmpty(Container(245).ListItem.Art(fanart))">$INFO[Container(245).ListItem.Art(fanart)]</value>
+    <value condition="String.IsEqual(Container(200).ListItem.Label2,5)">$INFO[Container(245).ListItem.Art(poster)]</value>
+    <value condition="String.IsEqual(Container(200).ListItem.Label2,6) + !String.IsEmpty(Container(246).ListItem.Art(fanart))">$INFO[Container(246).ListItem.Art(fanart)]</value>
+    <value condition="String.IsEqual(Container(200).ListItem.Label2,6)">$INFO[Container(246).ListItem.Art(poster)]</value>
+    <value condition="String.IsEqual(Container(200).ListItem.Label2,7) + !String.IsEmpty(Container(247).ListItem.Art(fanart))">$INFO[Container(247).ListItem.Art(fanart)]</value>
+    <value condition="String.IsEqual(Container(200).ListItem.Label2,7)">$INFO[Container(247).ListItem.Art(poster)]</value>
+    <value condition="String.IsEqual(Container(200).ListItem.Label2,8) + !String.IsEmpty(Container(248).ListItem.Art(fanart))">$INFO[Container(248).ListItem.Art(fanart)]</value>
+    <value condition="String.IsEqual(Container(200).ListItem.Label2,8)">$INFO[Container(248).ListItem.Art(poster)]</value>
+    <value condition="String.IsEqual(Container(200).ListItem.Label2,9) + !String.IsEmpty(Container(249).ListItem.Art(fanart))">$INFO[Container(249).ListItem.Art(fanart)]</value>
+    <value condition="String.IsEqual(Container(200).ListItem.Label2,9)">$INFO[Container(249).ListItem.Art(poster)]</value>
+    <value condition="String.IsEqual(Container(200).ListItem.Label2,10) + !String.IsEmpty(Container(2410).ListItem.Art(fanart))">$INFO[Container(2410).ListItem.Art(fanart)]</value>
+    <value condition="String.IsEqual(Container(200).ListItem.Label2,10)">$INFO[Container(2410).ListItem.Art(poster)]</value>
+    <value condition="String.IsEqual(Container(200).ListItem.Label2,11) + !String.IsEmpty(Container(2411).ListItem.Art(fanart))">$INFO[Container(2411).ListItem.Art(fanart)]</value>
+    <value condition="String.IsEqual(Container(200).ListItem.Label2,11)">$INFO[Container(2411).ListItem.Art(poster)]</value>
+    <value condition="String.IsEqual(Container(200).ListItem.Label2,12) + !String.IsEmpty(Container(2412).ListItem.Art(fanart))">$INFO[Container(2412).ListItem.Art(fanart)]</value>
+    <value condition="String.IsEqual(Container(200).ListItem.Label2,12)">$INFO[Container(2412).ListItem.Art(poster)]</value>
+    <value condition="String.IsEqual(Container(200).ListItem.Label2,13) + !String.IsEmpty(Container(2413).ListItem.Art(fanart))">$INFO[Container(2413).ListItem.Art(fanart)]</value>
+    <value condition="String.IsEqual(Container(200).ListItem.Label2,13)">$INFO[Container(2413).ListItem.Art(poster)]</value>
+    <value condition="String.IsEqual(Container(200).ListItem.Label2,14) + !String.IsEmpty(Container(2414).ListItem.Art(fanart))">$INFO[Container(2414).ListItem.Art(fanart)]</value>
+    <value condition="String.IsEqual(Container(200).ListItem.Label2,14)">$INFO[Container(2414).ListItem.Art(poster)]</value>
+    <value condition="String.IsEqual(Container(200).ListItem.Label2,15) + !String.IsEmpty(Container(2415).ListItem.Art(fanart))">$INFO[Container(2415).ListItem.Art(fanart)]</value>
+    <value condition="String.IsEqual(Container(200).ListItem.Label2,15)">$INFO[Container(2415).ListItem.Art(poster)]</value>
+    <value condition="String.IsEqual(Container(200).ListItem.Label2,16) + !String.IsEmpty(Container(2416).ListItem.Art(fanart))">$INFO[Container(2416).ListItem.Art(fanart)]</value>
+    <value condition="String.IsEqual(Container(200).ListItem.Label2,16)">$INFO[Container(2416).ListItem.Art(poster)]</value>
+    <value condition="String.IsEqual(Container(200).ListItem.Label2,17) + !String.IsEmpty(Container(2417).ListItem.Art(fanart))">$INFO[Container(2417).ListItem.Art(fanart)]</value>
+    <value condition="String.IsEqual(Container(200).ListItem.Label2,17)">$INFO[Container(2417).ListItem.Art(poster)]</value>
+    <value condition="String.IsEqual(Container(200).ListItem.Label2,18) + !String.IsEmpty(Container(2418).ListItem.Art(fanart))">$INFO[Container(2418).ListItem.Art(fanart)]</value>
+    <value condition="String.IsEqual(Container(200).ListItem.Label2,18)">$INFO[Container(2418).ListItem.Art(poster)]</value>
+    <value condition="String.IsEqual(Container(200).ListItem.Label2,19) + !String.IsEmpty(Container(2419).ListItem.Art(fanart))">$INFO[Container(2419).ListItem.Art(fanart)]</value>
+    <value condition="String.IsEqual(Container(200).ListItem.Label2,19)">$INFO[Container(2419).ListItem.Art(poster)]</value>
+    <value condition="String.IsEqual(Container(200).ListItem.Label2,20) + !String.IsEmpty(Container(2420).ListItem.Art(fanart))">$INFO[Container(2420).ListItem.Art(fanart)]</value>
+    <value condition="String.IsEqual(Container(200).ListItem.Label2,20)">$INFO[Container(2420).ListItem.Art(poster)]</value>
+    <value condition="String.IsEqual(Container(200).ListItem.Label2,21) + !String.IsEmpty(Container(2421).ListItem.Art(fanart))">$INFO[Container(2421).ListItem.Art(fanart)]</value>
+    <value condition="String.IsEqual(Container(200).ListItem.Label2,21)">$INFO[Container(2421).ListItem.Art(poster)]</value>
+    <value condition="String.IsEqual(Container(200).ListItem.Label2,22) + !String.IsEmpty(Container(2422).ListItem.Art(fanart))">$INFO[Container(2422).ListItem.Art(fanart)]</value>
+    <value condition="String.IsEqual(Container(200).ListItem.Label2,22)">$INFO[Container(2422).ListItem.Art(poster)]</value>
+    <value condition="String.IsEqual(Container(200).ListItem.Label2,23) + !String.IsEmpty(Container(2423).ListItem.Art(fanart))">$INFO[Container(2423).ListItem.Art(fanart)]</value>
+    <value condition="String.IsEqual(Container(200).ListItem.Label2,23)">$INFO[Container(2423).ListItem.Art(poster)]</value>
+    <value condition="String.IsEqual(Container(200).ListItem.Label2,24) + !String.IsEmpty(Container(2424).ListItem.Art(fanart))">$INFO[Container(2424).ListItem.Art(fanart)]</value>
+    <value condition="String.IsEqual(Container(200).ListItem.Label2,24)">$INFO[Container(2424).ListItem.Art(poster)]</value>
+    <value condition="String.IsEqual(Container(200).ListItem.Label2,25) + !String.IsEmpty(Container(2425).ListItem.Art(fanart))">$INFO[Container(2425).ListItem.Art(fanart)]</value>
+    <value condition="String.IsEqual(Container(200).ListItem.Label2,25)">$INFO[Container(2425).ListItem.Art(poster)]</value>
+    <value condition="String.IsEqual(Container(200).ListItem.Label2,26) + !String.IsEmpty(Container(2426).ListItem.Art(fanart))">$INFO[Container(2426).ListItem.Art(fanart)]</value>
+    <value condition="String.IsEqual(Container(200).ListItem.Label2,26)">$INFO[Container(2426).ListItem.Art(poster)]</value>
+    <value condition="String.IsEqual(Container(200).ListItem.Label2,27) + !String.IsEmpty(Container(2427).ListItem.Art(fanart))">$INFO[Container(2427).ListItem.Art(fanart)]</value>
+    <value condition="String.IsEqual(Container(200).ListItem.Label2,27)">$INFO[Container(2427).ListItem.Art(poster)]</value>
+    <value condition="String.IsEqual(Container(200).ListItem.Label2,28) + !String.IsEmpty(Container(2428).ListItem.Art(fanart))">$INFO[Container(2428).ListItem.Art(fanart)]</value>
+    <value condition="String.IsEqual(Container(200).ListItem.Label2,28)">$INFO[Container(2428).ListItem.Art(poster)]</value>
+    <value condition="String.IsEqual(Container(200).ListItem.Label2,29) + !String.IsEmpty(Container(2429).ListItem.Art(fanart))">$INFO[Container(2429).ListItem.Art(fanart)]</value>
+    <value condition="String.IsEqual(Container(200).ListItem.Label2,29)">$INFO[Container(2429).ListItem.Art(poster)]</value>
+    <value condition="String.IsEqual(Container(200).ListItem.Label2,30) + !String.IsEmpty(Container(2430).ListItem.Art(fanart))">$INFO[Container(2430).ListItem.Art(fanart)]</value>
+    <value condition="String.IsEqual(Container(200).ListItem.Label2,30)">$INFO[Container(2430).ListItem.Art(poster)]</value>
+    <value condition="String.IsEqual(Container(200).ListItem.Label2,31) + !String.IsEmpty(Container(2431).ListItem.Art(fanart))">$INFO[Container(2431).ListItem.Art(fanart)]</value>
+    <value condition="String.IsEqual(Container(200).ListItem.Label2,31)">$INFO[Container(2431).ListItem.Art(poster)]</value>
+    <value condition="String.IsEqual(Container(200).ListItem.Label2,32) + !String.IsEmpty(Container(2432).ListItem.Art(fanart))">$INFO[Container(2432).ListItem.Art(fanart)]</value>
+    <value condition="String.IsEqual(Container(200).ListItem.Label2,32)">$INFO[Container(2432).ListItem.Art(poster)]</value>
+    <value condition="String.IsEqual(Container(200).ListItem.Label2,33) + !String.IsEmpty(Container(2433).ListItem.Art(fanart))">$INFO[Container(2433).ListItem.Art(fanart)]</value>
+    <value condition="String.IsEqual(Container(200).ListItem.Label2,33)">$INFO[Container(2433).ListItem.Art(poster)]</value>
+  </variable>
+  <variable name="ServiceLogo">
+    <value condition="String.IsEqual(Container(200).ListItem.Label2,1) + !Container(241).ListItem.IsSeeAll">$INFO[Container(241).ListItem.Art(clearlogo)]</value>
+    <value condition="String.IsEqual(Container(200).ListItem.Label2,2) + !Container(242).ListItem.IsSeeAll">$INFO[Container(242).ListItem.Art(clearlogo)]</value>
+    <value condition="String.IsEqual(Container(200).ListItem.Label2,3) + !Container(243).ListItem.IsSeeAll">$INFO[Container(243).ListItem.Art(clearlogo)]</value>
+    <value condition="String.IsEqual(Container(200).ListItem.Label2,4) + !Container(244).ListItem.IsSeeAll">$INFO[Container(244).ListItem.Art(clearlogo)]</value>
+    <value condition="String.IsEqual(Container(200).ListItem.Label2,5) + !Container(245).ListItem.IsSeeAll">$INFO[Container(245).ListItem.Art(clearlogo)]</value>
+    <value condition="String.IsEqual(Container(200).ListItem.Label2,6) + !Container(246).ListItem.IsSeeAll">$INFO[Container(246).ListItem.Art(clearlogo)]</value>
+    <value condition="String.IsEqual(Container(200).ListItem.Label2,7) + !Container(247).ListItem.IsSeeAll">$INFO[Container(247).ListItem.Art(clearlogo)]</value>
+    <value condition="String.IsEqual(Container(200).ListItem.Label2,8) + !Container(248).ListItem.IsSeeAll">$INFO[Container(248).ListItem.Art(clearlogo)]</value>
+    <value condition="String.IsEqual(Container(200).ListItem.Label2,9) + !Container(249).ListItem.IsSeeAll">$INFO[Container(249).ListItem.Art(clearlogo)]</value>
+    <value condition="String.IsEqual(Container(200).ListItem.Label2,10) + !Container(2410).ListItem.IsSeeAll">$INFO[Container(2410).ListItem.Art(clearlogo)]</value>
+    <value condition="String.IsEqual(Container(200).ListItem.Label2,11) + !Container(2411).ListItem.IsSeeAll">$INFO[Container(2411).ListItem.Art(clearlogo)]</value>
+    <value condition="String.IsEqual(Container(200).ListItem.Label2,12) + !Container(2412).ListItem.IsSeeAll">$INFO[Container(2412).ListItem.Art(clearlogo)]</value>
+    <value condition="String.IsEqual(Container(200).ListItem.Label2,13) + !Container(2413).ListItem.IsSeeAll">$INFO[Container(2413).ListItem.Art(clearlogo)]</value>
+    <value condition="String.IsEqual(Container(200).ListItem.Label2,14) + !Container(2414).ListItem.IsSeeAll">$INFO[Container(2414).ListItem.Art(clearlogo)]</value>
+    <value condition="String.IsEqual(Container(200).ListItem.Label2,15) + !Container(2415).ListItem.IsSeeAll">$INFO[Container(2415).ListItem.Art(clearlogo)]</value>
+    <value condition="String.IsEqual(Container(200).ListItem.Label2,16) + !Container(2416).ListItem.IsSeeAll">$INFO[Container(2416).ListItem.Art(clearlogo)]</value>
+    <value condition="String.IsEqual(Container(200).ListItem.Label2,17) + !Container(2417).ListItem.IsSeeAll">$INFO[Container(2417).ListItem.Art(clearlogo)]</value>
+    <value condition="String.IsEqual(Container(200).ListItem.Label2,18) + !Container(2418).ListItem.IsSeeAll">$INFO[Container(2418).ListItem.Art(clearlogo)]</value>
+    <value condition="String.IsEqual(Container(200).ListItem.Label2,19) + !Container(2419).ListItem.IsSeeAll">$INFO[Container(2419).ListItem.Art(clearlogo)]</value>
+    <value condition="String.IsEqual(Container(200).ListItem.Label2,20) + !Container(2420).ListItem.IsSeeAll">$INFO[Container(2420).ListItem.Art(clearlogo)]</value>
+    <value condition="String.IsEqual(Container(200).ListItem.Label2,21) + !Container(2421).ListItem.IsSeeAll">$INFO[Container(2421).ListItem.Art(clearlogo)]</value>
+    <value condition="String.IsEqual(Container(200).ListItem.Label2,22) + !Container(2422).ListItem.IsSeeAll">$INFO[Container(2422).ListItem.Art(clearlogo)]</value>
+    <value condition="String.IsEqual(Container(200).ListItem.Label2,23) + !Container(2423).ListItem.IsSeeAll">$INFO[Container(2423).ListItem.Art(clearlogo)]</value>
+    <value condition="String.IsEqual(Container(200).ListItem.Label2,24) + !Container(2424).ListItem.IsSeeAll">$INFO[Container(2424).ListItem.Art(clearlogo)]</value>
+    <value condition="String.IsEqual(Container(200).ListItem.Label2,25) + !Container(2425).ListItem.IsSeeAll">$INFO[Container(2425).ListItem.Art(clearlogo)]</value>
+    <value condition="String.IsEqual(Container(200).ListItem.Label2,26) + !Container(2426).ListItem.IsSeeAll">$INFO[Container(2426).ListItem.Art(clearlogo)]</value>
+    <value condition="String.IsEqual(Container(200).ListItem.Label2,27) + !Container(2427).ListItem.IsSeeAll">$INFO[Container(2427).ListItem.Art(clearlogo)]</value>
+    <value condition="String.IsEqual(Container(200).ListItem.Label2,28) + !Container(2428).ListItem.IsSeeAll">$INFO[Container(2428).ListItem.Art(clearlogo)]</value>
+    <value condition="String.IsEqual(Container(200).ListItem.Label2,29) + !Container(2429).ListItem.IsSeeAll">$INFO[Container(2429).ListItem.Art(clearlogo)]</value>
+    <value condition="String.IsEqual(Container(200).ListItem.Label2,30) + !Container(2430).ListItem.IsSeeAll">$INFO[Container(2430).ListItem.Art(clearlogo)]</value>
+    <value condition="String.IsEqual(Container(200).ListItem.Label2,31) + !Container(2431).ListItem.IsSeeAll">$INFO[Container(2431).ListItem.Art(clearlogo)]</value>
+    <value condition="String.IsEqual(Container(200).ListItem.Label2,32) + !Container(2432).ListItem.IsSeeAll">$INFO[Container(2432).ListItem.Art(clearlogo)]</value>
+    <value condition="String.IsEqual(Container(200).ListItem.Label2,33) + !Container(2433).ListItem.IsSeeAll">$INFO[Container(2433).ListItem.Art(clearlogo)]</value>
+  </variable>
+  <variable name="ServiceTitle">
+    <value condition="String.IsEqual(Container(200).ListItem.Label2,1)">$INFO[Container(241).ListItem.Title]</value>
+    <value condition="String.IsEqual(Container(200).ListItem.Label2,2)">$INFO[Container(242).ListItem.Title]</value>
+    <value condition="String.IsEqual(Container(200).ListItem.Label2,3)">$INFO[Container(243).ListItem.Title]</value>
+    <value condition="String.IsEqual(Container(200).ListItem.Label2,4)">$INFO[Container(244).ListItem.Title]</value>
+    <value condition="String.IsEqual(Container(200).ListItem.Label2,5)">$INFO[Container(245).ListItem.Title]</value>
+    <value condition="String.IsEqual(Container(200).ListItem.Label2,6)">$INFO[Container(246).ListItem.Title]</value>
+    <value condition="String.IsEqual(Container(200).ListItem.Label2,7)">$INFO[Container(247).ListItem.Title]</value>
+    <value condition="String.IsEqual(Container(200).ListItem.Label2,8)">$INFO[Container(248).ListItem.Title]</value>
+    <value condition="String.IsEqual(Container(200).ListItem.Label2,9)">$INFO[Container(249).ListItem.Title]</value>
+    <value condition="String.IsEqual(Container(200).ListItem.Label2,10)">$INFO[Container(2410).ListItem.Title]</value>
+    <value condition="String.IsEqual(Container(200).ListItem.Label2,11)">$INFO[Container(2411).ListItem.Title]</value>
+    <value condition="String.IsEqual(Container(200).ListItem.Label2,12)">$INFO[Container(2412).ListItem.Title]</value>
+    <value condition="String.IsEqual(Container(200).ListItem.Label2,13)">$INFO[Container(2413).ListItem.Title]</value>
+    <value condition="String.IsEqual(Container(200).ListItem.Label2,14)">$INFO[Container(2414).ListItem.Title]</value>
+    <value condition="String.IsEqual(Container(200).ListItem.Label2,15)">$INFO[Container(2415).ListItem.Title]</value>
+    <value condition="String.IsEqual(Container(200).ListItem.Label2,16)">$INFO[Container(2416).ListItem.Title]</value>
+    <value condition="String.IsEqual(Container(200).ListItem.Label2,17)">$INFO[Container(2417).ListItem.Title]</value>
+    <value condition="String.IsEqual(Container(200).ListItem.Label2,18)">$INFO[Container(2418).ListItem.Title]</value>
+    <value condition="String.IsEqual(Container(200).ListItem.Label2,19)">$INFO[Container(2419).ListItem.Title]</value>
+    <value condition="String.IsEqual(Container(200).ListItem.Label2,20)">$INFO[Container(2420).ListItem.Title]</value>
+    <value condition="String.IsEqual(Container(200).ListItem.Label2,21)">$INFO[Container(2421).ListItem.Title]</value>
+    <value condition="String.IsEqual(Container(200).ListItem.Label2,22)">$INFO[Container(2422).ListItem.Title]</value>
+    <value condition="String.IsEqual(Container(200).ListItem.Label2,23)">$INFO[Container(2423).ListItem.Title]</value>
+    <value condition="String.IsEqual(Container(200).ListItem.Label2,24)">$INFO[Container(2424).ListItem.Title]</value>
+    <value condition="String.IsEqual(Container(200).ListItem.Label2,25)">$INFO[Container(2425).ListItem.Title]</value>
+    <value condition="String.IsEqual(Container(200).ListItem.Label2,26)">$INFO[Container(2426).ListItem.Title]</value>
+    <value condition="String.IsEqual(Container(200).ListItem.Label2,27)">$INFO[Container(2427).ListItem.Title]</value>
+    <value condition="String.IsEqual(Container(200).ListItem.Label2,28)">$INFO[Container(2428).ListItem.Title]</value>
+    <value condition="String.IsEqual(Container(200).ListItem.Label2,29)">$INFO[Container(2429).ListItem.Title]</value>
+    <value condition="String.IsEqual(Container(200).ListItem.Label2,30)">$INFO[Container(2430).ListItem.Title]</value>
+    <value condition="String.IsEqual(Container(200).ListItem.Label2,31)">$INFO[Container(2431).ListItem.Title]</value>
+    <value condition="String.IsEqual(Container(200).ListItem.Label2,32)">$INFO[Container(2432).ListItem.Title]</value>
+    <value condition="String.IsEqual(Container(200).ListItem.Label2,33)">$INFO[Container(2433).ListItem.Title]</value>
+  </variable>
+  <variable name="ServicePlot">
+    <value condition="String.IsEqual(Container(200).ListItem.Label2,1)">$INFO[Container(241).ListItem.Plot]</value>
+    <value condition="String.IsEqual(Container(200).ListItem.Label2,2)">$INFO[Container(242).ListItem.Plot]</value>
+    <value condition="String.IsEqual(Container(200).ListItem.Label2,3)">$INFO[Container(243).ListItem.Plot]</value>
+    <value condition="String.IsEqual(Container(200).ListItem.Label2,4)">$INFO[Container(244).ListItem.Plot]</value>
+    <value condition="String.IsEqual(Container(200).ListItem.Label2,5)">$INFO[Container(245).ListItem.Plot]</value>
+    <value condition="String.IsEqual(Container(200).ListItem.Label2,6)">$INFO[Container(246).ListItem.Plot]</value>
+    <value condition="String.IsEqual(Container(200).ListItem.Label2,7)">$INFO[Container(247).ListItem.Plot]</value>
+    <value condition="String.IsEqual(Container(200).ListItem.Label2,8)">$INFO[Container(248).ListItem.Plot]</value>
+    <value condition="String.IsEqual(Container(200).ListItem.Label2,9)">$INFO[Container(249).ListItem.Plot]</value>
+    <value condition="String.IsEqual(Container(200).ListItem.Label2,10)">$INFO[Container(2410).ListItem.Plot]</value>
+    <value condition="String.IsEqual(Container(200).ListItem.Label2,11)">$INFO[Container(2411).ListItem.Plot]</value>
+    <value condition="String.IsEqual(Container(200).ListItem.Label2,12)">$INFO[Container(2412).ListItem.Plot]</value>
+    <value condition="String.IsEqual(Container(200).ListItem.Label2,13)">$INFO[Container(2413).ListItem.Plot]</value>
+    <value condition="String.IsEqual(Container(200).ListItem.Label2,14)">$INFO[Container(2414).ListItem.Plot]</value>
+    <value condition="String.IsEqual(Container(200).ListItem.Label2,15)">$INFO[Container(2415).ListItem.Plot]</value>
+    <value condition="String.IsEqual(Container(200).ListItem.Label2,16)">$INFO[Container(2416).ListItem.Plot]</value>
+    <value condition="String.IsEqual(Container(200).ListItem.Label2,17)">$INFO[Container(2417).ListItem.Plot]</value>
+    <value condition="String.IsEqual(Container(200).ListItem.Label2,18)">$INFO[Container(2418).ListItem.Plot]</value>
+    <value condition="String.IsEqual(Container(200).ListItem.Label2,19)">$INFO[Container(2419).ListItem.Plot]</value>
+    <value condition="String.IsEqual(Container(200).ListItem.Label2,20)">$INFO[Container(2420).ListItem.Plot]</value>
+    <value condition="String.IsEqual(Container(200).ListItem.Label2,21)">$INFO[Container(2421).ListItem.Plot]</value>
+    <value condition="String.IsEqual(Container(200).ListItem.Label2,22)">$INFO[Container(2422).ListItem.Plot]</value>
+    <value condition="String.IsEqual(Container(200).ListItem.Label2,23)">$INFO[Container(2423).ListItem.Plot]</value>
+    <value condition="String.IsEqual(Container(200).ListItem.Label2,24)">$INFO[Container(2424).ListItem.Plot]</value>
+    <value condition="String.IsEqual(Container(200).ListItem.Label2,25)">$INFO[Container(2425).ListItem.Plot]</value>
+    <value condition="String.IsEqual(Container(200).ListItem.Label2,26)">$INFO[Container(2426).ListItem.Plot]</value>
+    <value condition="String.IsEqual(Container(200).ListItem.Label2,27)">$INFO[Container(2427).ListItem.Plot]</value>
+    <value condition="String.IsEqual(Container(200).ListItem.Label2,28)">$INFO[Container(2428).ListItem.Plot]</value>
+    <value condition="String.IsEqual(Container(200).ListItem.Label2,29)">$INFO[Container(2429).ListItem.Plot]</value>
+    <value condition="String.IsEqual(Container(200).ListItem.Label2,30)">$INFO[Container(2430).ListItem.Plot]</value>
+    <value condition="String.IsEqual(Container(200).ListItem.Label2,31)">$INFO[Container(2431).ListItem.Plot]</value>
+    <value condition="String.IsEqual(Container(200).ListItem.Label2,32)">$INFO[Container(2432).ListItem.Plot]</value>
+    <value condition="String.IsEqual(Container(200).ListItem.Label2,33)">$INFO[Container(2433).ListItem.Plot]</value>
+  </variable>
+  <variable name="ServiceMatch">
+    <value condition="String.IsEqual(Container(200).ListItem.Label2,1)">$INFO[Container(241).ListItem.Match]$LOCALIZE[match]</value>
+    <value condition="String.IsEqual(Container(200).ListItem.Label2,2)">$INFO[Container(242).ListItem.Match]$LOCALIZE[match]</value>
+    <value condition="String.IsEqual(Container(200).ListItem.Label2,3)">$INFO[Container(243).ListItem.Match]$LOCALIZE[match]</value>
+    <value condition="String.IsEqual(Container(200).ListItem.Label2,4)">$INFO[Container(244).ListItem.Match]$LOCALIZE[match]</value>
+    <value condition="String.IsEqual(Container(200).ListItem.Label2,5)">$INFO[Container(245).ListItem.Match]$LOCALIZE[match]</value>
+    <value condition="String.IsEqual(Container(200).ListItem.Label2,6)">$INFO[Container(246).ListItem.Match]$LOCALIZE[match]</value>
+    <value condition="String.IsEqual(Container(200).ListItem.Label2,7)">$INFO[Container(247).ListItem.Match]$LOCALIZE[match]</value>
+    <value condition="String.IsEqual(Container(200).ListItem.Label2,8)">$INFO[Container(248).ListItem.Match]$LOCALIZE[match]</value>
+    <value condition="String.IsEqual(Container(200).ListItem.Label2,9)">$INFO[Container(249).ListItem.Match]$LOCALIZE[match]</value>
+    <value condition="String.IsEqual(Container(200).ListItem.Label2,10)">$INFO[Container(2410).ListItem.Match]$LOCALIZE[match]</value>
+    <value condition="String.IsEqual(Container(200).ListItem.Label2,11)">$INFO[Container(2411).ListItem.Match]$LOCALIZE[match]</value>
+    <value condition="String.IsEqual(Container(200).ListItem.Label2,12)">$INFO[Container(2412).ListItem.Match]$LOCALIZE[match]</value>
+    <value condition="String.IsEqual(Container(200).ListItem.Label2,13)">$INFO[Container(2413).ListItem.Match]$LOCALIZE[match]</value>
+    <value condition="String.IsEqual(Container(200).ListItem.Label2,14)">$INFO[Container(2414).ListItem.Match]$LOCALIZE[match]</value>
+    <value condition="String.IsEqual(Container(200).ListItem.Label2,15)">$INFO[Container(2415).ListItem.Match]$LOCALIZE[match]</value>
+    <value condition="String.IsEqual(Container(200).ListItem.Label2,16)">$INFO[Container(2416).ListItem.Match]$LOCALIZE[match]</value>
+    <value condition="String.IsEqual(Container(200).ListItem.Label2,17)">$INFO[Container(2417).ListItem.Match]$LOCALIZE[match]</value>
+    <value condition="String.IsEqual(Container(200).ListItem.Label2,18)">$INFO[Container(2418).ListItem.Match]$LOCALIZE[match]</value>
+    <value condition="String.IsEqual(Container(200).ListItem.Label2,19)">$INFO[Container(2419).ListItem.Match]$LOCALIZE[match]</value>
+    <value condition="String.IsEqual(Container(200).ListItem.Label2,20)">$INFO[Container(2420).ListItem.Match]$LOCALIZE[match]</value>
+    <value condition="String.IsEqual(Container(200).ListItem.Label2,21)">$INFO[Container(2421).ListItem.Match]$LOCALIZE[match]</value>
+    <value condition="String.IsEqual(Container(200).ListItem.Label2,22)">$INFO[Container(2422).ListItem.Match]$LOCALIZE[match]</value>
+    <value condition="String.IsEqual(Container(200).ListItem.Label2,23)">$INFO[Container(2423).ListItem.Match]$LOCALIZE[match]</value>
+    <value condition="String.IsEqual(Container(200).ListItem.Label2,24)">$INFO[Container(2424).ListItem.Match]$LOCALIZE[match]</value>
+    <value condition="String.IsEqual(Container(200).ListItem.Label2,25)">$INFO[Container(2425).ListItem.Match]$LOCALIZE[match]</value>
+    <value condition="String.IsEqual(Container(200).ListItem.Label2,26)">$INFO[Container(2426).ListItem.Match]$LOCALIZE[match]</value>
+    <value condition="String.IsEqual(Container(200).ListItem.Label2,27)">$INFO[Container(2427).ListItem.Match]$LOCALIZE[match]</value>
+    <value condition="String.IsEqual(Container(200).ListItem.Label2,28)">$INFO[Container(2428).ListItem.Match]$LOCALIZE[match]</value>
+    <value condition="String.IsEqual(Container(200).ListItem.Label2,29)">$INFO[Container(2429).ListItem.Match]$LOCALIZE[match]</value>
+    <value condition="String.IsEqual(Container(200).ListItem.Label2,30)">$INFO[Container(2430).ListItem.Match]$LOCALIZE[match]</value>
+    <value condition="String.IsEqual(Container(200).ListItem.Label2,31)">$INFO[Container(2431).ListItem.Match]$LOCALIZE[match]</value>
+    <value condition="String.IsEqual(Container(200).ListItem.Label2,32)">$INFO[Container(2432).ListItem.Match]$LOCALIZE[match]</value>
+    <value condition="String.IsEqual(Container(200).ListItem.Label2,33)">$INFO[Container(2433).ListItem.Match]$LOCALIZE[match]</value>
+  </variable>
+  <variable name="ServiceYear">
+    <value condition="String.IsEqual(Container(200).ListItem.Label2,1)">$INFO[Container(241).ListItem.Year]</value>
+    <value condition="String.IsEqual(Container(200).ListItem.Label2,2)">$INFO[Container(242).ListItem.Year]</value>
+    <value condition="String.IsEqual(Container(200).ListItem.Label2,3)">$INFO[Container(243).ListItem.Year]</value>
+    <value condition="String.IsEqual(Container(200).ListItem.Label2,4)">$INFO[Container(244).ListItem.Year]</value>
+    <value condition="String.IsEqual(Container(200).ListItem.Label2,5)">$INFO[Container(245).ListItem.Year]</value>
+    <value condition="String.IsEqual(Container(200).ListItem.Label2,6)">$INFO[Container(246).ListItem.Year]</value>
+    <value condition="String.IsEqual(Container(200).ListItem.Label2,7)">$INFO[Container(247).ListItem.Year]</value>
+    <value condition="String.IsEqual(Container(200).ListItem.Label2,8)">$INFO[Container(248).ListItem.Year]</value>
+    <value condition="String.IsEqual(Container(200).ListItem.Label2,9)">$INFO[Container(249).ListItem.Year]</value>
+    <value condition="String.IsEqual(Container(200).ListItem.Label2,10)">$INFO[Container(2410).ListItem.Year]</value>
+    <value condition="String.IsEqual(Container(200).ListItem.Label2,11)">$INFO[Container(2411).ListItem.Year]</value>
+    <value condition="String.IsEqual(Container(200).ListItem.Label2,12)">$INFO[Container(2412).ListItem.Year]</value>
+    <value condition="String.IsEqual(Container(200).ListItem.Label2,13)">$INFO[Container(2413).ListItem.Year]</value>
+    <value condition="String.IsEqual(Container(200).ListItem.Label2,14)">$INFO[Container(2414).ListItem.Year]</value>
+    <value condition="String.IsEqual(Container(200).ListItem.Label2,15)">$INFO[Container(2415).ListItem.Year]</value>
+    <value condition="String.IsEqual(Container(200).ListItem.Label2,16)">$INFO[Container(2416).ListItem.Year]</value>
+    <value condition="String.IsEqual(Container(200).ListItem.Label2,17)">$INFO[Container(2417).ListItem.Year]</value>
+    <value condition="String.IsEqual(Container(200).ListItem.Label2,18)">$INFO[Container(2418).ListItem.Year]</value>
+    <value condition="String.IsEqual(Container(200).ListItem.Label2,19)">$INFO[Container(2419).ListItem.Year]</value>
+    <value condition="String.IsEqual(Container(200).ListItem.Label2,20)">$INFO[Container(2420).ListItem.Year]</value>
+    <value condition="String.IsEqual(Container(200).ListItem.Label2,21)">$INFO[Container(2421).ListItem.Year]</value>
+    <value condition="String.IsEqual(Container(200).ListItem.Label2,22)">$INFO[Container(2422).ListItem.Year]</value>
+    <value condition="String.IsEqual(Container(200).ListItem.Label2,23)">$INFO[Container(2423).ListItem.Year]</value>
+    <value condition="String.IsEqual(Container(200).ListItem.Label2,24)">$INFO[Container(2424).ListItem.Year]</value>
+    <value condition="String.IsEqual(Container(200).ListItem.Label2,25)">$INFO[Container(2425).ListItem.Year]</value>
+    <value condition="String.IsEqual(Container(200).ListItem.Label2,26)">$INFO[Container(2426).ListItem.Year]</value>
+    <value condition="String.IsEqual(Container(200).ListItem.Label2,27)">$INFO[Container(2427).ListItem.Year]</value>
+    <value condition="String.IsEqual(Container(200).ListItem.Label2,28)">$INFO[Container(2428).ListItem.Year]</value>
+    <value condition="String.IsEqual(Container(200).ListItem.Label2,29)">$INFO[Container(2429).ListItem.Year]</value>
+    <value condition="String.IsEqual(Container(200).ListItem.Label2,30)">$INFO[Container(2430).ListItem.Year]</value>
+    <value condition="String.IsEqual(Container(200).ListItem.Label2,31)">$INFO[Container(2431).ListItem.Year]</value>
+    <value condition="String.IsEqual(Container(200).ListItem.Label2,32)">$INFO[Container(2432).ListItem.Year]</value>
+    <value condition="String.IsEqual(Container(200).ListItem.Label2,33)">$INFO[Container(2433).ListItem.Year]</value>
+  </variable>
+  <variable name="ServiceAge">
+    <value condition="String.IsEqual(Container(200).ListItem.Label2,1)">$INFO[Container(241).ListItem.AgeRating]</value>
+    <value condition="String.IsEqual(Container(200).ListItem.Label2,2)">$INFO[Container(242).ListItem.AgeRating]</value>
+    <value condition="String.IsEqual(Container(200).ListItem.Label2,3)">$INFO[Container(243).ListItem.AgeRating]</value>
+    <value condition="String.IsEqual(Container(200).ListItem.Label2,4)">$INFO[Container(244).ListItem.AgeRating]</value>
+    <value condition="String.IsEqual(Container(200).ListItem.Label2,5)">$INFO[Container(245).ListItem.AgeRating]</value>
+    <value condition="String.IsEqual(Container(200).ListItem.Label2,6)">$INFO[Container(246).ListItem.AgeRating]</value>
+    <value condition="String.IsEqual(Container(200).ListItem.Label2,7)">$INFO[Container(247).ListItem.AgeRating]</value>
+    <value condition="String.IsEqual(Container(200).ListItem.Label2,8)">$INFO[Container(248).ListItem.AgeRating]</value>
+    <value condition="String.IsEqual(Container(200).ListItem.Label2,9)">$INFO[Container(249).ListItem.AgeRating]</value>
+    <value condition="String.IsEqual(Container(200).ListItem.Label2,10)">$INFO[Container(2410).ListItem.AgeRating]</value>
+    <value condition="String.IsEqual(Container(200).ListItem.Label2,11)">$INFO[Container(2411).ListItem.AgeRating]</value>
+    <value condition="String.IsEqual(Container(200).ListItem.Label2,12)">$INFO[Container(2412).ListItem.AgeRating]</value>
+    <value condition="String.IsEqual(Container(200).ListItem.Label2,13)">$INFO[Container(2413).ListItem.AgeRating]</value>
+    <value condition="String.IsEqual(Container(200).ListItem.Label2,14)">$INFO[Container(2414).ListItem.AgeRating]</value>
+    <value condition="String.IsEqual(Container(200).ListItem.Label2,15)">$INFO[Container(2415).ListItem.AgeRating]</value>
+    <value condition="String.IsEqual(Container(200).ListItem.Label2,16)">$INFO[Container(2416).ListItem.AgeRating]</value>
+    <value condition="String.IsEqual(Container(200).ListItem.Label2,17)">$INFO[Container(2417).ListItem.AgeRating]</value>
+    <value condition="String.IsEqual(Container(200).ListItem.Label2,18)">$INFO[Container(2418).ListItem.AgeRating]</value>
+    <value condition="String.IsEqual(Container(200).ListItem.Label2,19)">$INFO[Container(2419).ListItem.AgeRating]</value>
+    <value condition="String.IsEqual(Container(200).ListItem.Label2,20)">$INFO[Container(2420).ListItem.AgeRating]</value>
+    <value condition="String.IsEqual(Container(200).ListItem.Label2,21)">$INFO[Container(2421).ListItem.AgeRating]</value>
+    <value condition="String.IsEqual(Container(200).ListItem.Label2,22)">$INFO[Container(2422).ListItem.AgeRating]</value>
+    <value condition="String.IsEqual(Container(200).ListItem.Label2,23)">$INFO[Container(2423).ListItem.AgeRating]</value>
+    <value condition="String.IsEqual(Container(200).ListItem.Label2,24)">$INFO[Container(2424).ListItem.AgeRating]</value>
+    <value condition="String.IsEqual(Container(200).ListItem.Label2,25)">$INFO[Container(2425).ListItem.AgeRating]</value>
+    <value condition="String.IsEqual(Container(200).ListItem.Label2,26)">$INFO[Container(2426).ListItem.AgeRating]</value>
+    <value condition="String.IsEqual(Container(200).ListItem.Label2,27)">$INFO[Container(2427).ListItem.AgeRating]</value>
+    <value condition="String.IsEqual(Container(200).ListItem.Label2,28)">$INFO[Container(2428).ListItem.AgeRating]</value>
+    <value condition="String.IsEqual(Container(200).ListItem.Label2,29)">$INFO[Container(2429).ListItem.AgeRating]</value>
+    <value condition="String.IsEqual(Container(200).ListItem.Label2,30)">$INFO[Container(2430).ListItem.AgeRating]</value>
+    <value condition="String.IsEqual(Container(200).ListItem.Label2,31)">$INFO[Container(2431).ListItem.AgeRating]</value>
+    <value condition="String.IsEqual(Container(200).ListItem.Label2,32)">$INFO[Container(2432).ListItem.AgeRating]</value>
+    <value condition="String.IsEqual(Container(200).ListItem.Label2,33)">$INFO[Container(2433).ListItem.AgeRating]</value>
+  </variable>
+  <variable name="ServiceLength">
+    <value condition="String.IsEqual(Container(200).ListItem.Label2,1)">$INFO[Container(241).ListItem.Length]</value>
+    <value condition="String.IsEqual(Container(200).ListItem.Label2,2)">$INFO[Container(242).ListItem.Length]</value>
+    <value condition="String.IsEqual(Container(200).ListItem.Label2,3)">$INFO[Container(243).ListItem.Length]</value>
+    <value condition="String.IsEqual(Container(200).ListItem.Label2,4)">$INFO[Container(244).ListItem.Length]</value>
+    <value condition="String.IsEqual(Container(200).ListItem.Label2,5)">$INFO[Container(245).ListItem.Length]</value>
+    <value condition="String.IsEqual(Container(200).ListItem.Label2,6)">$INFO[Container(246).ListItem.Length]</value>
+    <value condition="String.IsEqual(Container(200).ListItem.Label2,7)">$INFO[Container(247).ListItem.Length]</value>
+    <value condition="String.IsEqual(Container(200).ListItem.Label2,8)">$INFO[Container(248).ListItem.Length]</value>
+    <value condition="String.IsEqual(Container(200).ListItem.Label2,9)">$INFO[Container(249).ListItem.Length]</value>
+    <value condition="String.IsEqual(Container(200).ListItem.Label2,10)">$INFO[Container(2410).ListItem.Length]</value>
+    <value condition="String.IsEqual(Container(200).ListItem.Label2,11)">$INFO[Container(2411).ListItem.Length]</value>
+    <value condition="String.IsEqual(Container(200).ListItem.Label2,12)">$INFO[Container(2412).ListItem.Length]</value>
+    <value condition="String.IsEqual(Container(200).ListItem.Label2,13)">$INFO[Container(2413).ListItem.Length]</value>
+    <value condition="String.IsEqual(Container(200).ListItem.Label2,14)">$INFO[Container(2414).ListItem.Length]</value>
+    <value condition="String.IsEqual(Container(200).ListItem.Label2,15)">$INFO[Container(2415).ListItem.Length]</value>
+    <value condition="String.IsEqual(Container(200).ListItem.Label2,16)">$INFO[Container(2416).ListItem.Length]</value>
+    <value condition="String.IsEqual(Container(200).ListItem.Label2,17)">$INFO[Container(2417).ListItem.Length]</value>
+    <value condition="String.IsEqual(Container(200).ListItem.Label2,18)">$INFO[Container(2418).ListItem.Length]</value>
+    <value condition="String.IsEqual(Container(200).ListItem.Label2,19)">$INFO[Container(2419).ListItem.Length]</value>
+    <value condition="String.IsEqual(Container(200).ListItem.Label2,20)">$INFO[Container(2420).ListItem.Length]</value>
+    <value condition="String.IsEqual(Container(200).ListItem.Label2,21)">$INFO[Container(2421).ListItem.Length]</value>
+    <value condition="String.IsEqual(Container(200).ListItem.Label2,22)">$INFO[Container(2422).ListItem.Length]</value>
+    <value condition="String.IsEqual(Container(200).ListItem.Label2,23)">$INFO[Container(2423).ListItem.Length]</value>
+    <value condition="String.IsEqual(Container(200).ListItem.Label2,24)">$INFO[Container(2424).ListItem.Length]</value>
+    <value condition="String.IsEqual(Container(200).ListItem.Label2,25)">$INFO[Container(2425).ListItem.Length]</value>
+    <value condition="String.IsEqual(Container(200).ListItem.Label2,26)">$INFO[Container(2426).ListItem.Length]</value>
+    <value condition="String.IsEqual(Container(200).ListItem.Label2,27)">$INFO[Container(2427).ListItem.Length]</value>
+    <value condition="String.IsEqual(Container(200).ListItem.Label2,28)">$INFO[Container(2428).ListItem.Length]</value>
+    <value condition="String.IsEqual(Container(200).ListItem.Label2,29)">$INFO[Container(2429).ListItem.Length]</value>
+    <value condition="String.IsEqual(Container(200).ListItem.Label2,30)">$INFO[Container(2430).ListItem.Length]</value>
+    <value condition="String.IsEqual(Container(200).ListItem.Label2,31)">$INFO[Container(2431).ListItem.Length]</value>
+    <value condition="String.IsEqual(Container(200).ListItem.Label2,32)">$INFO[Container(2432).ListItem.Length]</value>
+    <value condition="String.IsEqual(Container(200).ListItem.Label2,33)">$INFO[Container(2433).ListItem.Length]</value>
+  </variable>
+  <!-- On the open card, only if there is no logo. -->
+  <variable name="ServiceName">
+    <value condition="String.IsEqual(Container(200).ListItem.Label2,1) + [String.IsEmpty(Container(241).ListItem.Art(clearlogo)) | Container(241).ListItem.IsSeeAll]">$INFO[Container(241).ListItem.Title]</value>
+    <value condition="String.IsEqual(Container(200).ListItem.Label2,2) + [String.IsEmpty(Container(242).ListItem.Art(clearlogo)) | Container(242).ListItem.IsSeeAll]">$INFO[Container(242).ListItem.Title]</value>
+    <value condition="String.IsEqual(Container(200).ListItem.Label2,3) + [String.IsEmpty(Container(243).ListItem.Art(clearlogo)) | Container(243).ListItem.IsSeeAll]">$INFO[Container(243).ListItem.Title]</value>
+    <value condition="String.IsEqual(Container(200).ListItem.Label2,4) + [String.IsEmpty(Container(244).ListItem.Art(clearlogo)) | Container(244).ListItem.IsSeeAll]">$INFO[Container(244).ListItem.Title]</value>
+    <value condition="String.IsEqual(Container(200).ListItem.Label2,5) + [String.IsEmpty(Container(245).ListItem.Art(clearlogo)) | Container(245).ListItem.IsSeeAll]">$INFO[Container(245).ListItem.Title]</value>
+    <value condition="String.IsEqual(Container(200).ListItem.Label2,6) + [String.IsEmpty(Container(246).ListItem.Art(clearlogo)) | Container(246).ListItem.IsSeeAll]">$INFO[Container(246).ListItem.Title]</value>
+    <value condition="String.IsEqual(Container(200).ListItem.Label2,7) + [String.IsEmpty(Container(247).ListItem.Art(clearlogo)) | Container(247).ListItem.IsSeeAll]">$INFO[Container(247).ListItem.Title]</value>
+    <value condition="String.IsEqual(Container(200).ListItem.Label2,8) + [String.IsEmpty(Container(248).ListItem.Art(clearlogo)) | Container(248).ListItem.IsSeeAll]">$INFO[Container(248).ListItem.Title]</value>
+    <value condition="String.IsEqual(Container(200).ListItem.Label2,9) + [String.IsEmpty(Container(249).ListItem.Art(clearlogo)) | Container(249).ListItem.IsSeeAll]">$INFO[Container(249).ListItem.Title]</value>
+    <value condition="String.IsEqual(Container(200).ListItem.Label2,10) + [String.IsEmpty(Container(2410).ListItem.Art(clearlogo)) | Container(2410).ListItem.IsSeeAll]">$INFO[Container(2410).ListItem.Title]</value>
+    <value condition="String.IsEqual(Container(200).ListItem.Label2,11) + [String.IsEmpty(Container(2411).ListItem.Art(clearlogo)) | Container(2411).ListItem.IsSeeAll]">$INFO[Container(2411).ListItem.Title]</value>
+    <value condition="String.IsEqual(Container(200).ListItem.Label2,12) + [String.IsEmpty(Container(2412).ListItem.Art(clearlogo)) | Container(2412).ListItem.IsSeeAll]">$INFO[Container(2412).ListItem.Title]</value>
+    <value condition="String.IsEqual(Container(200).ListItem.Label2,13) + [String.IsEmpty(Container(2413).ListItem.Art(clearlogo)) | Container(2413).ListItem.IsSeeAll]">$INFO[Container(2413).ListItem.Title]</value>
+    <value condition="String.IsEqual(Container(200).ListItem.Label2,14) + [String.IsEmpty(Container(2414).ListItem.Art(clearlogo)) | Container(2414).ListItem.IsSeeAll]">$INFO[Container(2414).ListItem.Title]</value>
+    <value condition="String.IsEqual(Container(200).ListItem.Label2,15) + [String.IsEmpty(Container(2415).ListItem.Art(clearlogo)) | Container(2415).ListItem.IsSeeAll]">$INFO[Container(2415).ListItem.Title]</value>
+    <value condition="String.IsEqual(Container(200).ListItem.Label2,16) + [String.IsEmpty(Container(2416).ListItem.Art(clearlogo)) | Container(2416).ListItem.IsSeeAll]">$INFO[Container(2416).ListItem.Title]</value>
+    <value condition="String.IsEqual(Container(200).ListItem.Label2,17) + [String.IsEmpty(Container(2417).ListItem.Art(clearlogo)) | Container(2417).ListItem.IsSeeAll]">$INFO[Container(2417).ListItem.Title]</value>
+    <value condition="String.IsEqual(Container(200).ListItem.Label2,18) + [String.IsEmpty(Container(2418).ListItem.Art(clearlogo)) | Container(2418).ListItem.IsSeeAll]">$INFO[Container(2418).ListItem.Title]</value>
+    <value condition="String.IsEqual(Container(200).ListItem.Label2,19) + [String.IsEmpty(Container(2419).ListItem.Art(clearlogo)) | Container(2419).ListItem.IsSeeAll]">$INFO[Container(2419).ListItem.Title]</value>
+    <value condition="String.IsEqual(Container(200).ListItem.Label2,20) + [String.IsEmpty(Container(2420).ListItem.Art(clearlogo)) | Container(2420).ListItem.IsSeeAll]">$INFO[Container(2420).ListItem.Title]</value>
+    <value condition="String.IsEqual(Container(200).ListItem.Label2,21) + [String.IsEmpty(Container(2421).ListItem.Art(clearlogo)) | Container(2421).ListItem.IsSeeAll]">$INFO[Container(2421).ListItem.Title]</value>
+    <value condition="String.IsEqual(Container(200).ListItem.Label2,22) + [String.IsEmpty(Container(2422).ListItem.Art(clearlogo)) | Container(2422).ListItem.IsSeeAll]">$INFO[Container(2422).ListItem.Title]</value>
+    <value condition="String.IsEqual(Container(200).ListItem.Label2,23) + [String.IsEmpty(Container(2423).ListItem.Art(clearlogo)) | Container(2423).ListItem.IsSeeAll]">$INFO[Container(2423).ListItem.Title]</value>
+    <value condition="String.IsEqual(Container(200).ListItem.Label2,24) + [String.IsEmpty(Container(2424).ListItem.Art(clearlogo)) | Container(2424).ListItem.IsSeeAll]">$INFO[Container(2424).ListItem.Title]</value>
+    <value condition="String.IsEqual(Container(200).ListItem.Label2,25) + [String.IsEmpty(Container(2425).ListItem.Art(clearlogo)) | Container(2425).ListItem.IsSeeAll]">$INFO[Container(2425).ListItem.Title]</value>
+    <value condition="String.IsEqual(Container(200).ListItem.Label2,26) + [String.IsEmpty(Container(2426).ListItem.Art(clearlogo)) | Container(2426).ListItem.IsSeeAll]">$INFO[Container(2426).ListItem.Title]</value>
+    <value condition="String.IsEqual(Container(200).ListItem.Label2,27) + [String.IsEmpty(Container(2427).ListItem.Art(clearlogo)) | Container(2427).ListItem.IsSeeAll]">$INFO[Container(2427).ListItem.Title]</value>
+    <value condition="String.IsEqual(Container(200).ListItem.Label2,28) + [String.IsEmpty(Container(2428).ListItem.Art(clearlogo)) | Container(2428).ListItem.IsSeeAll]">$INFO[Container(2428).ListItem.Title]</value>
+    <value condition="String.IsEqual(Container(200).ListItem.Label2,29) + [String.IsEmpty(Container(2429).ListItem.Art(clearlogo)) | Container(2429).ListItem.IsSeeAll]">$INFO[Container(2429).ListItem.Title]</value>
+    <value condition="String.IsEqual(Container(200).ListItem.Label2,30) + [String.IsEmpty(Container(2430).ListItem.Art(clearlogo)) | Container(2430).ListItem.IsSeeAll]">$INFO[Container(2430).ListItem.Title]</value>
+    <value condition="String.IsEqual(Container(200).ListItem.Label2,31) + [String.IsEmpty(Container(2431).ListItem.Art(clearlogo)) | Container(2431).ListItem.IsSeeAll]">$INFO[Container(2431).ListItem.Title]</value>
+    <value condition="String.IsEqual(Container(200).ListItem.Label2,32) + [String.IsEmpty(Container(2432).ListItem.Art(clearlogo)) | Container(2432).ListItem.IsSeeAll]">$INFO[Container(2432).ListItem.Title]</value>
+    <value condition="String.IsEqual(Container(200).ListItem.Label2,33) + [String.IsEmpty(Container(2433).ListItem.Art(clearlogo)) | Container(2433).ListItem.IsSeeAll]">$INFO[Container(2433).ListItem.Title]</value>
+  </variable>
+</includes>

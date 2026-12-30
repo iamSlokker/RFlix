@@ -1,0 +1,440 @@
+<window name="profiles">
+  <defaultcontrol>50</defaultcontrol>
+
+  <!-- The room takes the colours of the profile you're on: its picture, very blurred, or its own colour if it has none. -->
+  <background>
+    <!-- Always there: a faint grey light, for "Add Profile" and while a picture loads. -->
+    <control type="image">
+      <texture>room-glow.png</texture>
+      <colordiffuse>roomlight</colordiffuse>
+    </control>
+    <control type="image">
+      <texture>room-glow.png</texture>
+      <colordiffuse>$INFO[Container(50).ListItem.Color]</colordiffuse>
+      <visible>String.IsEmpty(Container(50).ListItem.Art(thumb)) + !Container(50).ListItem.IsAdd + [Integer.IsEqual(Container(50).CurrentItem,1) | Integer.IsEqual(Container(50).CurrentItem,3) | Integer.IsEqual(Container(50).CurrentItem,5) | Integer.IsEqual(Container(50).CurrentItem,7) | Integer.IsEqual(Container(50).CurrentItem,9) | Integer.IsEqual(Container(50).CurrentItem,11) | Integer.IsEqual(Container(50).CurrentItem,13) | Integer.IsEqual(Container(50).CurrentItem,15) | Integer.IsEqual(Container(50).CurrentItem,17) | Integer.IsEqual(Container(50).CurrentItem,19) | Integer.IsEqual(Container(50).CurrentItem,21) | Integer.IsEqual(Container(50).CurrentItem,23)]</visible>
+      <animation type="Visible" effect="fade" start="0" end="100" time="350"/>
+      <animation type="Hidden" effect="fade" start="0" end="0" time="1"/>
+    </control>
+    <control type="image">
+      <texture>room-glow.png</texture>
+      <colordiffuse>$INFO[Container(50).ListItem.Color]</colordiffuse>
+      <visible>String.IsEmpty(Container(50).ListItem.Art(thumb)) + !Container(50).ListItem.IsAdd + ![Integer.IsEqual(Container(50).CurrentItem,1) | Integer.IsEqual(Container(50).CurrentItem,3) | Integer.IsEqual(Container(50).CurrentItem,5) | Integer.IsEqual(Container(50).CurrentItem,7) | Integer.IsEqual(Container(50).CurrentItem,9) | Integer.IsEqual(Container(50).CurrentItem,11) | Integer.IsEqual(Container(50).CurrentItem,13) | Integer.IsEqual(Container(50).CurrentItem,15) | Integer.IsEqual(Container(50).CurrentItem,17) | Integer.IsEqual(Container(50).CurrentItem,19) | Integer.IsEqual(Container(50).CurrentItem,21) | Integer.IsEqual(Container(50).CurrentItem,23)]</visible>
+      <animation type="Visible" effect="fade" start="0" end="100" time="350"/>
+      <animation type="Hidden" effect="fade" start="0" end="0" time="1"/>
+    </control>
+    <control type="image">
+      <texture>$INFO[Container(50).ListItem.Art(thumb)]</texture>
+      <aspectratio>scale</aspectratio>
+      <blur>90</blur>
+      <fadetime>400</fadetime>
+      <visible>!String.IsEmpty(Container(50).ListItem.Art(thumb))</visible>
+      <animation type="Visible" effect="fade" start="0" end="100" time="400"/>
+      <animation type="Hidden" effect="fade" start="100" end="0" time="400"/>
+    </control>
+    <control type="image">
+      <texture>room.png</texture>
+    </control>
+  </background>
+
+  <controls>
+    <control type="label">
+      <top>112</top>
+      <width>1920</width>
+      <height>52</height>
+      <align>center</align>
+      <aligny>center</aligny>
+      <font>room</font>
+      <textcolor>soft</textcolor>
+      <label>$INFO[Page.Title]</label>
+    </control>
+    <!-- Which server the names come from, only while adding one. -->
+    <control type="label">
+      <top>166</top>
+      <width>1920</width>
+      <height>40</height>
+      <align>center</align>
+      <aligny>center</aligny>
+      <font>info</font>
+      <textcolor>grey</textcolor>
+      <label>$INFO[Page.Subtitle]</label>
+      <visible>Page.IsAdding</visible>
+    </control>
+
+    <!-- The profile you're on is always in the middle, big. The others are the same size, only drawn smaller and paler. -->
+    <control type="fixedlist" id="50">
+      <left>-28</left>
+      <top>240</top>
+      <width>1975</width>
+      <height>610</height>
+      <content>profiles.items</content>
+      <focusposition>2</focusposition>
+      <scrolltime>320</scrolltime>
+      <onup>noop</onup>
+      <ondown>noop</ondown>
+      <animation type="WindowOpen">
+        <effect type="fade" start="0" end="100" time="300"/>
+        <effect type="zoom" start="90" end="100" center="960,470" time="420" tween="cubic" easing="out"/>
+      </animation>
+      <itemlayout width="395" height="610">
+        <control type="group">
+          <left>-19</left>
+          <top>14</top>
+          <width>432</width>
+          <height>432</height>
+          <animation type="Conditional" condition="!ListItem.HasFocus">
+            <effect type="zoom" start="100" end="57.5" center="197,230" time="320" tween="cubic" easing="out"/>
+            <effect type="fade" start="100" end="60" time="250"/>
+          </animation>
+          <control type="image">
+            <left>16</left>
+            <top>16</top>
+            <width>400</width>
+            <height>400</height>
+            <radius>40</radius>
+            <color>plate</color>
+            <texture>$INFO[ListItem.Art(thumb)]</texture>
+            <aspectratio>scale</aspectratio>
+            <fadetime>200</fadetime>
+            <visible>!ListItem.IsAdd + !String.IsEmpty(ListItem.Art(thumb))</visible>
+          </control>
+          <control type="image">
+            <left>16</left>
+            <top>16</top>
+            <width>400</width>
+            <height>400</height>
+            <radius>40</radius>
+            <color>$INFO[ListItem.Color]</color>
+            <visible>!ListItem.IsAdd + String.IsEmpty(ListItem.Art(thumb))</visible>
+          </control>
+          <control type="label">
+            <left>16</left>
+            <top>16</top>
+            <width>400</width>
+            <height>400</height>
+            <align>center</align>
+            <aligny>center</aligny>
+            <font>letter</font>
+            <label>$INFO[ListItem.Initial]</label>
+            <visible>!ListItem.IsAdd + String.IsEmpty(ListItem.Art(thumb))</visible>
+          </control>
+          <control type="image">
+            <left>16</left>
+            <top>16</top>
+            <width>400</width>
+            <height>400</height>
+            <radius>40</radius>
+            <color>veil</color>
+            <visible>ListItem.IsUnavailable</visible>
+          </control>
+          <control type="image">
+            <left>16</left>
+            <top>16</top>
+            <width>400</width>
+            <height>400</height>
+            <radius>40</radius>
+            <color>plate</color>
+            <visible>ListItem.IsAdd</visible>
+          </control>
+          <control type="icon">
+            <left>140</left>
+            <top>140</top>
+            <width>152</width>
+            <height>152</height>
+            <icon size="152">plus</icon>
+            <color>soft</color>
+            <visible>ListItem.IsAdd</visible>
+          </control>
+          <control type="group">
+            <left>16</left>
+            <top>16</top>
+            <width>400</width>
+            <height>400</height>
+            <visible>!ListItem.IsAdd</visible>
+            <include content="Sweep"><param name="width" value="400"/><param name="height" value="400"/><param name="light" value="420"/><param name="time" value="600"/><param name="texture" value="sheen-soft.png"/></include>
+          </control>
+          <control type="image">
+            <width>432</width>
+            <height>432</height>
+            <radius>54</radius>
+            <border size="6">focus</border>
+            <animation type="Conditional" condition="!ListItem.HasFocus" effect="fade" start="100" end="0" time="160"/>
+          </control>
+        </control>
+        <control type="label">
+          <left>-453</left>
+          <top>496</top>
+          <width>1300</width>
+          <height>104</height>
+          <align>center</align>
+          <aligny>center</aligny>
+          <font>profile</font>
+          <label>$INFO[ListItem.Label]</label>
+          <!-- The old name is gone before the new one comes, so long names never cross. -->
+          <visible>ListItem.HasFocus</visible>
+          <animation type="Visible" effect="fade" start="0" end="100" delay="120" time="200"/>
+          <animation type="Hidden" effect="fade" start="100" end="0" time="90"/>
+        </control>
+      </itemlayout>
+    </control>
+
+    <!-- How many there are and which one you're on. -->
+    <control type="grouplist">
+      <left>460</left>
+      <top>874</top>
+      <width>1000</width>
+      <height>12</height>
+      <orientation>horizontal</orientation>
+      <align>center</align>
+      <itemgap>14</itemgap>
+      <visible>Integer.IsGreater(Container(50).NumItems,1) + Integer.IsLess(Container(50).NumItems,13)</visible>
+      <control type="image">
+        <width>12</width>
+        <height>12</height>
+        <radius>6</radius>
+        <color>playtrack</color>
+        <visible>!Integer.IsLess(Container(50).NumItems,1) + !Integer.IsEqual(Container(50).CurrentItem,1)</visible>
+      </control>
+      <control type="image">
+        <width>34</width>
+        <height>12</height>
+        <radius>6</radius>
+        <color>text</color>
+        <visible>Integer.IsEqual(Container(50).CurrentItem,1)</visible>
+      </control>
+      <control type="image">
+        <width>12</width>
+        <height>12</height>
+        <radius>6</radius>
+        <color>playtrack</color>
+        <visible>!Integer.IsLess(Container(50).NumItems,2) + !Integer.IsEqual(Container(50).CurrentItem,2)</visible>
+      </control>
+      <control type="image">
+        <width>34</width>
+        <height>12</height>
+        <radius>6</radius>
+        <color>text</color>
+        <visible>Integer.IsEqual(Container(50).CurrentItem,2)</visible>
+      </control>
+      <control type="image">
+        <width>12</width>
+        <height>12</height>
+        <radius>6</radius>
+        <color>playtrack</color>
+        <visible>!Integer.IsLess(Container(50).NumItems,3) + !Integer.IsEqual(Container(50).CurrentItem,3)</visible>
+      </control>
+      <control type="image">
+        <width>34</width>
+        <height>12</height>
+        <radius>6</radius>
+        <color>text</color>
+        <visible>Integer.IsEqual(Container(50).CurrentItem,3)</visible>
+      </control>
+      <control type="image">
+        <width>12</width>
+        <height>12</height>
+        <radius>6</radius>
+        <color>playtrack</color>
+        <visible>!Integer.IsLess(Container(50).NumItems,4) + !Integer.IsEqual(Container(50).CurrentItem,4)</visible>
+      </control>
+      <control type="image">
+        <width>34</width>
+        <height>12</height>
+        <radius>6</radius>
+        <color>text</color>
+        <visible>Integer.IsEqual(Container(50).CurrentItem,4)</visible>
+      </control>
+      <control type="image">
+        <width>12</width>
+        <height>12</height>
+        <radius>6</radius>
+        <color>playtrack</color>
+        <visible>!Integer.IsLess(Container(50).NumItems,5) + !Integer.IsEqual(Container(50).CurrentItem,5)</visible>
+      </control>
+      <control type="image">
+        <width>34</width>
+        <height>12</height>
+        <radius>6</radius>
+        <color>text</color>
+        <visible>Integer.IsEqual(Container(50).CurrentItem,5)</visible>
+      </control>
+      <control type="image">
+        <width>12</width>
+        <height>12</height>
+        <radius>6</radius>
+        <color>playtrack</color>
+        <visible>!Integer.IsLess(Container(50).NumItems,6) + !Integer.IsEqual(Container(50).CurrentItem,6)</visible>
+      </control>
+      <control type="image">
+        <width>34</width>
+        <height>12</height>
+        <radius>6</radius>
+        <color>text</color>
+        <visible>Integer.IsEqual(Container(50).CurrentItem,6)</visible>
+      </control>
+      <control type="image">
+        <width>12</width>
+        <height>12</height>
+        <radius>6</radius>
+        <color>playtrack</color>
+        <visible>!Integer.IsLess(Container(50).NumItems,7) + !Integer.IsEqual(Container(50).CurrentItem,7)</visible>
+      </control>
+      <control type="image">
+        <width>34</width>
+        <height>12</height>
+        <radius>6</radius>
+        <color>text</color>
+        <visible>Integer.IsEqual(Container(50).CurrentItem,7)</visible>
+      </control>
+      <control type="image">
+        <width>12</width>
+        <height>12</height>
+        <radius>6</radius>
+        <color>playtrack</color>
+        <visible>!Integer.IsLess(Container(50).NumItems,8) + !Integer.IsEqual(Container(50).CurrentItem,8)</visible>
+      </control>
+      <control type="image">
+        <width>34</width>
+        <height>12</height>
+        <radius>6</radius>
+        <color>text</color>
+        <visible>Integer.IsEqual(Container(50).CurrentItem,8)</visible>
+      </control>
+      <control type="image">
+        <width>12</width>
+        <height>12</height>
+        <radius>6</radius>
+        <color>playtrack</color>
+        <visible>!Integer.IsLess(Container(50).NumItems,9) + !Integer.IsEqual(Container(50).CurrentItem,9)</visible>
+      </control>
+      <control type="image">
+        <width>34</width>
+        <height>12</height>
+        <radius>6</radius>
+        <color>text</color>
+        <visible>Integer.IsEqual(Container(50).CurrentItem,9)</visible>
+      </control>
+      <control type="image">
+        <width>12</width>
+        <height>12</height>
+        <radius>6</radius>
+        <color>playtrack</color>
+        <visible>!Integer.IsLess(Container(50).NumItems,10) + !Integer.IsEqual(Container(50).CurrentItem,10)</visible>
+      </control>
+      <control type="image">
+        <width>34</width>
+        <height>12</height>
+        <radius>6</radius>
+        <color>text</color>
+        <visible>Integer.IsEqual(Container(50).CurrentItem,10)</visible>
+      </control>
+      <control type="image">
+        <width>12</width>
+        <height>12</height>
+        <radius>6</radius>
+        <color>playtrack</color>
+        <visible>!Integer.IsLess(Container(50).NumItems,11) + !Integer.IsEqual(Container(50).CurrentItem,11)</visible>
+      </control>
+      <control type="image">
+        <width>34</width>
+        <height>12</height>
+        <radius>6</radius>
+        <color>text</color>
+        <visible>Integer.IsEqual(Container(50).CurrentItem,11)</visible>
+      </control>
+      <control type="image">
+        <width>12</width>
+        <height>12</height>
+        <radius>6</radius>
+        <color>playtrack</color>
+        <visible>!Integer.IsLess(Container(50).NumItems,12) + !Integer.IsEqual(Container(50).CurrentItem,12)</visible>
+      </control>
+      <control type="image">
+        <width>34</width>
+        <height>12</height>
+        <radius>6</radius>
+        <color>text</color>
+        <visible>Integer.IsEqual(Container(50).CurrentItem,12)</visible>
+      </control>
+    </control>
+
+    <control type="textbox">
+      <centerleft>50%</centerleft>
+      <top>924</top>
+      <width>1300</width>
+      <align>center</align>
+      <font>body</font>
+      <textcolor>grey</textcolor>
+      <maxlines>3</maxlines>
+      <label>$LOCALIZE[makeyoursnote]</label>
+      <visible>Container(50).ListItem.IsAdd + !Page.IsAdding + !Page.HasNote + !Page.IsLoading</visible>
+      <animation type="Visible" effect="fade" start="0" end="100" time="250"/>
+    </control>
+    <control type="textbox">
+      <centerleft>50%</centerleft>
+      <top>924</top>
+      <width>1300</width>
+      <align>center</align>
+      <font>body</font>
+      <textcolor>grey</textcolor>
+      <maxlines>3</maxlines>
+      <label>$LOCALIZE[A PIN is needed to open this profile.]</label>
+      <visible>Container(50).ListItem.IsLocked + !Page.HasNote + !Page.IsLoading</visible>
+      <animation type="Visible" effect="fade" start="0" end="100" time="250"/>
+    </control>
+    <control type="textbox">
+      <centerleft>50%</centerleft>
+      <top>924</top>
+      <width>1300</width>
+      <align>center</align>
+      <font>body</font>
+      <textcolor>grey</textcolor>
+      <maxlines>3</maxlines>
+      <label>$INFO[Container(50).ListItem.Label2]</label>
+      <visible>!String.IsEmpty(Container(50).ListItem.Label2) + !Container(50).ListItem.IsLocked + !Container(50).ListItem.IsAdd + !Page.HasNote + !Page.IsLoading</visible>
+      <animation type="Visible" effect="fade" start="0" end="100" time="250"/>
+    </control>
+    <control type="textbox">
+      <centerleft>50%</centerleft>
+      <top>924</top>
+      <width>1300</width>
+      <align>center</align>
+      <font>body</font>
+      <textcolor>grey</textcolor>
+      <maxlines>3</maxlines>
+      <label>$LOCALIZE[Kids]</label>
+      <visible>Container(50).ListItem.IsKids + String.IsEmpty(Container(50).ListItem.Label2) + !Container(50).ListItem.IsLocked + !Page.HasNote + !Page.IsLoading</visible>
+      <animation type="Visible" effect="fade" start="0" end="100" time="250"/>
+    </control>
+    <control type="textbox">
+      <centerleft>50%</centerleft>
+      <top>924</top>
+      <width>1300</width>
+      <align>center</align>
+      <font>body</font>
+      <textcolor>text</textcolor>
+      <maxlines>4</maxlines>
+      <label>$INFO[Page.Note]</label>
+      <visible>Page.HasNote + !Page.IsLoading</visible>
+      <animation type="Visible" effect="fade" start="0" end="100" time="250"/>
+    </control>
+    <control type="group">
+      <visible>Page.IsLoading</visible>
+      <control type="spinner">
+        <centerleft>50%</centerleft>
+        <top>914</top>
+        <width>48</width>
+        <height>48</height>
+      </control>
+      <control type="textbox">
+        <centerleft>50%</centerleft>
+        <top>976</top>
+        <width>1300</width>
+        <align>center</align>
+        <font>body</font>
+        <textcolor>grey</textcolor>
+        <maxlines>2</maxlines>
+        <label>$INFO[Page.Status]</label>
+      </control>
+    </control>
+  </controls>
+</window>

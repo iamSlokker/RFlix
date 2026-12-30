@@ -1,0 +1,874 @@
+<window name="player">
+  <defaultcontrol>1</defaultcontrol>
+  <!-- While the controls are there the subtitles stand at the top, out of their way. -->
+  <subtitlelift>840</subtitlelift>
+  <onload>ClearProperty(overlay)</onload>
+  <onload>ClearProperty(back)</onload>
+  <!-- Paused, RealFin brings the controls straight back: then Back leaves the film. -->
+  <onback condition="Player.IsPaused">ClearProperty(ran)</onback>
+  <onback condition="Player.IsPaused">Player.Stop</onback>
+  <onback condition="!Player.IsPaused">Player.Hide</onback>
+
+  <!-- The whole picture gets darker, but not while you choose a language or the picture: there you want to see it. -->
+  <background>
+    <control type="image">
+      <color>playdim</color>
+      <visible>![String.IsEqual(Window.Property(overlay),tracks) | String.IsEqual(Window.Property(overlay),picture)]</visible>
+    </control>
+    <control type="image">
+      <color>shade</color>
+      <visible>[String.IsEqual(Addon.Info(xray.over),cast) | String.IsEqual(Addon.Info(xray.over),real)]</visible>
+    </control>
+    <control type="gradient">
+      <top>500</top>
+      <height>580</height>
+      <direction>down</direction>
+      <from>none</from>
+      <to>playerpanel</to>
+    </control>
+  </background>
+
+  <!-- After Netflix's TV player of 2026: everything at the bottom left, small signs above a thick line. -->
+  <controls>
+    <control type="group">
+      <visible>String.IsEmpty(Window.Property(overlay)) + ![String.IsEqual(Addon.Info(xray.over),cast) | String.IsEqual(Addon.Info(xray.over),real)]</visible>
+      <animation type="Visible" effect="fade" start="0" end="100" time="200"/>
+
+      <!-- The line is there twice, once for playing and once for the pause, and both stand first: so the focus goes over by itself when the
+           video is paused, and that starts X-Ray. A film that is still opening counts as paused too, that's what "ran" is for. -->
+      <control type="seekbar" id="1">
+        <left>90</left>
+        <top>947</top>
+        <width>1740</width>
+        <height>10</height>
+        <radius>5</radius>
+        <color>accent</color>
+        <focuscolor>accent</focuscolor>
+        <trackcolor>playtrack</trackcolor>
+        <knob size="40">text</knob>
+        <chaptergap>4</chaptergap>
+        <onup>SetFocus(690)</onup>
+        <ondown>noop</ondown>
+        <visible>!Player.IsPaused</visible>
+        <onfocus>SetProperty(ran,$INFO[Page.Id])</onfocus>
+        <onfocus>ClearProperty(back)</onfocus>
+      </control>
+      <control type="seekbar" id="2">
+        <left>90</left>
+        <top>947</top>
+        <width>1740</width>
+        <height>10</height>
+        <radius>5</radius>
+        <color>accent</color>
+        <focuscolor>accent</focuscolor>
+        <trackcolor>playtrack</trackcolor>
+        <knob size="40">text</knob>
+        <chaptergap>4</chaptergap>
+        <onup>SetFocus(690)</onup>
+        <ondown>noop</ondown>
+        <visible>Player.IsPaused</visible>
+        <onfocus condition="String.IsEqual(Window.Property(ran),Page.Id) + !String.IsEmpty(Addon.Info(xray.ready))">RunScript(xray.here)</onfocus>
+      </control>
+
+      <!-- While you wind there is only the line with the picture of the moment. -->
+      <control type="group">
+        <animation type="Conditional" condition="Player.IsSeeking" effect="fade" start="100" end="0" time="150"/>
+        <!-- What fades has a size of its own everywhere here, or the TV would have to blend the whole screen each time. -->
+        <control type="group">
+          <left>90</left>
+          <top>456</top>
+          <width>960</width>
+          <height>350</height>
+          <animation type="Conditional" condition="Player.IsPaused + !Player.IsSeeking + !String.IsEqual(Player.Time,0:00)" effect="fade" start="100" end="0" delay="1700" time="400"/>
+          <animation type="Conditional" condition="Player.IsPaused + !Player.IsSeeking + !String.IsEqual(Player.Time,0:00) + !String.IsEmpty(Window.Property(back))" effect="fade" start="100" end="0" time="100"/>
+          <include content="PlayerTitle"><param name="height" value="350"/><param name="logo" value="104"/><param name="font" value="plot"/><param name="lines" value="1"/><param name="about" value="false"/></include>
+        </control>
+        <!-- Paused for two seconds: what you are watching, with a few lines about it. Not at 0:00: a film that is still opening counts as paused. -->
+        <control type="group">
+          <left>90</left>
+          <top>200</top>
+          <width>960</width>
+          <height>606</height>
+          <visible>Player.IsPaused + !Player.IsSeeking + !String.IsEqual(Player.Time,0:00) + String.IsEmpty(Window.Property(back))</visible>
+          <animation type="Visible" effect="fade" start="0" end="100" delay="2000" time="500"/>
+          <animation type="Hidden" effect="fade" start="100" end="0" time="150"/>
+          <include content="PlayerTitle"><param name="height" value="606"/><param name="logo" value="150"/><param name="font" value="heading"/><param name="lines" value="7"/><param name="about" value="!String.IsEmpty(Skin.String(playplot)) + String.IsEqual(Skin.String(playid),Page.Id)"/></include>
+        </control>
+        <!-- The same, back from a list: there at once. -->
+        <control type="group">
+          <left>90</left>
+          <top>200</top>
+          <width>960</width>
+          <height>606</height>
+          <visible>Player.IsPaused + !Player.IsSeeking + !String.IsEqual(Player.Time,0:00) + !String.IsEmpty(Window.Property(back))</visible>
+          <animation type="Visible" effect="fade" start="0" end="100" time="200"/>
+          <animation type="Hidden" effect="fade" start="100" end="0" time="150"/>
+          <include content="PlayerTitle"><param name="height" value="606"/><param name="logo" value="150"/><param name="font" value="heading"/><param name="lines" value="7"/><param name="about" value="!String.IsEmpty(Skin.String(playplot)) + String.IsEqual(Skin.String(playid),Page.Id)"/></include>
+        </control>
+
+        <!-- X-Ray comes by itself with the pause: who is on screen, bottom right. Nothing at all if it knows nobody. -->
+        <control type="group">
+          <left>1080</left>
+          <top>440</top>
+          <width>840</width>
+          <height>370</height>
+          <!-- One plain fade. It waits until the film has stopped and the picture for X-Ray is read, before that it would stutter. -->
+          <visible>Player.IsPaused + !Player.IsSeeking + !String.IsEqual(Player.Time,0:00) + Player.IsPaused + String.IsEqual(Addon.Info(xray.over),scene) + String.Contains(Container(650).ListItem.Id,scene:) + !String.Contains(Container(650).ListItem.Id,scene:only)</visible>
+          <animation type="Visible" effect="fade" start="0" end="100" delay="700" time="300"/>
+          <animation type="Hidden" effect="fade" start="100" end="0" time="150"/>
+          <animation type="Conditional" condition="Integer.IsEqual(Container(650).NumItems,2)" effect="slide" start="0,0" end="368,0" time="220" tween="cubic" easing="out"/>
+          <animation type="Conditional" condition="Integer.IsEqual(Container(650).NumItems,3)" effect="slide" start="0,0" end="184,0" time="220" tween="cubic" easing="out"/>
+          <control type="label">
+            <left>30</left>
+            <top>6</top>
+            <width>728</width>
+            <height>44</height>
+            <aligny>center</aligny>
+            <font>bodybold</font>
+            <textcolor>text</textcolor>
+            <label>$INFO[Addon.Info(xray.title)]</label>
+          </control>
+          <control type="list" id="650">
+            <left>22</left>
+            <top>58</top>
+            <width>736</width>
+            <height>310</height>
+            <content>Addon(xray.scene)</content>
+            <focusposition>184</focusposition>
+            <scrolltime>220</scrolltime>
+            <onup>noop</onup>
+            <ondown>SetFocus(690)</ondown>
+            <onleft>noop</onleft>
+            <onright>noop</onright>
+            <onback>SetFocus(2)</onback>
+            <itemlayout width="184" height="310">
+              <include content="XrayCard"/>
+            </itemlayout>
+          </control>
+          <control type="icon">
+            <left>766</left>
+            <top>132</top>
+            <width>36</width>
+            <height>36</height>
+            <icon size="36">right</icon>
+            <color>text</color>
+            <visible>Integer.IsGreater(Container(650).NumItems,4) + Integer.IsLess(Container(650).CurrentItem,Container(650).NumItems)</visible>
+          </control>
+        </control>
+
+        <control type="grouplist" id="690">
+          <left>76</left>
+          <top>836</top>
+          <width>1760</width>
+          <height>104</height>
+          <orientation>horizontal</orientation>
+          <itemgap>14</itemgap>
+          <onup condition="Player.IsPaused + String.IsEqual(Addon.Info(xray.over),scene) + String.Contains(Container(650).ListItem.Id,scene:) + !String.Contains(Container(650).ListItem.Id,scene:only)">SetFocus(650)</onup>
+          <onup condition="![Player.IsPaused + String.IsEqual(Addon.Info(xray.over),scene) + String.Contains(Container(650).ListItem.Id,scene:) + !String.Contains(Container(650).ListItem.Id,scene:only)]">noop</onup>
+          <ondown condition="Player.IsPaused">SetFocus(2)</ondown>
+          <ondown condition="!Player.IsPaused">SetFocus(1)</ondown>
+          <onleft>noop</onleft>
+          <onright>noop</onright>
+          <control type="grouplist">
+            <width>auto</width>
+            <height>64</height>
+            <orientation>horizontal</orientation>
+            <padding start="14" end="0"/>
+            <visible>Page.HasSkip</visible>
+            <include content="PlayerPill">
+              <param name="id" value="608"/>
+              <param name="label" value="$INFO[Page.SkipLabel]"/>
+              <onclick>Player.Skip</onclick>
+            </include>
+          </control>
+          <include content="PlayerSign">
+            <param name="id" value="603"/>
+            <param name="sign" value="menu"/>
+            <param name="name" value="$LOCALIZE[Chapters]"/>
+            <param name="shown" value="Player.HasChapters"/>
+            <onclick>SetProperty(overlay,chapters)</onclick>
+            <onclick>SetFocus(660)</onclick>
+          </include>
+          <include content="PlayerSign">
+            <param name="id" value="601"/>
+            <param name="sign" value="replay"/>
+            <param name="name" value="$LOCALIZE[restart]"/>
+            <param name="shown" value="true"/>
+            <onclick>Player.Restart</onclick>
+          </include>
+          <include content="PlayerSign">
+            <param name="id" value="602"/>
+            <param name="sign" value="next"/>
+            <param name="name" value="$LOCALIZE[Next Episode]"/>
+            <param name="shown" value="Player.HasNext"/>
+            <onclick>Player.PlayNext</onclick>
+          </include>
+          <control type="group">
+            <width>22</width>
+            <height>64</height>
+            <control type="image">
+              <left>10</left>
+              <top>18</top>
+              <width>2</width>
+              <height>28</height>
+              <color>playtrack</color>
+            </control>
+          </control>
+          <include content="PlayerSign">
+            <param name="id" value="604"/>
+            <param name="sign" value="chat"/>
+            <param name="name" value="$LOCALIZE[audiosubtitles]"/>
+            <param name="shown" value="true"/>
+            <onclick>SetProperty(overlay,tracks)</onclick>
+            <onclick condition="Integer.IsGreater(Container(620).NumItems,0)">SetFocus(620)</onclick>
+            <onclick condition="!Integer.IsGreater(Container(620).NumItems,0)">SetFocus(610)</onclick>
+          </include>
+          <include content="PlayerSign">
+            <param name="id" value="609"/>
+            <param name="sign" value="sliders"/>
+            <param name="name" value="$LOCALIZE[Versions]"/>
+            <param name="shown" value="Player.HasVersions"/>
+            <onclick>Player.FindVersions</onclick>
+            <onclick>SetProperty(overlay,versions)</onclick>
+            <onclick>SetFocus(640)</onclick>
+          </include>
+          <include content="PlayerSign">
+            <param name="id" value="605"/>
+            <param name="sign" value="settings"/>
+            <param name="name" value="$LOCALIZE[Picture]"/>
+            <param name="shown" value="true"/>
+            <onclick>SetProperty(overlay,picture)</onclick>
+            <onclick>SetFocus(630)</onclick>
+          </include>
+          <include content="PlayerSign">
+            <param name="id" value="606"/>
+            <param name="sign" value="grid"/>
+            <param name="name" value="$LOCALIZE[Recommended]"/>
+            <param name="shown" value="Integer.IsGreater(Container(670).NumItems,0)"/>
+            <onclick>SetProperty(overlay,recommended)</onclick>
+            <onclick>SetFocus(670)</onclick>
+          </include>
+          <include content="PlayerSign">
+            <param name="id" value="612"/>
+            <param name="sign" value="user"/>
+            <param name="name" value="X-Ray"/>
+            <param name="shown" value="!String.IsEmpty(Addon.Info(xray.ready))"/>
+            <onclick condition="Player.IsPaused + String.IsEqual(Addon.Info(xray.over),scene) + String.Contains(Container(650).ListItem.Id,scene:) + !String.Contains(Container(650).ListItem.Id,scene:only)">SetFocus(650)</onclick>
+            <onclick condition="![Player.IsPaused + String.IsEqual(Addon.Info(xray.over),scene) + String.Contains(Container(650).ListItem.Id,scene:) + !String.Contains(Container(650).ListItem.Id,scene:only)]">RunScript(xray.here)</onclick>
+          </include>
+          <include content="PlayerSign">
+            <param name="id" value="607"/>
+            <param name="sign" value="info"/>
+            <param name="name" value="$LOCALIZE[Info]"/>
+            <param name="shown" value="Integer.IsGreater(Container(680).NumItems,0)"/>
+            <onclick>SetProperty(overlay,stats)</onclick>
+            <onclick>SetFocus(680)</onclick>
+          </include>
+        </control>
+      </control>
+
+      <control type="group">
+        <top>652</top>
+        <width>384</width>
+        <height>272</height>
+        <follow left="90" width="1740">Player.Progress</follow>
+        <visible>Player.IsSeeking</visible>
+        <animation type="Visible" effect="fade" start="0" end="100" time="150"/>
+        <!-- No frame and no ground: RealFin can't say when the picture is there, and an empty box looks broken. -->
+        <control type="image">
+          <width>384</width>
+          <height>216</height>
+          <radius>14</radius>
+          <texture>$INFO[Player.SeekImage]</texture>
+          <aspectratio>scale</aspectratio>
+          <fadetime>150</fadetime>
+          <visible>Player.HasSeekImage</visible>
+        </control>
+        <control type="label">
+          <top>224</top>
+          <width>384</width>
+          <height>44</height>
+          <align>center</align>
+          <aligny>center</aligny>
+          <font>bodybold</font>
+          <label>$INFO[Player.Time]</label>
+        </control>
+      </control>
+
+      <control type="label">
+        <left>90</left>
+        <top>980</top>
+        <width>1200</width>
+        <height>36</height>
+        <aligny>center</aligny>
+        <font>smallbold</font>
+        <textcolor>soft</textcolor>
+        <label>$VAR[PlayerClock]</label>
+      </control>
+      <control type="label">
+        <right>90</right>
+        <top>980</top>
+        <width>400</width>
+        <height>36</height>
+        <align>right</align>
+        <aligny>center</aligny>
+        <font>smallbold</font>
+        <textcolor>soft</textcolor>
+        <label>$INFO[Player.TimeRemaining]</label>
+      </control>
+    </control>
+
+    <!-- Small boxes at the bottom. The one you're in opens upwards, the film runs on. -->
+
+    <control type="group">
+      <visible>String.IsEqual(Window.Property(overlay),tracks)</visible>
+      <animation type="Visible" effect="fade" start="0" end="100" time="180"/>
+      <onback condition="Player.IsPaused">SetProperty(back,1)</onback>
+      <onback>ClearProperty(overlay)</onback>
+      <onback>SetFocus(604)</onback>
+      <control type="grouplist">
+        <left>90</left>
+        <top>110</top>
+        <width>1740</width>
+        <height>900</height>
+        <orientation>horizontal</orientation>
+        <itemgap>28</itemgap>
+        <include content="PlayerBox"><param name="id" value="610"/><param name="list" value="player.audio"/><param name="title" value="$LOCALIZE[Audio]"/><param name="now" value="$INFO[Player.Audio]"/><param name="left" value="noop"/><param name="right" value="SetFocus(620)"/></include>
+        <include content="PlayerBox"><param name="id" value="620"/><param name="list" value="player.subtitles"/><param name="title" value="$LOCALIZE[Subtitles]"/><param name="now" value="$INFO[Player.Subtitles]"/><param name="left" value="SetFocus(610)"/><param name="right" value="noop"/></include>
+      </control>
+    </control>
+
+    <control type="group">
+      <visible>String.IsEqual(Window.Property(overlay),picture)</visible>
+      <animation type="Visible" effect="fade" start="0" end="100" time="180"/>
+      <onback condition="Player.IsPaused">SetProperty(back,1)</onback>
+      <onback>ClearProperty(overlay)</onback>
+      <onback>SetFocus(605)</onback>
+      <control type="grouplist">
+        <left>90</left>
+        <top>110</top>
+        <width>1740</width>
+        <height>900</height>
+        <orientation>horizontal</orientation>
+        <itemgap>28</itemgap>
+        <include content="PlayerBox"><param name="id" value="630"/><param name="list" value="player.aspects"/><param name="title" value="$LOCALIZE[Aspect Ratio]"/><param name="now" value="$INFO[Container(630).ListItem.Label]"/><param name="left" value="noop"/><param name="right" value="SetFocus(631)"/></include>
+        <include content="PlayerBox"><param name="id" value="631"/><param name="list" value="player.tonemapping"/><param name="title" value="$LOCALIZE[Tone Mapping]"/><param name="now" value="$INFO[Container(631).ListItem.Label]"/><param name="left" value="SetFocus(630)"/><param name="right" value="SetFocus(632)"/></include>
+        <include content="PlayerBox"><param name="id" value="632"/><param name="list" value="player.framerates"/><param name="title" value="$LOCALIZE[Frame Rate]"/><param name="now" value="$INFO[Container(632).ListItem.Label]"/><param name="left" value="SetFocus(631)"/><param name="right" value="noop"/></include>
+      </control>
+    </control>
+
+    <!-- The right half of the source list (Streams.xml, the rows are taken from there), the film runs on beside it. -->
+
+    <control type="group">
+      <visible>String.IsEqual(Window.Property(overlay),versions)</visible>
+      <animation type="Visible" effect="fade" start="0" end="100" time="180"/>
+      <onback condition="Player.IsPaused">SetProperty(back,1)</onback>
+      <onback>ClearProperty(overlay)</onback>
+      <onback>SetFocus(609)</onback>
+      <include content="ListGround"/>
+      <control type="label">
+        <left>1000</left>
+        <top>62</top>
+        <width>800</width>
+        <height>42</height>
+        <aligny>center</aligny>
+        <font>heading</font>
+        <label>$LOCALIZE[Choose a Version]</label>
+      </control>
+      <control type="group">
+        <visible>Integer.IsEqual(Container(641).NumItems,0)</visible>
+        <control type="spinner">
+          <left>1000</left>
+          <top>140</top>
+          <width>32</width>
+          <height>32</height>
+          <visible>Page.IsLoading</visible>
+        </control>
+        <control type="button" id="640">
+          <left>1050</left>
+          <top>130</top>
+          <width>780</width>
+          <height>52</height>
+          <font>info</font>
+          <color>none</color>
+          <focuscolor>none</focuscolor>
+          <textcolor>soft</textcolor>
+          <focusedcolor>soft</focusedcolor>
+          <textoffsetx>0</textoffsetx>
+          <align>left</align>
+          <label>$INFO[Page.Status]</label>
+          <onup>noop</onup>
+          <ondown>noop</ondown>
+          <onleft>noop</onleft>
+          <onright>noop</onright>
+          <onclick>noop</onclick>
+        </control>
+      </control>
+      <control type="fixedlist" id="641">
+        <left>992</left>
+        <top>118</top>
+        <width>846</width>
+        <height>906</height>
+        <orientation>vertical</orientation>
+        <content>streams.items</content>
+        <focusposition>0</focusposition>
+        <scrolltime>250</scrolltime>
+        <onup>noop</onup>
+        <ondown>noop</ondown>
+        <onleft>noop</onleft>
+        <onright>noop</onright>
+        <onclick>Select</onclick>
+        <onclick condition="!Player.IsPaused">Player.Hide</onclick>
+        <onclick condition="Player.IsPaused">SetProperty(back,1)</onclick>
+        <onclick condition="Player.IsPaused">ClearProperty(overlay)</onclick>
+        <itemlayout width="846" height="104">
+          <control type="group">
+            <left>8</left>
+            <top>8</top>
+            <width>830</width>
+            <height>92</height>
+            <control type="image">
+              <radius>14</radius>
+              <color>row</color>
+            </control>
+            <include content="SourceTile"><param name="top" value="16"/></include>
+            <include content="SourceName"><param name="top" value="8"/></include>
+            <!-- Only the first line. -->
+            <control type="grouplist">
+              <left>130</left>
+              <top>50</top>
+              <width>680</width>
+              <height>32</height>
+              <orientation>vertical</orientation>
+              <control type="textbox">
+                <width>680</width>
+                <maxlines>2</maxlines>
+                <font>small</font>
+                <linespacing>24</linespacing>
+                <textcolor>grey</textcolor>
+                <label>$INFO[ListItem.Plot]</label>
+              </control>
+            </control>
+          </control>
+        </itemlayout>
+        <focusedlayout width="846" height="282">
+          <control type="group">
+            <left>8</left>
+            <top>8</top>
+            <width>830</width>
+            <height>262</height>
+            <control type="image">
+              <radius>18</radius>
+              <color>rowkept</color>
+            </control>
+            <include content="SourceTile"><param name="top" value="18"/></include>
+            <include content="SourceName"><param name="top" value="12"/></include>
+            <control type="textbox">
+              <left>130</left>
+              <top>60</top>
+              <width>676</width>
+              <maxlines>6</maxlines>
+              <font>small</font>
+              <linespacing>4</linespacing>
+              <textcolor>soft</textcolor>
+              <label>$INFO[ListItem.Plot]</label>
+            </control>
+            <!-- Thirty languages are one long word that never breaks: it fades out at the edge of the card. -->
+            <control type="gradient">
+              <left>700</left>
+              <top>58</top>
+              <width>106</width>
+              <height>196</height>
+              <direction>right</direction>
+              <from>rowkeptclear</from>
+              <to>rowkept</to>
+            </control>
+            <control type="image">
+              <left>805</left>
+              <top>58</top>
+              <width>26</width>
+              <height>170</height>
+              <color>rowkept</color>
+            </control>
+            <control type="image">
+              <left>830</left>
+              <top>58</top>
+              <width>90</width>
+              <height>196</height>
+              <color>background</color>
+            </control>
+            <control type="image">
+              <left>-7</left>
+              <top>-7</top>
+              <width>844</width>
+              <height>276</height>
+              <radius>24</radius>
+              <border size="4">focus</border>
+              <visible>ListItem.HasFocus</visible>
+            </control>
+          </control>
+        </focusedlayout>
+      </control>
+    </control>
+
+    <!-- Rows of pictures, like in the rest of the theme. After a choice everything closes at once: the list is only put away the next time
+         the bar opens (onload), or the bar would flash up for a moment. -->
+
+    <control type="group">
+      <visible>String.IsEqual(Window.Property(overlay),chapters)</visible>
+      <animation type="Visible" effect="fade" start="0" end="100" time="180"/>
+      <onback condition="Player.IsPaused">SetProperty(back,1)</onback>
+      <onback>ClearProperty(overlay)</onback>
+      <onback>SetFocus(603)</onback>
+      <control type="label">
+        <left>90</left>
+        <top>672</top>
+        <width>1000</width>
+        <height>50</height>
+        <aligny>center</aligny>
+        <font>heading</font>
+        <label>$LOCALIZE[Chapters]</label>
+      </control>
+      <control type="list" id="660">
+        <left>82</left>
+        <top>734</top>
+        <width>1756</width>
+        <height>300</height>
+        <content>player.chapters</content>
+        <focusposition>0</focusposition>
+        <scrolltime>280</scrolltime>
+        <onup>noop</onup>
+        <ondown>noop</ondown>
+        <onleft>noop</onleft>
+        <onright>noop</onright>
+        <onclick>Select</onclick>
+        <onclick condition="!Player.IsPaused">Player.Hide</onclick>
+        <onclick condition="Player.IsPaused">SetProperty(back,1)</onclick>
+        <onclick condition="Player.IsPaused">ClearProperty(overlay)</onclick>
+        <itemlayout width="352" height="300">
+          <control type="image">
+            <left>8</left>
+            <top>8</top>
+            <width>336</width>
+            <height>189</height>
+            <radius>14</radius>
+            <color>card</color>
+            <texture>$INFO[ListItem.Art(thumb)]</texture>
+            <aspectratio>scale</aspectratio>
+            <fadetime>200</fadetime>
+          </control>
+          <control type="image">
+            <left>1</left>
+            <top>1</top>
+            <width>350</width>
+            <height>203</height>
+            <radius>20</radius>
+            <border size="4">focus</border>
+            <visible>ListItem.HasFocus</visible>
+          </control>
+          <control type="label">
+            <left>8</left>
+            <top>208</top>
+            <width>336</width>
+            <height>36</height>
+            <aligny>center</aligny>
+            <font>infobold</font>
+            <textcolor>soft</textcolor>
+            <scroll>true</scroll>
+            <label>$INFO[ListItem.Title]</label>
+          </control>
+          <control type="label">
+            <left>8</left>
+            <top>242</top>
+            <width>336</width>
+            <height>32</height>
+            <aligny>center</aligny>
+            <font>small</font>
+            <textcolor>grey</textcolor>
+            <label>$INFO[ListItem.Subtitle]</label>
+          </control>
+        </itemlayout>
+      </control>
+    </control>
+
+    <control type="group">
+      <visible>String.IsEqual(Window.Property(overlay),recommended)</visible>
+      <animation type="Visible" effect="fade" start="0" end="100" time="180"/>
+      <onback condition="Player.IsPaused">SetProperty(back,1)</onback>
+      <onback>ClearProperty(overlay)</onback>
+      <onback>SetFocus(606)</onback>
+      <control type="label">
+        <left>90</left>
+        <top>560</top>
+        <width>1000</width>
+        <height>50</height>
+        <aligny>center</aligny>
+        <font>heading</font>
+        <label>$LOCALIZE[Recommended]</label>
+      </control>
+      <control type="list" id="670">
+        <left>82</left>
+        <top>622</top>
+        <width>1760</width>
+        <height>330</height>
+        <content>player.recommended</content>
+        <focusposition>0</focusposition>
+        <scrolltime>280</scrolltime>
+        <onup>noop</onup>
+        <ondown>noop</ondown>
+        <onleft>noop</onleft>
+        <onright>noop</onright>
+        <itemlayout width="220" height="330">
+          <control type="image">
+            <left>8</left>
+            <top>8</top>
+            <width>200</width>
+            <height>300</height>
+            <radius>14</radius>
+            <color>card</color>
+            <texture>$INFO[ListItem.Art(poster)]</texture>
+            <aspectratio>scale</aspectratio>
+            <fadetime>200</fadetime>
+          </control>
+          <control type="textbox">
+            <left>22</left>
+            <top>8</top>
+            <width>172</width>
+            <height>300</height>
+            <align>center</align>
+            <aligny>center</aligny>
+            <font>infobold</font>
+            <textcolor>text</textcolor>
+            <maxlines>4</maxlines>
+            <label>$INFO[ListItem.Title]</label>
+            <visible>String.IsEmpty(ListItem.Art(poster))</visible>
+          </control>
+          <control type="image">
+            <left>1</left>
+            <top>1</top>
+            <width>214</width>
+            <height>314</height>
+            <radius>20</radius>
+            <border size="4">focus</border>
+            <visible>ListItem.HasFocus</visible>
+          </control>
+        </itemlayout>
+      </control>
+      <control type="label">
+        <left>90</left>
+        <top>950</top>
+        <width>1400</width>
+        <height>44</height>
+        <aligny>center</aligny>
+        <font>line</font>
+        <label>$INFO[Container(670).ListItem.Title]</label>
+      </control>
+    </control>
+
+    <control type="group">
+      <visible>String.IsEqual(Window.Property(overlay),stats)</visible>
+      <animation type="Visible" effect="fade" start="0" end="100" time="180"/>
+      <onback condition="Player.IsPaused">SetProperty(back,1)</onback>
+      <onback>ClearProperty(overlay)</onback>
+      <onback>SetFocus(607)</onback>
+      <control type="grouplist">
+        <left>90</left>
+        <top>110</top>
+        <width>980</width>
+        <height>900</height>
+        <orientation>vertical</orientation>
+        <aligny>bottom</aligny>
+        <control type="grouplist">
+          <width>980</width>
+          <height>auto</height>
+          <maxheight>820</maxheight>
+          <radius>18</radius>
+          <color>playbox</color>
+          <border size="2">playtrack</border>
+          <orientation>vertical</orientation>
+          <padding start="6" end="10"/>
+          <control type="label">
+            <left>28</left>
+            <width>900</width>
+            <height>52</height>
+            <aligny>center</aligny>
+            <font>smallbold</font>
+            <textcolor>grey</textcolor>
+            <label>$LOCALIZE[Info]</label>
+          </control>
+          <control type="image">
+            <left>16</left>
+            <width>948</width>
+            <height>2</height>
+            <color>menuline</color>
+          </control>
+          <control type="group">
+            <height>8</height>
+          </control>
+          <control type="list" id="680">
+            <left>10</left>
+            <width>960</width>
+            <height>auto</height>
+            <maxheight>720</maxheight>
+            <orientation>vertical</orientation>
+            <content>player.stats</content>
+            <onup>noop</onup>
+            <ondown>noop</ondown>
+            <onleft>noop</onleft>
+            <onright>noop</onright>
+            <itemlayout height="72">
+              <control type="image">
+                <radius>12</radius>
+                <color>rowkept</color>
+                <visible>ListItem.HasFocus</visible>
+              </control>
+              <control type="label">
+                <left>18</left>
+                <width>280</width>
+                <height>72</height>
+                <aligny>center</aligny>
+                <font>info</font>
+                <textcolor>grey</textcolor>
+                <label>$INFO[ListItem.Label]</label>
+              </control>
+              <control type="textbox">
+                <left>310</left>
+                <right>18</right>
+                <height>72</height>
+                <aligny>center</aligny>
+                <font>info</font>
+                <linespacing>-2</linespacing>
+                <textcolor>text</textcolor>
+                <maxlines>2</maxlines>
+                <label>$INFO[ListItem.Plot]</label>
+              </control>
+            </itemlayout>
+          </control>
+        </control>
+      </control>
+    </control>
+
+    <!-- X-Ray: the whole cast. TMDB wants its logo and these words where its data is used. -->
+    <control type="group">
+      <visible>String.IsEqual(Addon.Info(xray.over),cast)</visible>
+      <animation type="Visible" effect="fade" start="0" end="100" time="200"/>
+      <onback condition="Player.IsPaused">SetProperty(back,1)</onback>
+      <onback>RunScript(xray.whole)</onback>
+      <control type="label">
+        <left>90</left>
+        <top>62</top>
+        <width>900</width>
+        <height>56</height>
+        <aligny>center</aligny>
+        <font>headline</font>
+        <label>$INFO[Addon.Info(xray.all)]</label>
+      </control>
+      <control type="group">
+        <visible>String.IsEmpty(Addon.Info(xray.notice))</visible>
+        <control type="label">
+          <right>90</right>
+          <top>62</top>
+          <width>760</width>
+          <height>50</height>
+          <align>right</align>
+          <aligny>center</aligny>
+          <font>small</font>
+          <textcolor>dim</textcolor>
+          <label>$INFO[Addon.Info(xray.credit)]</label>
+        </control>
+      </control>
+      <control type="group">
+        <visible>!String.IsEmpty(Addon.Info(xray.notice))</visible>
+        <control type="label">
+          <right>182</right>
+          <top>52</top>
+          <width>760</width>
+          <height>50</height>
+          <align>right</align>
+          <aligny>center</aligny>
+          <font>small</font>
+          <textcolor>dim</textcolor>
+          <label>$INFO[Addon.Info(xray.credit)]</label>
+        </control>
+        <control type="image">
+          <left>1760</left>
+          <top>56</top>
+          <width>70</width>
+          <height>51</height>
+          <texture>tmdb.png</texture>
+          <aspectratio>keep</aspectratio>
+        </control>
+        <control type="label">
+          <right>90</right>
+          <top>104</top>
+          <width>1300</width>
+          <height>30</height>
+          <align>right</align>
+          <aligny>center</aligny>
+          <font>tiny</font>
+          <textcolor>dim</textcolor>
+          <label>$INFO[Addon.Info(xray.notice)]</label>
+        </control>
+      </control>
+      <control type="panel" id="656">
+        <left>82</left>
+        <top>150</top>
+        <width>1766</width>
+        <height>930</height>
+        <content>Addon(xray.cast)</content>
+        <padding start="0" end="60"/>
+        <scrolltime>280</scrolltime>
+        <onup>noop</onup>
+        <ondown>noop</ondown>
+        <onleft>noop</onleft>
+        <onright>noop</onright>
+        <itemlayout width="195" height="392">
+          <include content="XrayInGrid"/>
+        </itemlayout>
+      </control>
+    </control>
+    <!-- X-Ray: the real people of a true story. -->
+    <control type="group">
+      <visible>String.IsEqual(Addon.Info(xray.over),real)</visible>
+      <animation type="Visible" effect="fade" start="0" end="100" time="200"/>
+      <onback condition="Player.IsPaused">SetProperty(back,1)</onback>
+      <onback>RunScript(xray.whole)</onback>
+      <control type="label">
+        <left>90</left>
+        <top>62</top>
+        <width>900</width>
+        <height>56</height>
+        <aligny>center</aligny>
+        <font>headline</font>
+        <label>$INFO[Addon.Info(xray.reals)]</label>
+      </control>
+      <control type="label">
+        <right>90</right>
+        <top>62</top>
+        <width>760</width>
+        <height>50</height>
+        <align>right</align>
+        <aligny>center</aligny>
+        <font>small</font>
+        <textcolor>dim</textcolor>
+        <label>$INFO[Addon.Info(xray.wiki)]</label>
+      </control>
+      <control type="panel" id="657">
+        <left>82</left>
+        <top>150</top>
+        <width>1766</width>
+        <height>930</height>
+        <content>Addon(xray.real)</content>
+        <padding start="0" end="60"/>
+        <scrolltime>280</scrolltime>
+        <onup>noop</onup>
+        <ondown>noop</ondown>
+        <onleft>noop</onleft>
+        <onright>noop</onright>
+        <itemlayout width="195" height="392">
+          <include content="XrayInGrid"/>
+        </itemlayout>
+      </control>
+    </control>
+  </controls>
+</window>

@@ -1,0 +1,693 @@
+<window name="search">
+  <defaultcontrol>110</defaultcontrol>
+  <!-- The last searches of this profile. -->
+  <onload>ClearProperty(idea)</onload>
+  <onload>SetProperty(recent1,$INFO[Skin.String(search1-$INFO[User.Name])])</onload>
+  <onload>SetProperty(recent2,$INFO[Skin.String(search2-$INFO[User.Name])])</onload>
+  <onload>SetProperty(recent3,$INFO[Skin.String(search3-$INFO[User.Name])])</onload>
+  <onload>SetProperty(recent4,$INFO[Skin.String(search4-$INFO[User.Name])])</onload>
+
+  <!-- The page takes the colours of the title you're on, like everywhere in this theme. -->
+  <background>
+    <control type="image">
+      <color>background</color>
+      <texture>$VAR[SearchColours]</texture>
+      <aspectratio>scale</aspectratio>
+      <blur>90</blur>
+      <fadetime wait="300">500</fadetime>
+    </control>
+    <control type="gradient">
+      <direction>down</direction>
+      <from>washtop</from>
+      <to>washbottom</to>
+    </control>
+  </background>
+
+  <controls>
+    <!-- Left: what you typed, the keys and the last searches. -->
+    <control type="group" id="100">
+      <onback>SetFocus(901)</onback>
+      <control type="group">
+        <left>90</left>
+        <top>120</top>
+        <width>420</width>
+        <height>64</height>
+        <control type="image">
+          <radius>14</radius>
+          <color>infocard</color>
+        </control>
+        <control type="image">
+          <radius>14</radius>
+          <border size="2">menufocus</border>
+        </control>
+        <control type="icon">
+          <left>20</left>
+          <top>17</top>
+          <width>30</width>
+          <height>30</height>
+          <icon size="30">search</icon>
+          <color>grey</color>
+          <visible>!Page.IsLoading</visible>
+        </control>
+        <control type="spinner">
+          <left>20</left>
+          <top>17</top>
+          <width>30</width>
+          <height>30</height>
+          <visible>Page.IsLoading</visible>
+        </control>
+        <control type="label">
+          <left>68</left>
+          <width>336</width>
+          <height>64</height>
+          <aligny>center</aligny>
+          <font>heading</font>
+          <textcolor>text</textcolor>
+          <scroll>true</scroll>
+          <label>$INFO[Page.Query]</label>
+          <visible>!String.IsEmpty(Page.Query) + !Page.IsListening</visible>
+        </control>
+        <control type="label">
+          <left>68</left>
+          <width>336</width>
+          <height>64</height>
+          <aligny>center</aligny>
+          <font>heading</font>
+          <textcolor>dim</textcolor>
+          <label>$LOCALIZE[Search]</label>
+          <visible>String.IsEmpty(Page.Query) + !Page.IsListening</visible>
+        </control>
+        <control type="label">
+          <left>68</left>
+          <width>336</width>
+          <height>64</height>
+          <aligny>center</aligny>
+          <font>heading</font>
+          <textcolor>accent</textcolor>
+          <label>$LOCALIZE[Listening…]</label>
+          <visible>Page.IsListening</visible>
+        </control>
+      </control>
+      <control type="grouplist" id="109">
+        <left>90</left>
+        <top>200</top>
+        <width>420</width>
+        <height>56</height>
+        <orientation>horizontal</orientation>
+        <itemgap>6</itemgap>
+        <onup>SetFocus(901)</onup>
+        <ondown>SetFocus(110)</ondown>
+        <onleft>noop</onleft>
+        <onright>SetFocus(200)</onright>
+        <include content="SearchKey">
+          <param name="id" value="111"/>
+          <param name="width" value="101"/>
+          <param name="icon" value="space"/>
+          <onclick>Type(space)</onclick>
+        </include>
+        <include content="SearchKey">
+          <param name="id" value="112"/>
+          <param name="width" value="100"/>
+          <param name="icon" value="backspace"/>
+          <onclick>Backspace</onclick>
+        </include>
+        <!-- Empties the field at once. -->
+        <include content="SearchKey">
+          <param name="id" value="114"/>
+          <param name="width" value="100"/>
+          <param name="icon" value="close"/>
+          <onclick>ClearText</onclick>
+          <onclick>ClearProperty(only)</onclick>
+        </include>
+        <include content="SearchKey">
+          <param name="id" value="113"/>
+          <param name="width" value="101"/>
+          <param name="icon" value="mic"/>
+          <onclick>Voice</onclick>
+        </include>
+      </control>
+      <control type="panel" id="110">
+        <left>90</left>
+        <top>262</top>
+        <width>426</width>
+        <height>372</height>
+        <itemgap>0</itemgap>
+        <onup>SetFocus(109)</onup>
+        <!-- Always to the newest one, never to "Clear list". -->
+        <ondown condition="!String.IsEmpty(Window.Property(recent1))">Control.Move(130,-9)</ondown>
+        <ondown condition="!String.IsEmpty(Window.Property(recent1))">SetFocus(130)</ondown>
+        <ondown condition="String.IsEmpty(Window.Property(recent1))">noop</ondown>
+        <onleft>noop</onleft>
+        <onright>SetFocus(200)</onright>
+        <!-- A new search looks for everything again. -->
+        <onfocus condition="String.IsEmpty(Page.Query)">ClearProperty(only)</onfocus>
+        <onclick>Type($INFO[ListItem.Label])</onclick>
+        <content>
+          <item>
+            <label>a</label>
+          </item>
+          <item>
+            <label>b</label>
+          </item>
+          <item>
+            <label>c</label>
+          </item>
+          <item>
+            <label>d</label>
+          </item>
+          <item>
+            <label>e</label>
+          </item>
+          <item>
+            <label>f</label>
+          </item>
+          <item>
+            <label>g</label>
+          </item>
+          <item>
+            <label>h</label>
+          </item>
+          <item>
+            <label>i</label>
+          </item>
+          <item>
+            <label>j</label>
+          </item>
+          <item>
+            <label>k</label>
+          </item>
+          <item>
+            <label>l</label>
+          </item>
+          <item>
+            <label>m</label>
+          </item>
+          <item>
+            <label>n</label>
+          </item>
+          <item>
+            <label>o</label>
+          </item>
+          <item>
+            <label>p</label>
+          </item>
+          <item>
+            <label>q</label>
+          </item>
+          <item>
+            <label>r</label>
+          </item>
+          <item>
+            <label>s</label>
+          </item>
+          <item>
+            <label>t</label>
+          </item>
+          <item>
+            <label>u</label>
+          </item>
+          <item>
+            <label>v</label>
+          </item>
+          <item>
+            <label>w</label>
+          </item>
+          <item>
+            <label>x</label>
+          </item>
+          <item>
+            <label>y</label>
+          </item>
+          <item>
+            <label>z</label>
+          </item>
+          <item>
+            <label>1</label>
+          </item>
+          <item>
+            <label>2</label>
+          </item>
+          <item>
+            <label>3</label>
+          </item>
+          <item>
+            <label>4</label>
+          </item>
+          <item>
+            <label>5</label>
+          </item>
+          <item>
+            <label>6</label>
+          </item>
+          <item>
+            <label>7</label>
+          </item>
+          <item>
+            <label>8</label>
+          </item>
+          <item>
+            <label>9</label>
+          </item>
+          <item>
+            <label>0</label>
+          </item>
+        </content>
+        <itemlayout width="71" height="62">
+          <control type="image">
+            <width>65</width>
+            <height>56</height>
+            <radius>12</radius>
+            <color>menufocus</color>
+            <visible>!ListItem.HasFocus</visible>
+          </control>
+          <control type="image">
+            <width>65</width>
+            <height>56</height>
+            <radius>12</radius>
+            <color>focus</color>
+            <visible>ListItem.HasFocus</visible>
+          </control>
+          <control type="label">
+            <width>65</width>
+            <height>56</height>
+            <align>center</align>
+            <aligny>center</aligny>
+            <font>bodybold</font>
+            <textcolor>text</textcolor>
+            <focusedcolor>onfocus</focusedcolor>
+            <label>$INFO[ListItem.Label]</label>
+          </control>
+        </itemlayout>
+      </control>
+
+      <!-- The last titles opened from here. OK searches for one again. -->
+      <control type="group">
+        <visible>!String.IsEmpty(Window.Property(recent1))</visible>
+        <control type="label">
+          <left>104</left>
+          <top>660</top>
+          <width>400</width>
+          <height>40</height>
+          <aligny>center</aligny>
+          <font>smallbold</font>
+          <textcolor>grey</textcolor>
+          <label>$LOCALIZE[recent]</label>
+        </control>
+        <control type="list" id="130">
+          <left>90</left>
+          <top>704</top>
+          <width>420</width>
+          <height>340</height>
+          <orientation>vertical</orientation>
+          <scrolltime>200</scrolltime>
+          <onup>SetFocus(110)</onup>
+          <ondown>noop</ondown>
+          <onleft>noop</onleft>
+          <onright>SetFocus(200)</onright>
+          <content>
+            <item id="r1">
+              <label>$INFO[Window.Property(recent1)]</label>
+              <visible>!String.IsEmpty(Window.Property(recent1))</visible>
+              <onclick>ClearText</onclick>
+              <onclick>ClearProperty(only)</onclick>
+              <onclick>Type($INFO[Window.Property(recent1)])</onclick>
+            </item>
+            <item id="r2">
+              <label>$INFO[Window.Property(recent2)]</label>
+              <visible>!String.IsEmpty(Window.Property(recent2))</visible>
+              <onclick>ClearText</onclick>
+              <onclick>ClearProperty(only)</onclick>
+              <onclick>Type($INFO[Window.Property(recent2)])</onclick>
+            </item>
+            <item id="r3">
+              <label>$INFO[Window.Property(recent3)]</label>
+              <visible>!String.IsEmpty(Window.Property(recent3))</visible>
+              <onclick>ClearText</onclick>
+              <onclick>ClearProperty(only)</onclick>
+              <onclick>Type($INFO[Window.Property(recent3)])</onclick>
+            </item>
+            <item id="r4">
+              <label>$INFO[Window.Property(recent4)]</label>
+              <visible>!String.IsEmpty(Window.Property(recent4))</visible>
+              <onclick>ClearText</onclick>
+              <onclick>ClearProperty(only)</onclick>
+              <onclick>Type($INFO[Window.Property(recent4)])</onclick>
+            </item>
+            <item id="clear">
+              <label>$LOCALIZE[clearlist]</label>
+              <visible>!String.IsEmpty(Window.Property(recent1))</visible>
+              <onclick>ClearProperty(recent1)</onclick>
+              <onclick>ClearProperty(recent2)</onclick>
+              <onclick>ClearProperty(recent3)</onclick>
+              <onclick>ClearProperty(recent4)</onclick>
+              <onclick>Skin.SetString(search1-$INFO[User.Name],$INFO[Window.Property(recent1)])</onclick>
+              <onclick>Skin.SetString(search2-$INFO[User.Name],$INFO[Window.Property(recent2)])</onclick>
+              <onclick>Skin.SetString(search3-$INFO[User.Name],$INFO[Window.Property(recent3)])</onclick>
+              <onclick>Skin.SetString(search4-$INFO[User.Name],$INFO[Window.Property(recent4)])</onclick>
+              <onclick>SetFocus(110)</onclick>
+            </item>
+          </content>
+          <itemlayout width="420" height="68">
+            <control type="image">
+              <width>420</width>
+              <height>64</height>
+              <radius>12</radius>
+              <color>focus</color>
+              <visible>ListItem.HasFocus</visible>
+            </control>
+            <control type="textbox">
+              <left>14</left>
+              <width>392</width>
+              <height>64</height>
+              <aligny>center</aligny>
+              <font>small</font>
+              <maxlines>2</maxlines>
+              <linespacing>-2</linespacing>
+              <textcolor>soft</textcolor>
+              <focusedcolor>onfocus</focusedcolor>
+              <label>$INFO[ListItem.Label]</label>
+            </control>
+          </itemlayout>
+        </control>
+      </control>
+    </control>
+
+    <!-- Right, on top: what the posters are. -->
+    <control type="label">
+      <left>590</left>
+      <top>114</top>
+      <width>1200</width>
+      <height>56</height>
+      <aligny>center</aligny>
+      <font>heading</font>
+      <textcolor>text</textcolor>
+      <label>$VAR[SearchStart]</label>
+      <visible>[String.IsEmpty(Page.Query) | [Integer.IsEqual(Container(50).NumItems,0) + Integer.IsEqual(Container(53).NumItems,0) + Page.IsLoading]]</visible>
+    </control>
+    <control type="grouplist" id="120">
+      <left>590</left>
+      <top>114</top>
+      <width>1240</width>
+      <height>56</height>
+      <orientation>horizontal</orientation>
+      <itemgap>8</itemgap>
+      <visible>![String.IsEmpty(Page.Query) | [Integer.IsEqual(Container(50).NumItems,0) + Integer.IsEqual(Container(53).NumItems,0) + Page.IsLoading]]</visible>
+      <onup>SetFocus(901)</onup>
+      <ondown>SetFocus(200)</ondown>
+      <onleft>SetFocus(110)</onleft>
+      <onright>noop</onright>
+      <onback>SetFocus(110)</onback>
+      <include content="SearchTab">
+        <param name="id" value="121"/>
+        <param name="fill" value="$VAR[TabAll]"/>
+        <param name="label" value="$LOCALIZE[All]"/>
+        <param name="count" value="$VAR[Count50]"/>
+        <onclick>ClearProperty(only)</onclick>
+      </include>
+      <include content="SearchTab">
+        <param name="id" value="122"/>
+        <param name="fill" value="$VAR[TabMovies]"/>
+        <param name="label" value="$LOCALIZE[Movies]"/>
+        <param name="count" value="$VAR[Count51]"/>
+        <onclick>SetProperty(only,movies)</onclick>
+      </include>
+      <include content="SearchTab">
+        <param name="id" value="123"/>
+        <param name="fill" value="$VAR[TabShows]"/>
+        <param name="label" value="$LOCALIZE[Shows]"/>
+        <param name="count" value="$VAR[Count52]"/>
+        <onclick>SetProperty(only,shows)</onclick>
+      </include>
+      <include content="SearchTab">
+        <param name="id" value="124"/>
+        <param name="fill" value="$VAR[TabPeople]"/>
+        <param name="label" value="$LOCALIZE[Cast &amp; Crew]"/>
+        <param name="count" value="$VAR[Count53]"/>
+        <onclick>SetProperty(only,people)</onclick>
+      </include>
+    </control>
+
+    <!-- The title you're on, or the best one while you type. -->
+    <control type="group">
+      <left>590</left>
+      <top>186</top>
+      <width>1240</width>
+      <height>260</height>
+      <visible>![!String.IsEmpty(Page.Query) + Integer.IsGreater(Container(53).NumItems,0) + [String.IsEqual(Window.Property(only),people) | [String.IsEmpty(Window.Property(only)) + Integer.IsEqual(Container(50).NumItems,0)]]]</visible>
+      <control type="image">
+        <radius>18</radius>
+        <color>infocard</color>
+      </control>
+      <!-- Two for each list, they take turns: RealFin keeps a picture until the next one has been loaded, and then it would belong to
+           another title. -->
+      <control type="image">
+        <left>760</left>
+        <width>480</width>
+        <height>260</height>
+        <radius>18</radius>
+        <texture>$VAR[Picture55A]</texture>
+        <aspectratio>scale</aspectratio>
+        <feather left="45"/>
+        <fadetime>250</fadetime>
+      </control>
+      <control type="image">
+        <left>760</left>
+        <width>480</width>
+        <height>260</height>
+        <radius>18</radius>
+        <texture>$VAR[Picture55B]</texture>
+        <aspectratio>scale</aspectratio>
+        <feather left="45"/>
+        <fadetime>250</fadetime>
+      </control>
+      <control type="image">
+        <left>760</left>
+        <width>480</width>
+        <height>260</height>
+        <radius>18</radius>
+        <texture>$VAR[Picture50A]</texture>
+        <aspectratio>scale</aspectratio>
+        <feather left="45"/>
+        <fadetime>250</fadetime>
+      </control>
+      <control type="image">
+        <left>760</left>
+        <width>480</width>
+        <height>260</height>
+        <radius>18</radius>
+        <texture>$VAR[Picture50B]</texture>
+        <aspectratio>scale</aspectratio>
+        <feather left="45"/>
+        <fadetime>250</fadetime>
+      </control>
+      <control type="image">
+        <left>760</left>
+        <width>480</width>
+        <height>260</height>
+        <radius>18</radius>
+        <texture>$VAR[Picture51A]</texture>
+        <aspectratio>scale</aspectratio>
+        <feather left="45"/>
+        <fadetime>250</fadetime>
+      </control>
+      <control type="image">
+        <left>760</left>
+        <width>480</width>
+        <height>260</height>
+        <radius>18</radius>
+        <texture>$VAR[Picture51B]</texture>
+        <aspectratio>scale</aspectratio>
+        <feather left="45"/>
+        <fadetime>250</fadetime>
+      </control>
+      <control type="image">
+        <left>760</left>
+        <width>480</width>
+        <height>260</height>
+        <radius>18</radius>
+        <texture>$VAR[Picture52A]</texture>
+        <aspectratio>scale</aspectratio>
+        <feather left="45"/>
+        <fadetime>250</fadetime>
+      </control>
+      <control type="image">
+        <left>760</left>
+        <width>480</width>
+        <height>260</height>
+        <radius>18</radius>
+        <texture>$VAR[Picture52B]</texture>
+        <aspectratio>scale</aspectratio>
+        <feather left="45"/>
+        <fadetime>250</fadetime>
+      </control>
+      <include content="IdeaWords"/>
+      <include content="SearchWords"><param name="of" value="55"/><param name="shown" value="[String.IsEmpty(Page.Query) | [Integer.IsEqual(Container(50).NumItems,0) + Integer.IsEqual(Container(53).NumItems,0) + Page.IsLoading]] + ![[[String.IsEqual(Skin.String(idea1),1) + Integer.IsGreater(Container(561).NumItems,0)] | [String.IsEqual(Skin.String(idea1),2) + Integer.IsGreater(Container(562).NumItems,0)] | [String.IsEqual(Skin.String(idea1),3) + Integer.IsGreater(Container(563).NumItems,0)]] + [[String.IsEqual(Skin.String(idea2),2) + Integer.IsGreater(Container(572).NumItems,0)] | [String.IsEqual(Skin.String(idea2),3) + Integer.IsGreater(Container(573).NumItems,0)] | [String.IsEqual(Skin.String(idea2),4) + Integer.IsGreater(Container(574).NumItems,0)]]]"/></include>
+      <include content="SearchWords"><param name="of" value="50"/><param name="shown" value="!String.IsEmpty(Page.Query) + String.IsEmpty(Window.Property(only)) + Integer.IsGreater(Container(50).NumItems,0)"/></include>
+      <include content="SearchWords"><param name="of" value="51"/><param name="shown" value="!String.IsEmpty(Page.Query) + String.IsEqual(Window.Property(only),movies) + Integer.IsGreater(Container(51).NumItems,0)"/></include>
+      <include content="SearchWords"><param name="of" value="52"/><param name="shown" value="!String.IsEmpty(Page.Query) + String.IsEqual(Window.Property(only),shows) + Integer.IsGreater(Container(52).NumItems,0)"/></include>
+    </control>
+
+    <!-- Two rows of posters, never a cut one. -->
+    <control type="group" id="200">
+      <onback>SetFocus(110)</onback>
+      <control type="group" id="210">
+        <include content="IdeaRow"><param name="id" value="561"/><param name="k" value="1"/><param name="top" value="460"/><param name="row" value="1"/><param name="up" value="901"/><param name="down" value="220"/></include>
+        <include content="IdeaRow"><param name="id" value="562"/><param name="k" value="2"/><param name="top" value="460"/><param name="row" value="1"/><param name="up" value="901"/><param name="down" value="220"/></include>
+        <include content="IdeaRow"><param name="id" value="563"/><param name="k" value="3"/><param name="top" value="460"/><param name="row" value="1"/><param name="up" value="901"/><param name="down" value="220"/></include>
+      </control>
+      <control type="group" id="220">
+        <include content="IdeaRow"><param name="id" value="572"/><param name="k" value="2"/><param name="top" value="760"/><param name="row" value="2"/><param name="up" value="210"/><param name="down" value="220"/></include>
+        <include content="IdeaRow"><param name="id" value="573"/><param name="k" value="3"/><param name="top" value="760"/><param name="row" value="2"/><param name="up" value="210"/><param name="down" value="220"/></include>
+        <include content="IdeaRow"><param name="id" value="574"/><param name="k" value="4"/><param name="top" value="760"/><param name="row" value="2"/><param name="up" value="210"/><param name="down" value="220"/></include>
+      </control>
+      <include content="SearchGrid"><param name="id" value="55"/><param name="list" value="home.hero"/><param name="shown" value="[String.IsEmpty(Page.Query) | [Integer.IsEqual(Container(50).NumItems,0) + Integer.IsEqual(Container(53).NumItems,0) + Page.IsLoading]] + ![[[String.IsEqual(Skin.String(idea1),1) + Integer.IsGreater(Container(561).NumItems,0)] | [String.IsEqual(Skin.String(idea1),2) + Integer.IsGreater(Container(562).NumItems,0)] | [String.IsEqual(Skin.String(idea1),3) + Integer.IsGreater(Container(563).NumItems,0)]] + [[String.IsEqual(Skin.String(idea2),2) + Integer.IsGreater(Container(572).NumItems,0)] | [String.IsEqual(Skin.String(idea2),3) + Integer.IsGreater(Container(573).NumItems,0)] | [String.IsEqual(Skin.String(idea2),4) + Integer.IsGreater(Container(574).NumItems,0)]]]"/><param name="up" value="901"/></include>
+      <include content="SearchGrid">
+        <param name="id" value="50"/>
+        <param name="list" value="search.titles"/>
+        <param name="shown" value="!String.IsEmpty(Page.Query) + String.IsEmpty(Window.Property(only)) + Integer.IsGreater(Container(50).NumItems,0)"/>
+        <param name="up" value="120"/>
+        <onclick>SetProperty(at,4)</onclick>
+        <onclick condition="String.IsEqual(ListItem.Title,Window.Property(recent3))">SetProperty(at,3)</onclick>
+        <onclick condition="String.IsEqual(ListItem.Title,Window.Property(recent2))">SetProperty(at,2)</onclick>
+        <onclick condition="String.IsEqual(ListItem.Title,Window.Property(recent1))">SetProperty(at,1)</onclick>
+        <onclick condition="Integer.IsGreater(Window.Property(at),3)">SetProperty(recent4,$INFO[Window.Property(recent3)])</onclick>
+        <onclick condition="Integer.IsGreater(Window.Property(at),2)">SetProperty(recent3,$INFO[Window.Property(recent2)])</onclick>
+        <onclick condition="Integer.IsGreater(Window.Property(at),1)">SetProperty(recent2,$INFO[Window.Property(recent1)])</onclick>
+        <onclick>SetProperty(recent1,$INFO[ListItem.Title])</onclick>
+        <onclick>Skin.SetString(search1-$INFO[User.Name],$INFO[Window.Property(recent1)])</onclick>
+        <onclick>Skin.SetString(search2-$INFO[User.Name],$INFO[Window.Property(recent2)])</onclick>
+        <onclick>Skin.SetString(search3-$INFO[User.Name],$INFO[Window.Property(recent3)])</onclick>
+        <onclick>Skin.SetString(search4-$INFO[User.Name],$INFO[Window.Property(recent4)])</onclick>
+        <onclick>Select</onclick>
+      </include>
+      <include content="SearchGrid">
+        <param name="id" value="51"/>
+        <param name="list" value="search.movies"/>
+        <param name="shown" value="!String.IsEmpty(Page.Query) + String.IsEqual(Window.Property(only),movies) + Integer.IsGreater(Container(51).NumItems,0)"/>
+        <param name="up" value="120"/>
+        <onclick>SetProperty(at,4)</onclick>
+        <onclick condition="String.IsEqual(ListItem.Title,Window.Property(recent3))">SetProperty(at,3)</onclick>
+        <onclick condition="String.IsEqual(ListItem.Title,Window.Property(recent2))">SetProperty(at,2)</onclick>
+        <onclick condition="String.IsEqual(ListItem.Title,Window.Property(recent1))">SetProperty(at,1)</onclick>
+        <onclick condition="Integer.IsGreater(Window.Property(at),3)">SetProperty(recent4,$INFO[Window.Property(recent3)])</onclick>
+        <onclick condition="Integer.IsGreater(Window.Property(at),2)">SetProperty(recent3,$INFO[Window.Property(recent2)])</onclick>
+        <onclick condition="Integer.IsGreater(Window.Property(at),1)">SetProperty(recent2,$INFO[Window.Property(recent1)])</onclick>
+        <onclick>SetProperty(recent1,$INFO[ListItem.Title])</onclick>
+        <onclick>Skin.SetString(search1-$INFO[User.Name],$INFO[Window.Property(recent1)])</onclick>
+        <onclick>Skin.SetString(search2-$INFO[User.Name],$INFO[Window.Property(recent2)])</onclick>
+        <onclick>Skin.SetString(search3-$INFO[User.Name],$INFO[Window.Property(recent3)])</onclick>
+        <onclick>Skin.SetString(search4-$INFO[User.Name],$INFO[Window.Property(recent4)])</onclick>
+        <onclick>Select</onclick>
+      </include>
+      <include content="SearchGrid">
+        <param name="id" value="52"/>
+        <param name="list" value="search.shows"/>
+        <param name="shown" value="!String.IsEmpty(Page.Query) + String.IsEqual(Window.Property(only),shows) + Integer.IsGreater(Container(52).NumItems,0)"/>
+        <param name="up" value="120"/>
+        <onclick>SetProperty(at,4)</onclick>
+        <onclick condition="String.IsEqual(ListItem.Title,Window.Property(recent3))">SetProperty(at,3)</onclick>
+        <onclick condition="String.IsEqual(ListItem.Title,Window.Property(recent2))">SetProperty(at,2)</onclick>
+        <onclick condition="String.IsEqual(ListItem.Title,Window.Property(recent1))">SetProperty(at,1)</onclick>
+        <onclick condition="Integer.IsGreater(Window.Property(at),3)">SetProperty(recent4,$INFO[Window.Property(recent3)])</onclick>
+        <onclick condition="Integer.IsGreater(Window.Property(at),2)">SetProperty(recent3,$INFO[Window.Property(recent2)])</onclick>
+        <onclick condition="Integer.IsGreater(Window.Property(at),1)">SetProperty(recent2,$INFO[Window.Property(recent1)])</onclick>
+        <onclick>SetProperty(recent1,$INFO[ListItem.Title])</onclick>
+        <onclick>Skin.SetString(search1-$INFO[User.Name],$INFO[Window.Property(recent1)])</onclick>
+        <onclick>Skin.SetString(search2-$INFO[User.Name],$INFO[Window.Property(recent2)])</onclick>
+        <onclick>Skin.SetString(search3-$INFO[User.Name],$INFO[Window.Property(recent3)])</onclick>
+        <onclick>Skin.SetString(search4-$INFO[User.Name],$INFO[Window.Property(recent4)])</onclick>
+        <onclick>Select</onclick>
+      </include>
+      <control type="panel" id="53">
+        <left>582</left>
+        <top>178</top>
+        <width>1254</width>
+        <height>900</height>
+        <itemgap>0</itemgap>
+        <focusposition>300</focusposition>
+        <scrolltime>280</scrolltime>
+        <content>search.people</content>
+        <visible>[!String.IsEmpty(Page.Query) + Integer.IsGreater(Container(53).NumItems,0) + [String.IsEqual(Window.Property(only),people) | [String.IsEmpty(Window.Property(only)) + Integer.IsEqual(Container(50).NumItems,0)]]]</visible>
+        <onup>SetFocus(120)</onup>
+        <ondown>noop</ondown>
+        <onleft>SetFocus(110)</onleft>
+        <onright>noop</onright>
+        <onclick>SetProperty(at,4)</onclick>
+        <onclick condition="String.IsEqual(ListItem.Title,Window.Property(recent3))">SetProperty(at,3)</onclick>
+        <onclick condition="String.IsEqual(ListItem.Title,Window.Property(recent2))">SetProperty(at,2)</onclick>
+        <onclick condition="String.IsEqual(ListItem.Title,Window.Property(recent1))">SetProperty(at,1)</onclick>
+        <onclick condition="Integer.IsGreater(Window.Property(at),3)">SetProperty(recent4,$INFO[Window.Property(recent3)])</onclick>
+        <onclick condition="Integer.IsGreater(Window.Property(at),2)">SetProperty(recent3,$INFO[Window.Property(recent2)])</onclick>
+        <onclick condition="Integer.IsGreater(Window.Property(at),1)">SetProperty(recent2,$INFO[Window.Property(recent1)])</onclick>
+        <onclick>SetProperty(recent1,$INFO[ListItem.Title])</onclick>
+        <onclick>Skin.SetString(search1-$INFO[User.Name],$INFO[Window.Property(recent1)])</onclick>
+        <onclick>Skin.SetString(search2-$INFO[User.Name],$INFO[Window.Property(recent2)])</onclick>
+        <onclick>Skin.SetString(search3-$INFO[User.Name],$INFO[Window.Property(recent3)])</onclick>
+        <onclick>Skin.SetString(search4-$INFO[User.Name],$INFO[Window.Property(recent4)])</onclick>
+        <onclick>Select</onclick>
+        <itemlayout width="209" height="300">
+          <control type="group">
+            <left>8</left>
+            <top>8</top>
+            <width>194</width>
+            <height>240</height>
+            <control type="image">
+              <radius>14</radius>
+              <color>card</color>
+            </control>
+            <control type="icon">
+              <left>65</left>
+              <top>88</top>
+              <width>64</width>
+              <height>64</height>
+              <icon size="64">user</icon>
+              <color>dim</color>
+            </control>
+            <control type="image">
+              <radius>14</radius>
+              <texture>$INFO[ListItem.Art(thumb)]</texture>
+              <aspectratio>scale</aspectratio>
+              <fadetime>200</fadetime>
+            </control>
+            <include content="Sweep"><param name="width" value="194"/><param name="height" value="240"/><param name="light" value="300"/></include>
+            <control type="image">
+              <left>-7</left>
+              <top>-7</top>
+              <width>208</width>
+              <height>254</height>
+              <radius>20</radius>
+              <border size="4">focus</border>
+              <visible>ListItem.HasFocus</visible>
+            </control>
+          </control>
+          <control type="label">
+            <left>8</left>
+            <top>256</top>
+            <width>194</width>
+            <height>34</height>
+            <aligny>center</aligny>
+            <font>smallbold</font>
+            <scroll>true</scroll>
+            <label>$INFO[ListItem.Title]</label>
+          </control>
+        </itemlayout>
+      </control>
+    </control>
+
+    <!-- Nothing found. -->
+    <control type="textbox">
+      <left>630</left>
+      <top>224</top>
+      <width>1160</width>
+      <height>184</height>
+      <aligny>center</aligny>
+      <font>heading</font>
+      <textcolor>text</textcolor>
+      <maxlines>2</maxlines>
+      <label>$LOCALIZE[nothing] "$INFO[Page.Query]"</label>
+      <visible>!String.IsEmpty(Page.Query) + !Page.IsLoading + [[String.IsEmpty(Window.Property(only)) + Integer.IsEqual(Container(50).NumItems,0) + Integer.IsEqual(Container(53).NumItems,0)] | [String.IsEqual(Window.Property(only),movies) + Integer.IsEqual(Container(51).NumItems,0)] | [String.IsEqual(Window.Property(only),shows) + Integer.IsEqual(Container(52).NumItems,0)] | [String.IsEqual(Window.Property(only),people) + Integer.IsEqual(Container(53).NumItems,0)]]</visible>
+    </control>
+
+    <include content="TopMenu"><param name="first" value="901"/><param name="search" value="true"/><param name="searchfill" value="focus"/><param name="searchtext" value="onfocus"/><param name="content" value="SetFocus(100)"/><param name="back" value="Back"/></include>
+  </controls>
+</window>

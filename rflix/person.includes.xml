@@ -1,0 +1,10 @@
+<includes>
+  <!-- The page of an actor takes its colours from the title you're on, until there is one from the photo. -->
+  <variable name="PersonColours">
+    <value condition="Control.HasFocus(52) + !String.IsEmpty(Container(52).ListItem.Art(fanart))">$INFO[Container(52).ListItem.Art(fanart)]</value>
+    <value condition="Control.HasFocus(52) + !String.IsEmpty(Container(52).ListItem.Art(poster))">$INFO[Container(52).ListItem.Art(poster)]</value>
+    <value condition="!String.IsEmpty(Container(51).ListItem.Art(fanart))">$INFO[Container(51).ListItem.Art(fanart)]</value>
+    <value condition="!String.IsEmpty(Container(51).ListItem.Art(poster))">$INFO[Container(51).ListItem.Art(poster)]</value>
+    <value>$INFO[Page.Art(thumb)]</value>
+  </variable>
+</includes>

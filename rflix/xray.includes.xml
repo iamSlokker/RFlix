@@ -1,0 +1,371 @@
+<includes>
+  <!-- X-Ray (an add-on of its own): who is on screen. The player shows the cards when the video is paused. -->
+  <include name="XrayCard">
+    <definition>
+      <control type="group">
+        <visible>!ListItem.IsFavorite</visible>
+        <control type="image">
+          <left>8</left>
+          <top>8</top>
+          <width>168</width>
+          <height>168</height>
+          <radius>18</radius>
+          <color>card</color>
+          <texture>$INFO[ListItem.Art(thumb)]</texture>
+          <aspectratio>scale</aspectratio>
+          <fadetime>200</fadetime>
+        </control>
+        <control type="icon">
+          <left>60</left>
+          <top>60</top>
+          <width>64</width>
+          <height>64</height>
+          <icon size="64">user</icon>
+          <color>dim</color>
+          <visible>String.IsEmpty(ListItem.Art(thumb))</visible>
+        </control>
+        <!-- A true story: the real person, small in the corner. -->
+        <control type="group">
+          <visible>String.Contains(ListItem.Id,.@) + !String.IsEmpty(ListItem.Art(fanart))</visible>
+          <control type="image">
+            <left>100</left>
+            <top>100</top>
+            <width>84</width>
+            <height>84</height>
+            <radius>20</radius>
+            <color>playbox</color>
+          </control>
+          <control type="group">
+            <visible>true + !String.Contains(ListItem.Id,#f)</visible>
+            <control type="image">
+              <left>105</left>
+              <top>105</top>
+              <width>74</width>
+              <height>74</height>
+              <radius>16</radius>
+              <color>card</color>
+              <texture>$INFO[ListItem.Art(fanart)]</texture>
+              <aspectratio>scale</aspectratio>
+              <fadetime>200</fadetime>
+            </control>
+          </control>
+          <control type="group">
+            <visible>true + String.Contains(ListItem.Id,#f1)</visible>
+            <control type="image">
+              <left>105</left>
+              <top>120</top>
+              <width>74</width>
+              <height>59</height>
+              <radius>16</radius>
+              <color>card</color>
+              <texture>$INFO[ListItem.Art(fanart)]</texture>
+              <aspectratio>scale</aspectratio>
+              <fadetime>200</fadetime>
+            </control>
+            <control type="grouplist">
+              <left>105</left>
+              <top>105</top>
+              <width>74</width>
+              <height>58</height>
+              <orientation>vertical</orientation>
+              <control type="image">
+                <left>0</left>
+                <top>0</top>
+                <width>74</width>
+                <height>89</height>
+                <radius>16</radius>
+                <color>card</color>
+                <texture>$INFO[ListItem.Art(fanart)]</texture>
+                <aspectratio>scale</aspectratio>
+                <fadetime>200</fadetime>
+              </control>
+            </control>
+          </control>
+          <control type="group">
+            <visible>true + String.Contains(ListItem.Id,#f2)</visible>
+            <control type="image">
+              <left>105</left>
+              <top>129</top>
+              <width>74</width>
+              <height>50</height>
+              <radius>16</radius>
+              <color>card</color>
+              <texture>$INFO[ListItem.Art(fanart)]</texture>
+              <aspectratio>scale</aspectratio>
+              <fadetime>200</fadetime>
+            </control>
+            <control type="grouplist">
+              <left>105</left>
+              <top>105</top>
+              <width>74</width>
+              <height>58</height>
+              <orientation>vertical</orientation>
+              <control type="image">
+                <left>0</left>
+                <top>0</top>
+                <width>74</width>
+                <height>98</height>
+                <radius>16</radius>
+                <color>card</color>
+                <texture>$INFO[ListItem.Art(fanart)]</texture>
+                <aspectratio>scale</aspectratio>
+                <fadetime>200</fadetime>
+              </control>
+            </control>
+          </control>
+          <control type="group">
+            <visible>true + String.Contains(ListItem.Id,#f3)</visible>
+            <control type="image">
+              <left>105</left>
+              <top>142</top>
+              <width>74</width>
+              <height>37</height>
+              <radius>16</radius>
+              <color>card</color>
+              <texture>$INFO[ListItem.Art(fanart)]</texture>
+              <aspectratio>scale</aspectratio>
+              <fadetime>200</fadetime>
+            </control>
+            <control type="grouplist">
+              <left>105</left>
+              <top>105</top>
+              <width>74</width>
+              <height>58</height>
+              <orientation>vertical</orientation>
+              <control type="image">
+                <left>0</left>
+                <top>0</top>
+                <width>74</width>
+                <height>111</height>
+                <radius>16</radius>
+                <color>card</color>
+                <texture>$INFO[ListItem.Art(fanart)]</texture>
+                <aspectratio>scale</aspectratio>
+                <fadetime>200</fadetime>
+              </control>
+            </control>
+          </control>
+        </control>
+      </control>
+      <!-- The whole cast, or the real people of a true story: four of them. -->
+      <control type="group">
+        <visible>ListItem.IsFavorite</visible>
+        <control type="image">
+          <left>8</left>
+          <top>8</top>
+          <width>168</width>
+          <height>168</height>
+          <radius>18</radius>
+          <color>playpill</color>
+        </control>
+        <control type="icon">
+          <left>62</left>
+          <top>62</top>
+          <width>60</width>
+          <height>60</height>
+          <icon size="60">grid</icon>
+          <color>soft</color>
+          <visible>String.IsEmpty(ListItem.Art(fanart)) + !String.Contains(ListItem.Id,#real)</visible>
+        </control>
+        <control type="group">
+          <visible>!String.IsEmpty(ListItem.Art(fanart)) + !String.Contains(ListItem.Id,#real)</visible>
+          <control type="image">
+            <left>8</left>
+            <top>8</top>
+            <width>80</width>
+            <height>80</height>
+            <radius>12</radius>
+            <color>card</color>
+            <texture>$INFO[ListItem.Art(fanart)]</texture>
+            <aspectratio>scale</aspectratio>
+            <fadetime>200</fadetime>
+          </control>
+          <control type="image">
+            <left>96</left>
+            <top>8</top>
+            <width>80</width>
+            <height>80</height>
+            <radius>12</radius>
+            <color>card</color>
+            <texture>$INFO[ListItem.Art(clearlogo)]</texture>
+            <aspectratio>scale</aspectratio>
+            <fadetime>200</fadetime>
+          </control>
+          <control type="image">
+            <left>8</left>
+            <top>96</top>
+            <width>80</width>
+            <height>80</height>
+            <radius>12</radius>
+            <color>card</color>
+            <texture>$INFO[Addon.Info(xray.third0)]</texture>
+            <aspectratio>scale</aspectratio>
+            <fadetime>200</fadetime>
+          </control>
+          <control type="image">
+            <left>96</left>
+            <top>96</top>
+            <width>80</width>
+            <height>80</height>
+            <radius>12</radius>
+            <color>card</color>
+            <texture>$INFO[Addon.Info(xray.fourth0)]</texture>
+            <aspectratio>scale</aspectratio>
+            <fadetime>200</fadetime>
+          </control>
+        </control>
+        <control type="group">
+          <visible>String.Contains(ListItem.Id,#real)</visible>
+          <control type="image">
+            <left>8</left>
+            <top>8</top>
+            <width>80</width>
+            <height>80</height>
+            <radius>12</radius>
+            <color>card</color>
+            <texture>$INFO[Addon.Info(xray.face1)]</texture>
+            <aspectratio>scale</aspectratio>
+            <fadetime>200</fadetime>
+          </control>
+          <control type="image">
+            <left>96</left>
+            <top>8</top>
+            <width>80</width>
+            <height>80</height>
+            <radius>12</radius>
+            <color>card</color>
+            <texture>$INFO[Addon.Info(xray.face2)]</texture>
+            <aspectratio>scale</aspectratio>
+            <fadetime>200</fadetime>
+          </control>
+          <control type="image">
+            <left>8</left>
+            <top>96</top>
+            <width>80</width>
+            <height>80</height>
+            <radius>12</radius>
+            <color>card</color>
+            <texture>$INFO[Addon.Info(xray.face3)]</texture>
+            <aspectratio>scale</aspectratio>
+            <fadetime>200</fadetime>
+          </control>
+          <control type="image">
+            <left>96</left>
+            <top>96</top>
+            <width>80</width>
+            <height>80</height>
+            <radius>12</radius>
+            <color>card</color>
+            <texture>$INFO[Addon.Info(xray.face4)]</texture>
+            <aspectratio>scale</aspectratio>
+            <fadetime>200</fadetime>
+          </control>
+        </control>
+      </control>
+      <control type="image">
+        <left>1</left>
+        <top>1</top>
+        <width>182</width>
+        <height>182</height>
+        <radius>24</radius>
+        <border size="4">focus</border>
+        <visible>ListItem.HasFocus</visible>
+      </control>
+      <control type="grouplist">
+        <left>8</left>
+        <top>188</top>
+        <width>168</width>
+        <height>120</height>
+        <orientation>vertical</orientation>
+        <itemgap>2</itemgap>
+        <control type="textbox">
+          <width>168</width>
+          <maxlines>2</maxlines>
+          <font>smallbold</font>
+          <linespacing>-3</linespacing>
+          <textcolor>text</textcolor>
+          <label>$INFO[ListItem.Title]</label>
+        </control>
+        <control type="textbox">
+          <width>168</width>
+          <maxlines>2</maxlines>
+          <font>tiny</font>
+          <linespacing>-2</linespacing>
+          <textcolor>grey</textcolor>
+          <label>$INFO[ListItem.Label2]</label>
+        </control>
+      </control>
+    </definition>
+  </include>
+  <include name="XrayInGrid">
+    <definition>
+      <control type="image">
+        <left>8</left>
+        <top>8</top>
+        <width>180</width>
+        <height>240</height>
+        <radius>14</radius>
+        <color>card</color>
+        <texture>$INFO[ListItem.Art(thumb)]</texture>
+        <aspectratio>scale</aspectratio>
+        <fadetime>200</fadetime>
+      </control>
+      <control type="icon">
+        <left>66</left>
+        <top>96</top>
+        <width>64</width>
+        <height>64</height>
+        <icon size="64">user</icon>
+        <color>dim</color>
+        <visible>String.IsEmpty(ListItem.Art(thumb))</visible>
+      </control>
+      <control type="image">
+        <left>1</left>
+        <top>1</top>
+        <width>194</width>
+        <height>254</height>
+        <radius>20</radius>
+        <border size="4">focus</border>
+        <visible>ListItem.HasFocus</visible>
+      </control>
+      <control type="grouplist">
+        <left>8</left>
+        <top>260</top>
+        <width>180</width>
+        <height>120</height>
+        <orientation>vertical</orientation>
+        <itemgap>2</itemgap>
+        <control type="textbox">
+          <width>180</width>
+          <maxlines>2</maxlines>
+          <font>smallbold</font>
+          <linespacing>-3</linespacing>
+          <textcolor>text</textcolor>
+          <label>$INFO[ListItem.Title]</label>
+        </control>
+        <control type="textbox">
+          <width>180</width>
+          <maxlines>2</maxlines>
+          <font>tiny</font>
+          <linespacing>-2</linespacing>
+          <textcolor>grey</textcolor>
+          <label>$INFO[ListItem.Label2]</label>
+        </control>
+      </control>
+    </definition>
+  </include>
+
+  <!-- The part, then born when and where. -->
+  <variable name="XrayAbout">
+    <value condition="!String.IsEmpty(Addon.Info(xray.role)) + !String.IsEmpty(Addon.Info(xray.life))">$INFO[Addon.Info(xray.role)] · $INFO[Addon.Info(xray.life)]</value>
+    <value condition="!String.IsEmpty(Addon.Info(xray.role))">$INFO[Addon.Info(xray.role)]</value>
+    <value>$INFO[Addon.Info(xray.life)]</value>
+  </variable>
+  <variable name="XrayColours">
+    <value condition="Control.HasFocus(52) + !String.IsEmpty(Container(52).ListItem.Art(fanart))">$INFO[Container(52).ListItem.Art(fanart)]</value>
+    <value condition="Control.HasFocus(52) + !String.IsEmpty(Container(52).ListItem.Art(poster))">$INFO[Container(52).ListItem.Art(poster)]</value>
+    <value condition="!String.IsEmpty(Container(51).ListItem.Art(fanart))">$INFO[Container(51).ListItem.Art(fanart)]</value>
+    <value condition="!String.IsEmpty(Container(51).ListItem.Art(poster))">$INFO[Container(51).ListItem.Art(poster)]</value>
+    <value>$INFO[Addon.Info(xray.photo)]</value>
+  </variable>
+</includes>
