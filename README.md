@@ -32,8 +32,4 @@ RFlix goes by their names. Within each row, the order on your server counts.
 
 Home has room for 33 libraries. All of them are in the Library tab.
 
-## Good to know
-
-If you have two unfinished episodes of the same series, Continue Watching shows the one you watched last. The older one stays on your server.
-
 RFlix is a fan project. It isn't made by, or connected to, Netflix or any other service you see in it. Their names and logos belong to them.
