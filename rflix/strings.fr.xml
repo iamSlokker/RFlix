@@ -32,6 +32,17 @@
   <string id="seltitle">Sélecteur</string>
   <string id="selhow">Appuyez sur OK pour l’essayer ici.</string>
   <string id="selaction">Action</string>
+  <string id="herotitle">À la une</string>
+  <string id="heroclassic">Classique</string>
+  <string id="heroclassicnote">Une grande image, le résumé et un point pour chaque film.</string>
+  <string id="heroposters">Affiches</string>
+  <string id="heropostersnote">Les films suivants apparaissent dans l’image en petites affiches.</string>
+  <string id="herofull">Plein écran</string>
+  <string id="herofullnote">L’image remplit tout l’écran.</string>
+  <string id="heroslide">Glisser</string>
+  <string id="heroslidenote">La rangée glisse, le film affiché est en tête.</string>
+  <string id="herowave">Vague</string>
+  <string id="herowavenote">Les affiches restent, et celle choisie grandit.</string>
   <string id="catalogs">Catalogues</string>
   <string id="catcardsnote">Tendances, services de streaming et genres ont chacun leur propre style.</string>
   <string id="catclean">Épuré</string>

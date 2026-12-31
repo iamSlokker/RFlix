@@ -650,13 +650,7 @@
         <onup>SetFocus(700)</onup>
         <itemlayout width="220" height="316">
           <include content="HomePoster"><param name="near" value="false"/><param name="tint" value="$VAR[GenreTint]"/></include>
-          <control type="group">
-            <left>8</left>
-            <top>8</top>
-            <width>200</width>
-            <height>300</height>
-            <include content="Sweep"><param name="width" value="200"/><param name="height" value="300"/></include>
-          </control>
+          <include content="Sweep"><param name="width" value="200"/><param name="height" value="300"/><param name="left" value="8"/><param name="top" value="8"/></include>
           <control type="image">
             <left>1</left>
             <top>1</top>

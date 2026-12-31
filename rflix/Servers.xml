@@ -1,7 +1,8 @@
 <window name="servers">
   <defaultcontrol>50</defaultcontrol>
   <onload condition="Page.IsEmpty + !Skin.HasSetting(look)">SetFocus(70)</onload>
-  <onload condition="Skin.HasSetting(look)">SetFocus(81)</onload>
+  <onload condition="Skin.HasSetting(look) + String.IsEqual(Skin.String(hero),wave) + Integer.IsEqual(Container(87).CurrentItem,1)">Control.Move(87,1)</onload>
+  <onload condition="Skin.HasSetting(look)">SetFocus(84)</onload>
 
   <!-- The colours of the big card on Home. -->
   <background>
@@ -452,18 +453,18 @@
 
     <control type="group">
       <visible>!Skin.HasSetting(look)</visible>
-      <include content="TopMenu"><param name="look" value="SetFocus(81)"/><param name="first" value="905"/><param name="servers" value="true"/><param name="serversfill" value="focus"/><param name="serverstext" value="onfocus"/><param name="content" value="SetFocus(200)"/><param name="back" value="ActivateWindow(home)"/></include>
+      <include content="TopMenu"><param name="look" value="SetFocus(84)"/><param name="first" value="905"/><param name="servers" value="true"/><param name="serversfill" value="focus"/><param name="serverstext" value="onfocus"/><param name="content" value="SetFocus(200)"/><param name="back" value="ActivateWindow(home)"/></include>
     </control>
 
     <!-- The choices: the list on the left, on the right a row to try the selector, or what the catalogs look like. -->
     <control type="group" id="80">
       <visible>Skin.HasSetting(look)</visible>
       <animation type="Visible" effect="fade" start="0" end="100" time="200"/>
-      <control type="label"><left>90</left><top>64</top><width>1500</width><height>76</height><aligny>center</aligny><font>title</font><label>RFlix</label></control>
-      <control type="label"><left>90</left><top>176</top><width>420</width><height>42</height><aligny>center</aligny><font>heading</font><label>$LOCALIZE[seltitle]</label></control>
+      <control type="label"><left>90</left><top>30</top><width>1500</width><height>72</height><aligny>center</aligny><font>title</font><label>RFlix</label></control>
+      <control type="label"><left>90</left><top>330</top><width>420</width><height>42</height><aligny>center</aligny><font>heading</font><label>$LOCALIZE[seltitle]</label></control>
       <control type="list" id="81">
-        <left>84</left><top>228</top><width>416</width><height>540</height>
-        <orientation>vertical</orientation><itemgap>6</itemgap>
+        <left>84</left><top>374</top><width>416</width><height>486</height>
+        <orientation>vertical</orientation>
         <content>
           <item id="light"><label>$LOCALIZE[sellight]</label><label2>$LOCALIZE[sellightnote]</label2><checked>String.IsEmpty(Skin.String(selector))</checked><onclick>Skin.Reset(selector)</onclick><onclick>Skin.Reset(selectorbare)</onclick><onclick>Skin.Reset(selectormark)</onclick><onclick>SetFocus(82)</onclick></item>
           <item id="frame"><label>$LOCALIZE[selframe]</label><label2>$LOCALIZE[selframenote]</label2><checked>String.IsEqual(Skin.String(selector),frame)</checked><onclick>Skin.SetString(selector,frame)</onclick><onclick>Skin.Reset(selectorbare)</onclick><onclick>Skin.Reset(selectormark)</onclick><onclick>SetFocus(82)</onclick></item>
@@ -475,14 +476,28 @@
           <item id="spot"><label>$LOCALIZE[selspot]</label><label2>$LOCALIZE[selspotnote]</label2><checked>String.IsEqual(Skin.String(selector),spot)</checked><onclick>Skin.SetString(selector,spot)</onclick><onclick>Skin.SetBool(selectorbare)</onclick><onclick>Skin.Reset(selectormark)</onclick><onclick>SetFocus(82)</onclick></item>
           <item id="glow"><label>$LOCALIZE[selglow]</label><label2>$LOCALIZE[selglownote]</label2><checked>String.IsEqual(Skin.String(selector),glow)</checked><onclick>Skin.SetString(selector,glow)</onclick><onclick>Skin.Reset(selectorbare)</onclick><onclick>Skin.SetBool(selectormark)</onclick><onclick>SetFocus(82)</onclick></item>
         </content>
-        <onright>SetFocus(82)</onright><onleft>noop</onleft><onup>noop</onup><ondown>SetFocus(83)</ondown>
+        <onright>SetFocus(82)</onright><onleft>noop</onleft><onup>SetFocus(84)</onup><ondown>SetFocus(83)</ondown>
         <onback>Back</onback><onback>Skin.Reset(look)</onback>
         <itemlayout width="416" height="54"><include content="LibraryChoice"/></itemlayout>
       </control>
-      <control type="label"><left>90</left><top>814</top><width>420</width><height>42</height><aligny>center</aligny><font>heading</font><label>$LOCALIZE[catalogs]</label></control>
+      <control type="label"><left>90</left><top>108</top><width>420</width><height>42</height><aligny>center</aligny><font>heading</font><label>$LOCALIZE[herotitle]</label></control>
+      <control type="list" id="84">
+        <left>84</left><top>152</top><width>416</width><height>162</height>
+        <orientation>vertical</orientation>
+        <content>
+          <item id="classic"><label>$LOCALIZE[heroclassic]</label><label2>$LOCALIZE[heroclassicnote]</label2><checked>String.IsEmpty(Skin.String(hero))</checked><onclick>Skin.Reset(hero)</onclick></item>
+          <item id="posters"><label>$LOCALIZE[heroposters]</label><label2>$LOCALIZE[heropostersnote]</label2><checked>[String.IsEqual(Skin.String(hero),slide) | String.IsEqual(Skin.String(hero),wave)]</checked><onclick condition="![String.IsEqual(Skin.String(hero),slide) | String.IsEqual(Skin.String(hero),wave)] + Integer.IsEqual(Container(87).CurrentItem,1)">Skin.SetString(hero,slide)</onclick><onclick condition="![String.IsEqual(Skin.String(hero),slide) | String.IsEqual(Skin.String(hero),wave)]">Skin.SetString(hero,wave)</onclick><onclick>SetFocus(87)</onclick></item>
+          <item id="full"><label>$LOCALIZE[herofull]</label><label2>$LOCALIZE[herofullnote]</label2><checked>String.IsEqual(Skin.String(hero),full)</checked><onclick>Skin.SetString(hero,full)</onclick></item>
+        </content>
+        <onright condition="!Integer.IsEqual(Container(84).CurrentItem,2)">noop</onright><onright condition="Integer.IsEqual(Container(84).CurrentItem,2)">SetFocus(87)</onright>
+        <onleft>noop</onleft><onup>noop</onup><ondown>SetFocus(81)</ondown>
+        <onback>Back</onback><onback>Skin.Reset(look)</onback>
+        <itemlayout width="416" height="54"><include content="LibraryChoice"/></itemlayout>
+      </control>
+      <control type="label"><left>90</left><top>876</top><width>420</width><height>42</height><aligny>center</aligny><font>heading</font><label>$LOCALIZE[catalogs]</label></control>
       <control type="list" id="83">
-        <left>84</left><top>866</top><width>416</width><height>120</height>
-        <orientation>vertical</orientation><itemgap>6</itemgap>
+        <left>84</left><top>920</top><width>416</width><height>108</height>
+        <orientation>vertical</orientation>
         <content>
           <item id="cards"><label>RFlix</label><label2>$LOCALIZE[catcardsnote]</label2><checked>!Skin.HasSetting(clean)</checked><onclick>Skin.Reset(clean)</onclick></item>
           <item id="clean"><label>$LOCALIZE[catclean]</label><label2>$LOCALIZE[catcleannote]</label2><checked>Skin.HasSetting(clean)</checked><onclick>Skin.SetBool(clean)</onclick></item>
@@ -492,9 +507,9 @@
         <itemlayout width="416" height="54"><include content="LibraryChoice"/></itemlayout>
       </control>
       <control type="list" id="82">
-        <left>600</left><top>220</top><width>1120</width><height>316</height>
+        <left>600</left><top>144</top><width>1120</width><height>316</height>
         <content>home.hero</content>
-        <visible>![Control.HasFocus(83) + Integer.IsEqual(Container(83).CurrentItem,1)]</visible>
+        <visible>![Control.HasFocus(83) + Integer.IsEqual(Container(83).CurrentItem,1)] + ![Control.HasFocus(84) | Control.HasFocus(85) | Control.HasFocus(86) | Control.HasFocus(87)]</visible>
         <focusposition>12</focusposition><padding start="12" end="1100"/><scrolltime>280</scrolltime>
         <onleft>SetFocus(81)</onleft><onright>noop</onright><onup>noop</onup><ondown>noop</ondown><onclick>noop</onclick>
         <onback>SetFocus(81)</onback>
@@ -508,7 +523,7 @@
         </itemlayout>
       </control>
       <control type="group">
-        <left>620</left><top>228</top><width>1080</width><height>300</height>
+        <left>620</left><top>152</top><width>1080</width><height>300</height>
         <!-- Nearly gone instead of hidden (1 percent): so its pictures are there when you come to it. -->
         <animation type="Conditional" condition="![Control.HasFocus(83) + Integer.IsEqual(Container(83).CurrentItem,1)]" effect="fade" start="100" end="1" time="1"/>
         <control type="image"><left>0</left><width>200</width><height>84</height><radius>12</radius><texture>service-netflix.png</texture><aspectratio>scale</aspectratio></control>
@@ -520,8 +535,62 @@
         <control type="image"><top>100</top><width>1080</width><height>200</height><radius>16</radius><texture>stage-action.png</texture><aspectratio>scale</aspectratio></control>
         <control type="label"><left>34</left><top>170</top><width>300</width><height>60</height><aligny>center</aligny><font>headline</font><label>$LOCALIZE[selaction]</label></control>
       </control>
-      <control type="label"><left>620</left><top>566</top><width>1200</width><height>44</height><aligny>center</aligny><font>heading</font><label>$VAR[ChoiceName]</label></control>
-      <control type="textbox"><left>620</left><top>614</top><width>1100</width><maxlines>3</maxlines><font>body</font><textcolor>grey</textcolor><label>$VAR[ChoiceNote]</label></control>
+      <!-- The home page as it will be, everything in its real place and size, the whole thing made smaller. (User: the first preview "makes it look like
+           the posters will fill up the hero".) -->
+      <control type="group">
+        <left>620</left><top>152</top><width>1920</width><height>1080</height>
+        <animation type="Conditional" condition="true" effect="zoom" start="56.25" end="56.25" center="620,152" time="0"/>
+        <animation type="Conditional" condition="![Control.HasFocus(84) | Control.HasFocus(85) | Control.HasFocus(86) | Control.HasFocus(87)]" effect="fade" start="100" end="1" time="1"/>
+        <control type="image"><color>previewground</color></control>
+        <control type="image"><texture>$INFO[Container(85).ListItem.Art(fanart)]</texture><aspectratio>scale</aspectratio><fadetime>450</fadetime><visible>Integer.IsEqual(Container(84).CurrentItem,3)</visible></control>
+        <control type="image"><texture>shade-full.png</texture><visible>Integer.IsEqual(Container(84).CurrentItem,3)</visible></control>
+        <control type="image"><left>90</left><top>124</top><width>1740</width><height>708</height><radius>22</radius><color>card</color><texture>$VAR[PreviewArt]</texture><aspectratio>scale</aspectratio><fadetime>450</fadetime><visible>!Integer.IsEqual(Container(84).CurrentItem,3)</visible></control>
+        <control type="image"><left>90</left><top>124</top><width>1740</width><height>708</height><radius>22</radius><texture>$VAR[PreviewShade]</texture><visible>!Integer.IsEqual(Container(84).CurrentItem,3)</visible></control>
+        <control type="image"><left>622</left><top>36</top><width>129</width><height>56</height><radius>28</radius><color>focus</color></control>
+        <control type="label"><left>622</left><top>36</top><width>129</width><height>56</height><align>center</align><aligny>center</aligny><font>bodybold</font><textcolor>onfocus</textcolor><label>$LOCALIZE[Home]</label></control>
+        <control type="label"><left>783</left><top>36</top><width>520</width><height>56</height><aligny>center</aligny><font>bodybold</font><textcolor>menutext</textcolor><label>$LOCALIZE[Library]      $LOCALIZE[mylist]      $LOCALIZE[Servers]</label></control>
+        <control type="grouplist">
+          <left>142</left><top>154</top><width>1000</width><height>534</height><orientation>vertical</orientation><aligny>bottom</aligny><itemgap>16</itemgap>
+          <animation type="Conditional" condition="Integer.IsEqual(Container(84).CurrentItem,3)" effect="slide" start="0,0" end="-52,0" time="0"/>
+          <control type="image"><width>520</width><height>190</height><texture>$VAR[PreviewLogo]</texture><aspectratio>keep</aspectratio><align>left</align><aligny>bottom</aligny><fadetime>350</fadetime></control>
+          <control type="label"><width>900</width><height>40</height><aligny>center</aligny><font>info</font><textcolor>grey</textcolor><label>$VAR[PreviewFacts]</label></control>
+          <control type="textbox"><width>800</width><maxlines>3</maxlines><label>$INFO[Container(85).ListItem.Plot]</label><visible>!Integer.IsEqual(Container(84).CurrentItem,2)</visible></control>
+        </control>
+        <control type="group">
+          <left>142</left><top>716</top><width>500</width><height>64</height>
+          <animation type="Conditional" condition="Integer.IsEqual(Container(84).CurrentItem,3)" effect="slide" start="0,0" end="-52,0" time="0"/>
+          <control type="image"><width>162</width><radius>12</radius><color>focus</color></control>
+          <control type="label"><width>162</width><height>64</height><align>center</align><aligny>center</aligny><font>button</font><textcolor>onfocus</textcolor><label>$LOCALIZE[Play]</label></control>
+          <control type="image"><left>184</left><width>310</width><radius>12</radius><color>fill</color></control>
+          <control type="label"><left>184</left><width>310</width><height>64</height><align>center</align><aligny>center</aligny><font>button</font><textcolor>text</textcolor><label>$LOCALIZE[moreinfo]</label></control>
+        </control>
+        <include content="HeroSlide"><param name="id" value="85"/><param name="left" value="782"/><param name="top" value="566"/><param name="on" value="Integer.IsEqual(Container(84).CurrentItem,2) + Integer.IsEqual(Container(87).CurrentItem,1)"/><onup>noop</onup><ondown>SetFocus(87)</ondown><onclick>noop</onclick><onback>SetFocus(87)</onback></include>
+        <include content="HeroWave"><param name="id" value="86"/><param name="left" value="764"/><param name="top" value="552"/><param name="on" value="Integer.IsEqual(Container(84).CurrentItem,2) + Integer.IsEqual(Container(87).CurrentItem,2)"/><onleft>SetFocus(84)</onleft><onright>noop</onright><onup>noop</onup><ondown>SetFocus(87)</ondown><onclick>noop</onclick><onback>SetFocus(87)</onback></include>
+        <control type="label"><left>1500</left><top>764</top><width>286</width><height>40</height><align>right</align><aligny>center</aligny><font>bodybold</font><textcolor>text</textcolor><label>━ • • • • • • •</label><visible>!Integer.IsEqual(Container(84).CurrentItem,2)</visible></control>
+        <control type="label"><left>90</left><top>854</top><width>900</width><height>42</height><aligny>center</aligny><font>heading</font><label>$LOCALIZE[Next Up]</label></control>
+        <!-- The lower edge of the screen cuts them off. -->
+        <control type="grouplist">
+        <left>90</left><top>914</top><width>1760</width><height>166</height><orientation>vertical</orientation>
+        <control type="list" id="88">
+          <width>1760</width><height>300</height><enable>false</enable><content>home.nextup</content>
+          <itemlayout width="220" height="300"><control type="image"><width>200</width><height>300</height><radius>14</radius><color>card</color><texture>$INFO[ListItem.Art(poster)]</texture><aspectratio>scale</aspectratio></control></itemlayout>
+        </control>
+        </control>
+      </control>
+      <!-- How the posters move. -->
+      <control type="list" id="87">
+        <left>614</left><top>884</top><width>520</width><height>54</height>
+        <visible>[Control.HasFocus(84) | Control.HasFocus(85) | Control.HasFocus(86) | Control.HasFocus(87)] + Integer.IsEqual(Container(84).CurrentItem,2)</visible>
+        <content>
+          <item id="slide"><label>$LOCALIZE[heroslide]</label><label2>$LOCALIZE[heroslidenote]</label2><checked>String.IsEqual(Skin.String(hero),slide)</checked><onclick>Skin.SetString(hero,slide)</onclick><onclick>SetFocus(85)</onclick></item>
+          <item id="wave"><label>$LOCALIZE[herowave]</label><label2>$LOCALIZE[herowavenote]</label2><checked>String.IsEqual(Skin.String(hero),wave)</checked><onclick>Skin.SetString(hero,wave)</onclick><onclick>SetFocus(86)</onclick></item>
+        </content>
+        <onleft>SetFocus(84)</onleft><onright>noop</onright><ondown>noop</ondown><onback>SetFocus(84)</onback>
+        <onup condition="Integer.IsEqual(Container(84).CurrentItem,2) + Integer.IsEqual(Container(87).CurrentItem,1)">SetFocus(85)</onup><onup condition="Integer.IsEqual(Container(84).CurrentItem,2) + Integer.IsEqual(Container(87).CurrentItem,2)">SetFocus(86)</onup>
+        <itemlayout width="250" height="54"><include content="LibraryChoice"/></itemlayout>
+      </control>
+      <control type="label"><left>620</left><top>490</top><width>1200</width><height>44</height><animation type="Conditional" condition="[Control.HasFocus(84) | Control.HasFocus(85) | Control.HasFocus(86) | Control.HasFocus(87)]" effect="slide" start="0,0" end="0,294" time="1"/><aligny>center</aligny><font>heading</font><label>$VAR[ChoiceName]</label></control>
+      <control type="textbox"><left>620</left><top>538</top><width>1100</width><animation type="Conditional" condition="[Control.HasFocus(84) | Control.HasFocus(85) | Control.HasFocus(86) | Control.HasFocus(87)]" effect="slide" start="0,0" end="0,294" time="1"/><maxlines>3</maxlines><font>body</font><textcolor>grey</textcolor><label>$VAR[ChoiceNote]</label></control>
     </control>
 
   </controls>

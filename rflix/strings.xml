@@ -32,6 +32,17 @@
   <string id="seltitle">Selector</string>
   <string id="selhow">Press OK to try it here.</string>
   <string id="selaction">Action</string>
+  <string id="herotitle">Hero</string>
+  <string id="heroclassic">Classic</string>
+  <string id="heroclassicnote">One big picture, what the film is about, and a dot for each film.</string>
+  <string id="heroposters">Posters</string>
+  <string id="heropostersnote">The next films stand in the picture as small posters.</string>
+  <string id="herofull">Full</string>
+  <string id="herofullnote">The picture fills the whole screen.</string>
+  <string id="heroslide">Slide</string>
+  <string id="heroslidenote">The row slides along, the film you see comes first.</string>
+  <string id="herowave">Wave</string>
+  <string id="herowavenote">The posters stay, and the one you’re on swells up.</string>
   <string id="catalogs">Catalogs</string>
   <string id="catcardsnote">Trending, streaming services and genres each have their own look.</string>
   <string id="catclean">Clean</string>

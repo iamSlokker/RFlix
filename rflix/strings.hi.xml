@@ -32,6 +32,17 @@
   <string id="seltitle">सेलेक्टर</string>
   <string id="selhow">यहाँ आज़माने के लिए OK दबाएँ।</string>
   <string id="selaction">एक्शन</string>
+  <string id="herotitle">हीरो</string>
+  <string id="heroclassic">क्लासिक</string>
+  <string id="heroclassicnote">एक बड़ी तस्वीर, फ़िल्म का विवरण और हर फ़िल्म का एक बिंदु।</string>
+  <string id="heroposters">पोस्टर</string>
+  <string id="heropostersnote">अगली फ़िल्में तस्वीर में छोटे पोस्टर बनकर दिखती हैं।</string>
+  <string id="herofull">पूरा</string>
+  <string id="herofullnote">तस्वीर पूरी स्क्रीन भर देती है।</string>
+  <string id="heroslide">स्लाइड</string>
+  <string id="heroslidenote">पंक्ति खिसकती है, दिख रही फ़िल्म सबसे आगे।</string>
+  <string id="herowave">लहर</string>
+  <string id="herowavenote">पोस्टर अपनी जगह रहते हैं, चुना हुआ बड़ा होता है।</string>
   <string id="catalogs">कैटलॉग</string>
   <string id="catcardsnote">ट्रेंडिंग, स्ट्रीमिंग सेवाएँ और शैलियाँ, हर एक का अपना रूप।</string>
   <string id="catclean">सादा</string>

@@ -32,6 +32,17 @@
   <string id="seltitle">Selector</string>
   <string id="selhow">Pulsa OK para probarlo aquí.</string>
   <string id="selaction">Acción</string>
+  <string id="herotitle">Destacado</string>
+  <string id="heroclassic">Clásico</string>
+  <string id="heroclassicnote">Una gran imagen, de qué trata y un punto por cada película.</string>
+  <string id="heroposters">Pósteres</string>
+  <string id="heropostersnote">Las siguientes películas aparecen en la imagen como pequeños pósteres.</string>
+  <string id="herofull">Completo</string>
+  <string id="herofullnote">La imagen llena toda la pantalla.</string>
+  <string id="heroslide">Deslizar</string>
+  <string id="heroslidenote">La fila se desliza, la película que ves va primero.</string>
+  <string id="herowave">Ola</string>
+  <string id="herowavenote">Los pósteres se quedan y el elegido crece.</string>
   <string id="catalogs">Catálogos</string>
   <string id="catcardsnote">Tendencias, plataformas y géneros tienen cada uno su propio aspecto.</string>
   <string id="catclean">Limpio</string>

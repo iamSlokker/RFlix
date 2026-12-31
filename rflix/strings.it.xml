@@ -32,6 +32,17 @@
   <string id="seltitle">Selettore</string>
   <string id="selhow">Premi OK per provarlo qui.</string>
   <string id="selaction">Azione</string>
+  <string id="herotitle">In evidenza</string>
+  <string id="heroclassic">Classico</string>
+  <string id="heroclassicnote">Una grande immagine, la trama e un punto per ogni film.</string>
+  <string id="heroposters">Locandine</string>
+  <string id="heropostersnote">I prossimi film compaiono nell’immagine come piccole locandine.</string>
+  <string id="herofull">Intero</string>
+  <string id="herofullnote">L’immagine riempie tutto lo schermo.</string>
+  <string id="heroslide">Scorri</string>
+  <string id="heroslidenote">La fila scorre, il film mostrato è il primo.</string>
+  <string id="herowave">Onda</string>
+  <string id="herowavenote">Le locandine restano, e quella scelta cresce.</string>
   <string id="catalogs">Cataloghi</string>
   <string id="catcardsnote">Tendenze, servizi di streaming e generi hanno ciascuno il proprio aspetto.</string>
   <string id="catclean">Pulito</string>

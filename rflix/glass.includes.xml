@@ -9,9 +9,13 @@
     <param name="light" default="340"/>
     <param name="time" default="520"/>
     <param name="texture" default="sheen.png"/>
+    <param name="left" default="0"/>
+    <param name="top" default="0"/>
     <definition>
       <!-- A list only cuts off what sticks out if it holds more than fits: hence the strip at the end. -->
       <control type="grouplist">
+        <left>$PARAM[left]</left>
+        <top>$PARAM[top]</top>
         <width>$PARAM[width]</width>
         <height>$PARAM[height]</height>
         <orientation>horizontal</orientation>

@@ -32,6 +32,17 @@
   <string id="seltitle">Seletor</string>
   <string id="selhow">Aperte OK para experimentar aqui.</string>
   <string id="selaction">Ação</string>
+  <string id="herotitle">Destaque</string>
+  <string id="heroclassic">Clássico</string>
+  <string id="heroclassicnote">Uma imagem grande, a sinopse e um ponto para cada filme.</string>
+  <string id="heroposters">Pôsteres</string>
+  <string id="heropostersnote">Os próximos filmes aparecem na imagem como pequenos pôsteres.</string>
+  <string id="herofull">Tela cheia</string>
+  <string id="herofullnote">A imagem ocupa a tela inteira.</string>
+  <string id="heroslide">Deslizar</string>
+  <string id="heroslidenote">A fileira desliza, o filme mostrado vem primeiro.</string>
+  <string id="herowave">Onda</string>
+  <string id="herowavenote">Os pôsteres ficam, e o escolhido cresce.</string>
   <string id="catalogs">Catálogos</string>
   <string id="catcardsnote">Tendências, serviços de streaming e gêneros têm cada um o seu próprio visual.</string>
   <string id="catclean">Limpo</string>

@@ -1,0 +1,46 @@
+<includes>
+  <!-- The next films as small posters in the big card. id: the list, on: when it is seen. -->
+  <include name="HeroSlide">
+    <param name="id"/><param name="left"/><param name="top"/><param name="on"/>
+    <definition>
+      <control type="fixedlist" id="$PARAM[id]">
+        <left>$PARAM[left]</left><top>$PARAM[top]</top><width>1008</width><height>216</height>
+        <content>home.hero</content>
+        <visible>$PARAM[on]</visible>
+        <focusposition>0</focusposition>
+        <scrolltime>320</scrolltime>
+        <nested/>
+        <itemlayout width="144" height="216">
+          <control type="group">
+            <left>12</left><top>34</top><width>120</width><height>180</height>
+            <animation type="Conditional" condition="[ListItem.IsSelected | ListItem.HasFocus]" effect="zoom" start="100" end="117" center="72,214" time="320" tween="sine" easing="inout"/>
+            <control type="image"><radius>12</radius><color>card</color><texture>$INFO[ListItem.Art(poster)]</texture><aspectratio>scale</aspectratio></control>
+            <control type="image"><radius>12</radius><color>posterrest</color><animation type="Conditional" condition="[ListItem.IsSelected | ListItem.HasFocus]" effect="fade" start="100" end="0" time="260"/></control>
+          </control>
+        </itemlayout>
+      </control>
+    </definition>
+  </include>
+  <include name="HeroWave">
+    <param name="id"/><param name="left"/><param name="top"/><param name="on"/>
+    <definition>
+      <control type="list" id="$PARAM[id]">
+        <left>$PARAM[left]</left><top>$PARAM[top]</top><width>1022</width><height>230</height>
+        <content>home.hero</content>
+        <visible>$PARAM[on]</visible>
+        <padding start="47" end="47"/>
+        <scrolltime>320</scrolltime>
+        <nested/>
+        <itemlayout width="116" height="230">
+          <control type="group">
+            <left>8</left><top>78</top><width>100</width><height>150</height>
+            <animation type="Conditional" condition="[ListItem.IsSelected | ListItem.HasFocus]" effect="zoom" start="100" end="150" center="58,228" time="300" tween="sine" easing="inout"/><animation type="Conditional" condition="[[Integer.IsEqual(ListItem.CurrentItem,1) + [Integer.IsEqual(Container($PARAM[id]).CurrentItem,0) | Integer.IsEqual(Container($PARAM[id]).CurrentItem,2)]] | [Integer.IsEqual(ListItem.CurrentItem,2) + [Integer.IsEqual(Container($PARAM[id]).CurrentItem,1) | Integer.IsEqual(Container($PARAM[id]).CurrentItem,3)]] | [Integer.IsEqual(ListItem.CurrentItem,3) + [Integer.IsEqual(Container($PARAM[id]).CurrentItem,2) | Integer.IsEqual(Container($PARAM[id]).CurrentItem,4)]] | [Integer.IsEqual(ListItem.CurrentItem,4) + [Integer.IsEqual(Container($PARAM[id]).CurrentItem,3) | Integer.IsEqual(Container($PARAM[id]).CurrentItem,5)]] | [Integer.IsEqual(ListItem.CurrentItem,5) + [Integer.IsEqual(Container($PARAM[id]).CurrentItem,4) | Integer.IsEqual(Container($PARAM[id]).CurrentItem,6)]] | [Integer.IsEqual(ListItem.CurrentItem,6) + [Integer.IsEqual(Container($PARAM[id]).CurrentItem,5) | Integer.IsEqual(Container($PARAM[id]).CurrentItem,7)]] | [Integer.IsEqual(ListItem.CurrentItem,7) + [Integer.IsEqual(Container($PARAM[id]).CurrentItem,6) | Integer.IsEqual(Container($PARAM[id]).CurrentItem,8)]] | [Integer.IsEqual(ListItem.CurrentItem,8) + [Integer.IsEqual(Container($PARAM[id]).CurrentItem,7) | Integer.IsEqual(Container($PARAM[id]).CurrentItem,9)]] | [Integer.IsEqual(ListItem.CurrentItem,9) + [Integer.IsEqual(Container($PARAM[id]).CurrentItem,8) | Integer.IsEqual(Container($PARAM[id]).CurrentItem,10)]] | [Integer.IsEqual(ListItem.CurrentItem,10) + [Integer.IsEqual(Container($PARAM[id]).CurrentItem,9) | Integer.IsEqual(Container($PARAM[id]).CurrentItem,11)]] | [Integer.IsEqual(ListItem.CurrentItem,11) + [Integer.IsEqual(Container($PARAM[id]).CurrentItem,10) | Integer.IsEqual(Container($PARAM[id]).CurrentItem,12)]] | [Integer.IsEqual(ListItem.CurrentItem,12) + [Integer.IsEqual(Container($PARAM[id]).CurrentItem,11) | Integer.IsEqual(Container($PARAM[id]).CurrentItem,13)]]]" effect="zoom" start="100" end="122" center="58,228" time="300" tween="sine" easing="inout"/><animation type="Conditional" condition="Integer.IsGreater(ListItem.CurrentItem,Container($PARAM[id]).CurrentItem)" effect="slide" start="0,0" end="47,0" time="300" tween="sine" easing="inout"/><animation type="Conditional" condition="Integer.IsLess(ListItem.CurrentItem,Container($PARAM[id]).CurrentItem)" effect="slide" start="0,0" end="-47,0" time="300" tween="sine" easing="inout"/><animation type="Conditional" condition="[[Integer.IsEqual(ListItem.CurrentItem,1) + [Integer.IsEqual(Container($PARAM[id]).CurrentItem,0) | Integer.IsEqual(Container($PARAM[id]).CurrentItem,2)]] | [Integer.IsEqual(ListItem.CurrentItem,2) + [Integer.IsEqual(Container($PARAM[id]).CurrentItem,1) | Integer.IsEqual(Container($PARAM[id]).CurrentItem,3)]] | [Integer.IsEqual(ListItem.CurrentItem,3) + [Integer.IsEqual(Container($PARAM[id]).CurrentItem,2) | Integer.IsEqual(Container($PARAM[id]).CurrentItem,4)]] | [Integer.IsEqual(ListItem.CurrentItem,4) + [Integer.IsEqual(Container($PARAM[id]).CurrentItem,3) | Integer.IsEqual(Container($PARAM[id]).CurrentItem,5)]] | [Integer.IsEqual(ListItem.CurrentItem,5) + [Integer.IsEqual(Container($PARAM[id]).CurrentItem,4) | Integer.IsEqual(Container($PARAM[id]).CurrentItem,6)]] | [Integer.IsEqual(ListItem.CurrentItem,6) + [Integer.IsEqual(Container($PARAM[id]).CurrentItem,5) | Integer.IsEqual(Container($PARAM[id]).CurrentItem,7)]] | [Integer.IsEqual(ListItem.CurrentItem,7) + [Integer.IsEqual(Container($PARAM[id]).CurrentItem,6) | Integer.IsEqual(Container($PARAM[id]).CurrentItem,8)]] | [Integer.IsEqual(ListItem.CurrentItem,8) + [Integer.IsEqual(Container($PARAM[id]).CurrentItem,7) | Integer.IsEqual(Container($PARAM[id]).CurrentItem,9)]] | [Integer.IsEqual(ListItem.CurrentItem,9) + [Integer.IsEqual(Container($PARAM[id]).CurrentItem,8) | Integer.IsEqual(Container($PARAM[id]).CurrentItem,10)]] | [Integer.IsEqual(ListItem.CurrentItem,10) + [Integer.IsEqual(Container($PARAM[id]).CurrentItem,9) | Integer.IsEqual(Container($PARAM[id]).CurrentItem,11)]] | [Integer.IsEqual(ListItem.CurrentItem,11) + [Integer.IsEqual(Container($PARAM[id]).CurrentItem,10) | Integer.IsEqual(Container($PARAM[id]).CurrentItem,12)]] | [Integer.IsEqual(ListItem.CurrentItem,12) + [Integer.IsEqual(Container($PARAM[id]).CurrentItem,11) | Integer.IsEqual(Container($PARAM[id]).CurrentItem,13)]]] + Integer.IsGreater(ListItem.CurrentItem,Container($PARAM[id]).CurrentItem)" effect="slide" start="0,0" end="-11,0" time="300" tween="sine" easing="inout"/><animation type="Conditional" condition="[[Integer.IsEqual(ListItem.CurrentItem,1) + [Integer.IsEqual(Container($PARAM[id]).CurrentItem,0) | Integer.IsEqual(Container($PARAM[id]).CurrentItem,2)]] | [Integer.IsEqual(ListItem.CurrentItem,2) + [Integer.IsEqual(Container($PARAM[id]).CurrentItem,1) | Integer.IsEqual(Container($PARAM[id]).CurrentItem,3)]] | [Integer.IsEqual(ListItem.CurrentItem,3) + [Integer.IsEqual(Container($PARAM[id]).CurrentItem,2) | Integer.IsEqual(Container($PARAM[id]).CurrentItem,4)]] | [Integer.IsEqual(ListItem.CurrentItem,4) + [Integer.IsEqual(Container($PARAM[id]).CurrentItem,3) | Integer.IsEqual(Container($PARAM[id]).CurrentItem,5)]] | [Integer.IsEqual(ListItem.CurrentItem,5) + [Integer.IsEqual(Container($PARAM[id]).CurrentItem,4) | Integer.IsEqual(Container($PARAM[id]).CurrentItem,6)]] | [Integer.IsEqual(ListItem.CurrentItem,6) + [Integer.IsEqual(Container($PARAM[id]).CurrentItem,5) | Integer.IsEqual(Container($PARAM[id]).CurrentItem,7)]] | [Integer.IsEqual(ListItem.CurrentItem,7) + [Integer.IsEqual(Container($PARAM[id]).CurrentItem,6) | Integer.IsEqual(Container($PARAM[id]).CurrentItem,8)]] | [Integer.IsEqual(ListItem.CurrentItem,8) + [Integer.IsEqual(Container($PARAM[id]).CurrentItem,7) | Integer.IsEqual(Container($PARAM[id]).CurrentItem,9)]] | [Integer.IsEqual(ListItem.CurrentItem,9) + [Integer.IsEqual(Container($PARAM[id]).CurrentItem,8) | Integer.IsEqual(Container($PARAM[id]).CurrentItem,10)]] | [Integer.IsEqual(ListItem.CurrentItem,10) + [Integer.IsEqual(Container($PARAM[id]).CurrentItem,9) | Integer.IsEqual(Container($PARAM[id]).CurrentItem,11)]] | [Integer.IsEqual(ListItem.CurrentItem,11) + [Integer.IsEqual(Container($PARAM[id]).CurrentItem,10) | Integer.IsEqual(Container($PARAM[id]).CurrentItem,12)]] | [Integer.IsEqual(ListItem.CurrentItem,12) + [Integer.IsEqual(Container($PARAM[id]).CurrentItem,11) | Integer.IsEqual(Container($PARAM[id]).CurrentItem,13)]]] + Integer.IsLess(ListItem.CurrentItem,Container($PARAM[id]).CurrentItem)" effect="slide" start="0,0" end="11,0" time="300" tween="sine" easing="inout"/>
+            <control type="image"><radius>12</radius><color>card</color><texture>$INFO[ListItem.Art(poster)]</texture><aspectratio>scale</aspectratio></control>
+            <control type="image"><radius>12</radius><color>posterrest</color><animation type="Conditional" condition="[ListItem.IsSelected | ListItem.HasFocus]" effect="fade" start="100" end="0" time="260"/></control>
+          </control>
+        </itemlayout>
+      </control>
+    </definition>
+  </include>
+  <variable name="HeroShade"><value condition="String.IsEmpty(Skin.String(hero))">shade-card.png</value><value>shade-hero.png</value></variable>
+</includes>

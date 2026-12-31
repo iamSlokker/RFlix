@@ -31,6 +31,19 @@
       <from>washtop</from>
       <to>washbottom</to>
     </control>
+    <!-- The big card without a card: its picture fills the screen. -->
+    <control type="image">
+      <texture>$INFO[Container(40).ListItem.Art(fanart)]</texture>
+      <aspectratio>scale</aspectratio>
+      <fadetime>450</fadetime>
+      <visible>String.IsEqual(Skin.String(hero),full)</visible>
+      <animation type="Conditional" condition="String.IsEqual(Window.Property(place),rows)" effect="fade" start="100" end="0" time="350"/>
+    </control>
+    <control type="image">
+      <texture>shade-full.png</texture>
+      <visible>String.IsEqual(Skin.String(hero),full)</visible>
+      <animation type="Conditional" condition="String.IsEqual(Window.Property(place),rows)" effect="fade" start="100" end="0" time="350"/>
+    </control>
   </background>
 
   <controls>
@@ -769,18 +782,18 @@
               <control type="image">
                 <radius>22</radius>
                 <color>card</color>
-                <texture>$INFO[Container(40).ListItem.Art(fanart)]</texture>
+                <texture>$INFO[Container(40).ListItem.Art(fanart)]</texture><visible>!String.IsEqual(Skin.String(hero),full)</visible>
                 <aspectratio>scale</aspectratio>
                 <fadetime>450</fadetime>
               </control>
               <!-- The shade is a picture: a gradient would fill the round corners. -->
               <control type="image">
                 <radius>22</radius>
-                <texture>shade-card.png</texture>
+                <texture>$VAR[HeroShade]</texture><visible>!String.IsEqual(Skin.String(hero),full)</visible>
               </control>
               <control type="grouplist">
                 <left>52</left>
-                <top>30</top>
+                <top>30</top><animation type="Conditional" condition="String.IsEqual(Skin.String(hero),full)" effect="slide" start="0,0" end="-52,0" time="0"/>
                 <width>1000</width>
                 <height>534</height>
                 <orientation>vertical</orientation>
@@ -805,32 +818,57 @@
                   <label>$INFO[Container(40).ListItem.Title]</label>
                   <visible>String.IsEmpty(Container(40).ListItem.Art(clearlogo))</visible>
                 </control>
-                <!-- The title in front: some films have no logo, and nothing says so. -->
                 <control type="grouplist">
                   <width>1000</width>
                   <height>40</height>
                   <orientation>horizontal</orientation>
                   <itemgap>18</itemgap>
-                  <control type="label">
-                    <width>auto</width>
-                    <height>36</height>
-                    <aligny>center</aligny>
-                    <font>line</font>
-                    <label>$INFO[Container(40).ListItem.Title]</label>
-                    <visible>!String.IsEmpty(Container(40).ListItem.Art(clearlogo))</visible>
-                  </control>
                   <include content="Facts"><param name="of" value="Container(40).ListItem"/></include>
                 </control>
                 <control type="textbox">
                   <width>800</width>
                   <maxlines>3</maxlines>
                   <label>$INFO[Container(40).ListItem.Plot]</label>
-                  <visible>!String.IsEmpty(Container(40).ListItem.Plot)</visible>
+                  <visible>!String.IsEmpty(Container(40).ListItem.Plot) + ![String.IsEqual(Skin.String(hero),slide) | String.IsEqual(Skin.String(hero),wave)]</visible>
+                </control>
+              </control>
+              <include content="HeroSlide"><param name="id" value="44"/><param name="left" value="692"/><param name="top" value="442"/><param name="on" value="String.IsEqual(Skin.String(hero),slide)"/><enable>false</enable></include>
+              <include content="HeroWave"><param name="id" value="46"/><param name="left" value="674"/><param name="top" value="428"/><param name="on" value="String.IsEqual(Skin.String(hero),wave)"/><enable>false</enable></include>
+              <!-- One dot for each film, the last one at the right edge; the white mark glides to the film you see. -->
+              <control type="group">
+                <left>1043</left>
+                <top>656</top>
+                <width>660</width>
+                <height>8</height>
+                <visible>Integer.IsGreater(Container(40).NumItems,1) + ![String.IsEqual(Skin.String(hero),slide) | String.IsEqual(Skin.String(hero),wave)]</visible>
+                <animation type="Conditional" condition="Integer.IsLess(Container(40).NumItems,2)" effect="slide" start="0,0" end="22,0" time="0"/><animation type="Conditional" condition="Integer.IsLess(Container(40).NumItems,3)" effect="slide" start="0,0" end="22,0" time="0"/><animation type="Conditional" condition="Integer.IsLess(Container(40).NumItems,4)" effect="slide" start="0,0" end="22,0" time="0"/><animation type="Conditional" condition="Integer.IsLess(Container(40).NumItems,5)" effect="slide" start="0,0" end="22,0" time="0"/><animation type="Conditional" condition="Integer.IsLess(Container(40).NumItems,6)" effect="slide" start="0,0" end="22,0" time="0"/><animation type="Conditional" condition="Integer.IsLess(Container(40).NumItems,7)" effect="slide" start="0,0" end="22,0" time="0"/><animation type="Conditional" condition="Integer.IsLess(Container(40).NumItems,8)" effect="slide" start="0,0" end="22,0" time="0"/><animation type="Conditional" condition="Integer.IsLess(Container(40).NumItems,9)" effect="slide" start="0,0" end="22,0" time="0"/><animation type="Conditional" condition="Integer.IsLess(Container(40).NumItems,10)" effect="slide" start="0,0" end="22,0" time="0"/><animation type="Conditional" condition="Integer.IsLess(Container(40).NumItems,11)" effect="slide" start="0,0" end="22,0" time="0"/><animation type="Conditional" condition="Integer.IsLess(Container(40).NumItems,12)" effect="slide" start="0,0" end="22,0" time="0"/><animation type="Conditional" condition="Integer.IsLess(Container(40).NumItems,13)" effect="slide" start="0,0" end="22,0" time="0"/><animation type="Conditional" condition="Integer.IsLess(Container(40).NumItems,14)" effect="slide" start="0,0" end="22,0" time="0"/><animation type="Conditional" condition="Integer.IsLess(Container(40).NumItems,15)" effect="slide" start="0,0" end="22,0" time="0"/><animation type="Conditional" condition="Integer.IsLess(Container(40).NumItems,16)" effect="slide" start="0,0" end="22,0" time="0"/><animation type="Conditional" condition="Integer.IsLess(Container(40).NumItems,17)" effect="slide" start="0,0" end="22,0" time="0"/><animation type="Conditional" condition="Integer.IsLess(Container(40).NumItems,18)" effect="slide" start="0,0" end="22,0" time="0"/><animation type="Conditional" condition="Integer.IsLess(Container(40).NumItems,19)" effect="slide" start="0,0" end="22,0" time="0"/><animation type="Conditional" condition="Integer.IsLess(Container(40).NumItems,20)" effect="slide" start="0,0" end="22,0" time="0"/><animation type="Conditional" condition="Integer.IsLess(Container(40).NumItems,21)" effect="slide" start="0,0" end="22,0" time="0"/><animation type="Conditional" condition="Integer.IsLess(Container(40).NumItems,22)" effect="slide" start="0,0" end="22,0" time="0"/><animation type="Conditional" condition="Integer.IsLess(Container(40).NumItems,23)" effect="slide" start="0,0" end="22,0" time="0"/><animation type="Conditional" condition="Integer.IsLess(Container(40).NumItems,24)" effect="slide" start="0,0" end="22,0" time="0"/><animation type="Conditional" condition="Integer.IsLess(Container(40).NumItems,25)" effect="slide" start="0,0" end="22,0" time="0"/><animation type="Conditional" condition="Integer.IsLess(Container(40).NumItems,26)" effect="slide" start="0,0" end="22,0" time="0"/><animation type="Conditional" condition="Integer.IsLess(Container(40).NumItems,27)" effect="slide" start="0,0" end="22,0" time="0"/><animation type="Conditional" condition="Integer.IsLess(Container(40).NumItems,28)" effect="slide" start="0,0" end="22,0" time="0"/><animation type="Conditional" condition="Integer.IsLess(Container(40).NumItems,29)" effect="slide" start="0,0" end="22,0" time="0"/><animation type="Conditional" condition="Integer.IsLess(Container(40).NumItems,30)" effect="slide" start="0,0" end="22,0" time="0"/>
+                <control type="list" id="43">
+                  <width>660</width>
+                  <height>8</height>
+                  <enable>false</enable>
+                  <content>home.hero</content>
+                  <itemlayout width="22" height="8">
+                    <control type="image">
+                      <left>7</left>
+                      <width>8</width>
+                      <height>8</height>
+                      <radius>4</radius>
+                      <color>dotrest</color>
+                    </control>
+                  </itemlayout>
+                </control>
+                <control type="image">
+                  <left>-2</left>
+                  <width>26</width>
+                  <height>8</height>
+                  <radius>4</radius>
+                  <color>text</color>
+                  <animation type="Conditional" condition="Integer.IsGreater(Container(40).CurrentItem,1)" effect="slide" start="0,0" end="22,0" time="260" tween="sine" easing="inout"/><animation type="Conditional" condition="Integer.IsGreater(Container(40).CurrentItem,2)" effect="slide" start="0,0" end="22,0" time="260" tween="sine" easing="inout"/><animation type="Conditional" condition="Integer.IsGreater(Container(40).CurrentItem,3)" effect="slide" start="0,0" end="22,0" time="260" tween="sine" easing="inout"/><animation type="Conditional" condition="Integer.IsGreater(Container(40).CurrentItem,4)" effect="slide" start="0,0" end="22,0" time="260" tween="sine" easing="inout"/><animation type="Conditional" condition="Integer.IsGreater(Container(40).CurrentItem,5)" effect="slide" start="0,0" end="22,0" time="260" tween="sine" easing="inout"/><animation type="Conditional" condition="Integer.IsGreater(Container(40).CurrentItem,6)" effect="slide" start="0,0" end="22,0" time="260" tween="sine" easing="inout"/><animation type="Conditional" condition="Integer.IsGreater(Container(40).CurrentItem,7)" effect="slide" start="0,0" end="22,0" time="260" tween="sine" easing="inout"/><animation type="Conditional" condition="Integer.IsGreater(Container(40).CurrentItem,8)" effect="slide" start="0,0" end="22,0" time="260" tween="sine" easing="inout"/><animation type="Conditional" condition="Integer.IsGreater(Container(40).CurrentItem,9)" effect="slide" start="0,0" end="22,0" time="260" tween="sine" easing="inout"/><animation type="Conditional" condition="Integer.IsGreater(Container(40).CurrentItem,10)" effect="slide" start="0,0" end="22,0" time="260" tween="sine" easing="inout"/><animation type="Conditional" condition="Integer.IsGreater(Container(40).CurrentItem,11)" effect="slide" start="0,0" end="22,0" time="260" tween="sine" easing="inout"/><animation type="Conditional" condition="Integer.IsGreater(Container(40).CurrentItem,12)" effect="slide" start="0,0" end="22,0" time="260" tween="sine" easing="inout"/><animation type="Conditional" condition="Integer.IsGreater(Container(40).CurrentItem,13)" effect="slide" start="0,0" end="22,0" time="260" tween="sine" easing="inout"/><animation type="Conditional" condition="Integer.IsGreater(Container(40).CurrentItem,14)" effect="slide" start="0,0" end="22,0" time="260" tween="sine" easing="inout"/><animation type="Conditional" condition="Integer.IsGreater(Container(40).CurrentItem,15)" effect="slide" start="0,0" end="22,0" time="260" tween="sine" easing="inout"/><animation type="Conditional" condition="Integer.IsGreater(Container(40).CurrentItem,16)" effect="slide" start="0,0" end="22,0" time="260" tween="sine" easing="inout"/><animation type="Conditional" condition="Integer.IsGreater(Container(40).CurrentItem,17)" effect="slide" start="0,0" end="22,0" time="260" tween="sine" easing="inout"/><animation type="Conditional" condition="Integer.IsGreater(Container(40).CurrentItem,18)" effect="slide" start="0,0" end="22,0" time="260" tween="sine" easing="inout"/><animation type="Conditional" condition="Integer.IsGreater(Container(40).CurrentItem,19)" effect="slide" start="0,0" end="22,0" time="260" tween="sine" easing="inout"/><animation type="Conditional" condition="Integer.IsGreater(Container(40).CurrentItem,20)" effect="slide" start="0,0" end="22,0" time="260" tween="sine" easing="inout"/><animation type="Conditional" condition="Integer.IsGreater(Container(40).CurrentItem,21)" effect="slide" start="0,0" end="22,0" time="260" tween="sine" easing="inout"/><animation type="Conditional" condition="Integer.IsGreater(Container(40).CurrentItem,22)" effect="slide" start="0,0" end="22,0" time="260" tween="sine" easing="inout"/><animation type="Conditional" condition="Integer.IsGreater(Container(40).CurrentItem,23)" effect="slide" start="0,0" end="22,0" time="260" tween="sine" easing="inout"/><animation type="Conditional" condition="Integer.IsGreater(Container(40).CurrentItem,24)" effect="slide" start="0,0" end="22,0" time="260" tween="sine" easing="inout"/><animation type="Conditional" condition="Integer.IsGreater(Container(40).CurrentItem,25)" effect="slide" start="0,0" end="22,0" time="260" tween="sine" easing="inout"/><animation type="Conditional" condition="Integer.IsGreater(Container(40).CurrentItem,26)" effect="slide" start="0,0" end="22,0" time="260" tween="sine" easing="inout"/><animation type="Conditional" condition="Integer.IsGreater(Container(40).CurrentItem,27)" effect="slide" start="0,0" end="22,0" time="260" tween="sine" easing="inout"/><animation type="Conditional" condition="Integer.IsGreater(Container(40).CurrentItem,28)" effect="slide" start="0,0" end="22,0" time="260" tween="sine" easing="inout"/><animation type="Conditional" condition="Integer.IsGreater(Container(40).CurrentItem,29)" effect="slide" start="0,0" end="22,0" time="260" tween="sine" easing="inout"/>
                 </control>
               </control>
               <control type="grouplist">
                 <left>52</left>
-                <top>592</top>
+                <top>592</top><animation type="Conditional" condition="String.IsEqual(Skin.String(hero),full)" effect="slide" start="0,0" end="-52,0" time="0"/>
                 <width>1000</width>
                 <height>64</height>
                 <orientation>horizontal</orientation>
@@ -854,6 +892,8 @@
                   <textcolor>text</textcolor>
                   <focusedcolor>onfocus</focusedcolor>
                   <label>$LOCALIZE[Play]</label>
+                  <onleft condition="Integer.IsGreater(Container(40).CurrentItem,1)">Control.Move(44,-1)</onleft>
+                  <onleft condition="Integer.IsGreater(Container(40).CurrentItem,1)">Control.Move(46,-1)</onleft>
                   <onleft condition="Integer.IsGreater(Container(40).CurrentItem,1)">Control.Move(40,-1)</onleft>
                   <onleft condition="!Integer.IsGreater(Container(40).CurrentItem,1)">noop</onleft>
                   <onright>SetFocus(42)</onright>
@@ -882,6 +922,8 @@
                   <focusedcolor>onfocus</focusedcolor>
                   <label>$LOCALIZE[moreinfo]</label>
                   <onleft>SetFocus(41)</onleft>
+                  <onright condition="Container(40).HasNext">Control.Move(44,1)</onright>
+                  <onright condition="Container(40).HasNext">Control.Move(46,1)</onright>
                   <onright condition="Container(40).HasNext">Control.Move(40,1)</onright>
                   <onright condition="!Container(40).HasNext">noop</onright>
                   <onclick>SetFocus(40)</onclick>

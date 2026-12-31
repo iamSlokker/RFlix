@@ -60,4 +60,9 @@
   <color name="postershade">CC000000</color>
   <!-- The posters of a genre beside the selected one, with the spotlight. -->
   <color name="stepback">FF5E5E5E</color>
+  <!-- The dots of the big card. -->
+  <color name="dotrest">73FFFFFF</color>
+  <!-- Over the small posters in the big card that you are not on. -->
+  <color name="posterrest">6B000000</color>
+  <color name="previewground">FF0E0E10</color>
 </colors>
