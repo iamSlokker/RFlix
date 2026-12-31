@@ -153,9 +153,9 @@
     <definition>
       <control type="panel" id="$PARAM[id]">
         <onfocus condition="!String.IsEmpty(Skin.String(holdat))">Skin.Reset(holdat)</onfocus>
-        <left>582</left>
+        <left>571</left>
         <top>460</top>
-        <width>1254</width>
+        <width>1265</width>
         <height>600</height>
         <itemgap>0</itemgap>
         <focusposition>300</focusposition>
@@ -169,10 +169,10 @@
         <nested/>
         <itemlayout width="209" height="300">
           <control type="group">
-            <left>8</left>
+            <left>19</left>
             <top>8</top>
             <width>190</width>
-            <height>284</height>
+            <height>284</height><animation type="Conditional" condition="String.IsEqual(Skin.String(selector),pop) + ListItem.HasFocus" effect="zoom" start="100" end="106" center="114,150" time="300" tween="back" easing="out"/><animation type="Conditional" condition="String.IsEqual(Skin.String(selector),spot) + Container($PARAM[id]).HasFocus + !ListItem.HasFocus" effect="fade" start="100" end="38" time="240"/>
             <control type="image">
               <radius>14</radius>
               <color>card</color>
@@ -195,15 +195,7 @@
               <fadetime>200</fadetime>
             </control>
             <include content="Sweep"><param name="width" value="190"/><param name="height" value="284"/></include>
-            <control type="image">
-              <left>-7</left>
-              <top>-7</top>
-              <width>204</width>
-              <height>298</height>
-              <radius>20</radius>
-              <border size="4">focus</border>
-              <visible>ListItem.HasFocus</visible>
-            </control>
+            <include content="Marks"><param name="width" value="190"/><param name="height" value="284"/><param name="fw" value="204"/><param name="fh" value="298"/><param name="mw" value="270"/><param name="mh" value="364"/><param name="mid" value="95,142"/></include>
           </control>
         </itemlayout>
       </control>
@@ -258,9 +250,9 @@
     <param name="down"/>
     <definition>
       <control type="list" id="$PARAM[id]">
-        <left>582</left>
+        <left>571</left>
         <top>$PARAM[top]</top>
-        <width>1254</width>
+        <width>1265</width>
         <height>300</height>
         <content>home.library($PARAM[k])</content>
         <scrolltime>280</scrolltime>
@@ -271,6 +263,7 @@
         <ondown>SetFocus($PARAM[down])</ondown>
         <onleft>SetFocus(110)</onleft>
         <onright>noop</onright>
+        <padding start="11" end="0"/>
         <itemlayout width="209" height="300">
           <control type="image">
             <left>8</left>
@@ -282,6 +275,8 @@
             <texture>$INFO[ListItem.Art(poster)]</texture>
             <aspectratio>scale</aspectratio>
             <fadetime>200</fadetime>
+        <animation type="Conditional" condition="String.IsEqual(Skin.String(selector),spot) + Control.HasFocus($PARAM[id]) + !ListItem.HasFocus" effect="fade" start="100" end="38" time="240"/>
+        <animation type="Conditional" condition="String.IsEqual(Skin.String(selector),pop) + ListItem.HasFocus" effect="zoom" start="100" end="106" center="103,150" time="300" tween="back" easing="out"/>
           </control>
           <control type="textbox">
             <left>12</left>
@@ -300,18 +295,10 @@
             <left>8</left>
             <top>8</top>
             <width>190</width>
-            <height>284</height>
-            <include content="Sweep"><param name="width" value="190"/><param name="height" value="284"/></include>
+            <height>284</height><animation type="Conditional" condition="String.IsEqual(Skin.String(selector),pop) + ListItem.HasFocus" effect="zoom" start="100" end="106" center="103,150" time="300" tween="back" easing="out"/>
+            <include content="Sweep"><param name="width" value="190"/><param name="height" value="284"/></include><include content="Marks"><param name="width" value="190"/><param name="height" value="284"/><param name="fw" value="204"/><param name="fh" value="298"/><param name="mw" value="270"/><param name="mh" value="364"/><param name="mid" value="95,142"/></include>
           </control>
-          <control type="image">
-            <left>1</left>
-            <top>1</top>
-            <width>204</width>
-            <height>298</height>
-            <radius>20</radius>
-            <border size="4">focus</border>
-            <visible>ListItem.HasFocus</visible>
-          </control>
+          
         </itemlayout>
       </control>
     </definition>

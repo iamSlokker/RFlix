@@ -15,7 +15,8 @@
         <width>$PARAM[width]</width>
         <height>$PARAM[height]</height>
         <orientation>horizontal</orientation>
-        <visible>ListItem.HasFocus</visible>
+        <padding start="0" end="40"/>
+        <visible>String.IsEmpty(Skin.String(selector))</visible>
         <control type="group">
           <width>$PARAM[width]</width>
           <height>$PARAM[height]</height>
@@ -23,13 +24,10 @@
             <width>$PARAM[light]</width>
             <height>$PARAM[height]</height>
             <texture>$PARAM[texture]</texture>
-            <animation type="Focus" effect="slide" start="-$PARAM[light],0" end="$PARAM[width],0" delay="60" time="$PARAM[time]"/>
+            <visible>ListItem.HasFocus</visible>
+            <animation type="Visible" effect="slide" start="-$PARAM[light],0" end="$PARAM[width],0" delay="60" time="$PARAM[time]"/>
+            <animation type="Hidden" effect="fade" start="0" end="0" time="1"/>
           </control>
-        </control>
-        <control type="image">
-          <width>40</width>
-          <height>$PARAM[height]</height>
-          <color>clear</color>
         </control>
       </control>
     </definition>
@@ -50,6 +48,7 @@
         <width>$PARAM[width]</width>
         <height>$PARAM[height]</height>
         <orientation>horizontal</orientation>
+        <padding start="0" end="40"/>
         <control type="group">
           <width>$PARAM[width]</width>
           <height>$PARAM[height]</height>
@@ -70,11 +69,6 @@
             <animation type="Hidden" effect="fade" start="0" end="0" time="1"/>
           </control>
         </control>
-        <control type="image">
-          <width>40</width>
-          <height>$PARAM[height]</height>
-          <color>clear</color>
-        </control>
       </control>
     </definition>
   </include>
@@ -93,6 +87,7 @@
         <width>$PARAM[width]</width>
         <height>$PARAM[height]</height>
         <orientation>horizontal</orientation>
+        <padding start="0" end="40"/>
         <control type="group">
           <width>$PARAM[width]</width>
           <height>$PARAM[height]</height>
@@ -113,11 +108,6 @@
             <animation type="Hidden" effect="fade" start="0" end="0" time="1"/>
           </control>
         </control>
-        <control type="image">
-          <width>40</width>
-          <height>$PARAM[height]</height>
-          <color>clear</color>
-        </control>
       </control>
     </definition>
   </include>
@@ -128,16 +118,18 @@
     <param name="height" default="300"/>
     <param name="art" default="poster"/>
     <param name="edge" default="edge-poster.png"/>
-    <param name="center" default="120,172"/>
+    <param name="center" default="134,172"/>
     <param name="under" default="332"/>
     <param name="lifted" default="345"/>
     <param name="grown" default="212"/>
+    <param name="fw" default="214"/><param name="fh" default="314"/><param name="mw" default="280"/><param name="mh" default="380"/><param name="mid" default="100,150"/>
     <definition>
       <control type="group">
-        <left>20</left>
+        <left>34</left>
         <top>22</top>
         <width>$PARAM[width]</width>
         <height>$PARAM[height]</height>
+        <animation type="Conditional" condition="String.IsEqual(Skin.String(selector),pop) + ListItem.HasFocus" effect="zoom" start="100" end="104" center="$PARAM[center]" time="300" tween="back" easing="out"/><animation type="Conditional" condition="String.IsEqual(Skin.String(selector),spot) + Container(50).HasFocus + !ListItem.HasFocus" effect="fade" start="100" end="38" time="240"/>
         <animation type="Conditional" condition="ListItem.HasFocus" effect="zoom" start="100" end="110" center="$PARAM[center]" time="220" tween="cubic" easing="out"/>
         <control type="image">
           <radius>14</radius>
@@ -199,12 +191,13 @@
         <control type="image">
           <texture>$PARAM[edge]</texture>
           <radius>14</radius>
-          <visible>ListItem.HasFocus</visible>
+          <visible>ListItem.HasFocus + String.IsEmpty(Skin.String(selector))</visible>
           <animation type="Visible" effect="fade" start="0" end="100" time="200"/>
         </control>
+        <include content="Marks"><param name="ring" value="!String.IsEmpty(Skin.String(selector))"/><param name="width" value="$PARAM[width]"/><param name="height" value="$PARAM[height]"/><param name="fw" value="$PARAM[fw]"/><param name="fh" value="$PARAM[fh]"/><param name="mw" value="$PARAM[mw]"/><param name="mh" value="$PARAM[mh]"/><param name="mid" value="$PARAM[mid]"/></include>
       </control>
       <control type="label">
-        <left>22</left>
+        <left>36</left>
         <top>$PARAM[under]</top>
         <width>$PARAM[width]</width>
         <height>34</height>
@@ -215,7 +208,7 @@
         <visible>!ListItem.HasFocus</visible>
       </control>
       <control type="label">
-        <left>14</left>
+        <left>28</left>
         <top>$PARAM[lifted]</top>
         <width>$PARAM[grown]</width>
         <height>34</height>

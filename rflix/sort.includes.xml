@@ -124,7 +124,6 @@
       <include content="Place"><param name="k" value="30"/><param name="before" value="29"/></include>
       <include content="Place"><param name="k" value="31"/><param name="before" value="30"/></include>
       <include content="Place"><param name="k" value="32"/><param name="before" value="31"/></include>
-      <include content="Place"><param name="k" value="33"/><param name="before" value="32"/></include>
       <onfocus>ClearProperty(service1)</onfocus>
       <onfocus>ClearProperty(service2)</onfocus>
       <onfocus>ClearProperty(genre1)</onfocus>
@@ -166,7 +165,6 @@
       <include content="Sort"><param name="k" value="30"/><param name="before" value="29"/></include>
       <include content="Sort"><param name="k" value="31"/><param name="before" value="30"/></include>
       <include content="Sort"><param name="k" value="32"/><param name="before" value="31"/></include>
-      <include content="Sort"><param name="k" value="33"/><param name="before" value="32"/></include>
       <include content="TooFew"><param name="k" value="1"/></include>
       <include content="TooFew"><param name="k" value="2"/></include>
       <include content="TooFew"><param name="k" value="3"/></include>
@@ -199,7 +197,6 @@
       <include content="TooFew"><param name="k" value="30"/></include>
       <include content="TooFew"><param name="k" value="31"/></include>
       <include content="TooFew"><param name="k" value="32"/></include>
-      <include content="TooFew"><param name="k" value="33"/></include>
       <!-- For the search page: the first two of them, and the word. Skin.String is there on every page. -->
       <onfocus condition="!String.IsEqual(Skin.String(idea1),Window.Property(trend))">Skin.SetString(idea1,$INFO[Window.Property(trend)])</onfocus>
       <onfocus condition="!String.IsEqual(Skin.String(idea2),Window.Property(trend2))">Skin.SetString(idea2,$INFO[Window.Property(trend2)])</onfocus>
@@ -212,6 +209,48 @@
       <onfocus condition="String.Contains(Window.Property(trendfirst),tendência) + !String.IsEqual(Skin.String(trendword),Tendência)">Skin.SetString(trendword,Tendência)</onfocus>
       <onfocus condition="String.Contains(Window.Property(trendfirst),tendências) + !String.IsEqual(Skin.String(trendword),Tendências)">Skin.SetString(trendword,Tendências)</onfocus>
       <onfocus condition="String.Contains(Window.Property(trendfirst),trending) + !String.IsEqual(Skin.String(trendword),Trending)">Skin.SetString(trendword,Trending)</onfocus>
+      <!-- Clean catalogs, chosen on the page behind the sliders. -->
+      <onfocus condition="Skin.HasSetting(clean) + !String.IsEmpty(Window.Property(is1))">SetProperty(is1,other)</onfocus>
+      <onfocus condition="Skin.HasSetting(clean) + !String.IsEmpty(Window.Property(is2))">SetProperty(is2,other)</onfocus>
+      <onfocus condition="Skin.HasSetting(clean) + !String.IsEmpty(Window.Property(is3))">SetProperty(is3,other)</onfocus>
+      <onfocus condition="Skin.HasSetting(clean) + !String.IsEmpty(Window.Property(is4))">SetProperty(is4,other)</onfocus>
+      <onfocus condition="Skin.HasSetting(clean) + !String.IsEmpty(Window.Property(is5))">SetProperty(is5,other)</onfocus>
+      <onfocus condition="Skin.HasSetting(clean) + !String.IsEmpty(Window.Property(is6))">SetProperty(is6,other)</onfocus>
+      <onfocus condition="Skin.HasSetting(clean) + !String.IsEmpty(Window.Property(is7))">SetProperty(is7,other)</onfocus>
+      <onfocus condition="Skin.HasSetting(clean) + !String.IsEmpty(Window.Property(is8))">SetProperty(is8,other)</onfocus>
+      <onfocus condition="Skin.HasSetting(clean) + !String.IsEmpty(Window.Property(is9))">SetProperty(is9,other)</onfocus>
+      <onfocus condition="Skin.HasSetting(clean) + !String.IsEmpty(Window.Property(is10))">SetProperty(is10,other)</onfocus>
+      <onfocus condition="Skin.HasSetting(clean) + !String.IsEmpty(Window.Property(is11))">SetProperty(is11,other)</onfocus>
+      <onfocus condition="Skin.HasSetting(clean) + !String.IsEmpty(Window.Property(is12))">SetProperty(is12,other)</onfocus>
+      <onfocus condition="Skin.HasSetting(clean) + !String.IsEmpty(Window.Property(is13))">SetProperty(is13,other)</onfocus>
+      <onfocus condition="Skin.HasSetting(clean) + !String.IsEmpty(Window.Property(is14))">SetProperty(is14,other)</onfocus>
+      <onfocus condition="Skin.HasSetting(clean) + !String.IsEmpty(Window.Property(is15))">SetProperty(is15,other)</onfocus>
+      <onfocus condition="Skin.HasSetting(clean) + !String.IsEmpty(Window.Property(is16))">SetProperty(is16,other)</onfocus>
+      <onfocus condition="Skin.HasSetting(clean) + !String.IsEmpty(Window.Property(is17))">SetProperty(is17,other)</onfocus>
+      <onfocus condition="Skin.HasSetting(clean) + !String.IsEmpty(Window.Property(is18))">SetProperty(is18,other)</onfocus>
+      <onfocus condition="Skin.HasSetting(clean) + !String.IsEmpty(Window.Property(is19))">SetProperty(is19,other)</onfocus>
+      <onfocus condition="Skin.HasSetting(clean) + !String.IsEmpty(Window.Property(is20))">SetProperty(is20,other)</onfocus>
+      <onfocus condition="Skin.HasSetting(clean) + !String.IsEmpty(Window.Property(is21))">SetProperty(is21,other)</onfocus>
+      <onfocus condition="Skin.HasSetting(clean) + !String.IsEmpty(Window.Property(is22))">SetProperty(is22,other)</onfocus>
+      <onfocus condition="Skin.HasSetting(clean) + !String.IsEmpty(Window.Property(is23))">SetProperty(is23,other)</onfocus>
+      <onfocus condition="Skin.HasSetting(clean) + !String.IsEmpty(Window.Property(is24))">SetProperty(is24,other)</onfocus>
+      <onfocus condition="Skin.HasSetting(clean) + !String.IsEmpty(Window.Property(is25))">SetProperty(is25,other)</onfocus>
+      <onfocus condition="Skin.HasSetting(clean) + !String.IsEmpty(Window.Property(is26))">SetProperty(is26,other)</onfocus>
+      <onfocus condition="Skin.HasSetting(clean) + !String.IsEmpty(Window.Property(is27))">SetProperty(is27,other)</onfocus>
+      <onfocus condition="Skin.HasSetting(clean) + !String.IsEmpty(Window.Property(is28))">SetProperty(is28,other)</onfocus>
+      <onfocus condition="Skin.HasSetting(clean) + !String.IsEmpty(Window.Property(is29))">SetProperty(is29,other)</onfocus>
+      <onfocus condition="Skin.HasSetting(clean) + !String.IsEmpty(Window.Property(is30))">SetProperty(is30,other)</onfocus>
+      <onfocus condition="Skin.HasSetting(clean) + !String.IsEmpty(Window.Property(is31))">SetProperty(is31,other)</onfocus>
+      <onfocus condition="Skin.HasSetting(clean) + !String.IsEmpty(Window.Property(is32))">SetProperty(is32,other)</onfocus>
+      <onfocus condition="Skin.HasSetting(clean)">ClearProperty(trend)</onfocus>
+      <onfocus condition="Skin.HasSetting(clean)">ClearProperty(trend2)</onfocus>
+      <onfocus condition="Skin.HasSetting(clean)">ClearProperty(service1)</onfocus>
+      <onfocus condition="Skin.HasSetting(clean)">ClearProperty(service2)</onfocus>
+      <onfocus condition="Skin.HasSetting(clean)">ClearProperty(genre1)</onfocus>
+      <onfocus condition="Skin.HasSetting(clean)">ClearProperty(genre2)</onfocus>
+      <onfocus condition="Skin.HasSetting(clean)">ClearProperty(genre3)</onfocus>
+      <onfocus condition="Skin.HasSetting(clean)">SetProperty(clean,yes)</onfocus>
+      <onfocus condition="!Skin.HasSetting(clean)">ClearProperty(clean)</onfocus>
       <onfocus>SetProperty(sorted,$INFO[Container(801).NumItems])</onfocus>
     </definition>
   </include>
@@ -389,11 +428,6 @@
     <value condition="String.Contains(Container(6432).ListItem.Id,a1110) + [String.IsEqual(Container(8032).ListItem.Title,trending) | String.IsEqual(Container(8032).ListItem.Title,tendências) | String.IsEqual(Container(8032).ListItem.Title,tendência) | String.IsEqual(Container(8032).ListItem.Title,tendencias) | String.IsEqual(Container(8032).ListItem.Title,tendencia) | String.IsEqual(Container(8032).ListItem.Title,tendances) | String.IsEqual(Container(8032).ListItem.Title,tendance) | String.IsEqual(Container(8032).ListItem.Title,tendenze) | String.IsEqual(Container(8032).ListItem.Title,em alta)]">$LOCALIZE[Movies]</value>
     <value condition="String.Contains(Container(6432).ListItem.Id,a1210) + [String.IsEqual(Container(8032).ListItem.Title,trending) | String.IsEqual(Container(8032).ListItem.Title,tendências) | String.IsEqual(Container(8032).ListItem.Title,tendência) | String.IsEqual(Container(8032).ListItem.Title,tendencias) | String.IsEqual(Container(8032).ListItem.Title,tendencia) | String.IsEqual(Container(8032).ListItem.Title,tendances) | String.IsEqual(Container(8032).ListItem.Title,tendance) | String.IsEqual(Container(8032).ListItem.Title,tendenze) | String.IsEqual(Container(8032).ListItem.Title,em alta)]">$LOCALIZE[Shows]</value>
     <value>$INFO[Window.Property(name32)]</value>
-  </variable>
-  <variable name="TrendName33">
-    <value condition="String.Contains(Container(6433).ListItem.Id,a1110) + [String.IsEqual(Container(8033).ListItem.Title,trending) | String.IsEqual(Container(8033).ListItem.Title,tendências) | String.IsEqual(Container(8033).ListItem.Title,tendência) | String.IsEqual(Container(8033).ListItem.Title,tendencias) | String.IsEqual(Container(8033).ListItem.Title,tendencia) | String.IsEqual(Container(8033).ListItem.Title,tendances) | String.IsEqual(Container(8033).ListItem.Title,tendance) | String.IsEqual(Container(8033).ListItem.Title,tendenze) | String.IsEqual(Container(8033).ListItem.Title,em alta)]">$LOCALIZE[Movies]</value>
-    <value condition="String.Contains(Container(6433).ListItem.Id,a1210) + [String.IsEqual(Container(8033).ListItem.Title,trending) | String.IsEqual(Container(8033).ListItem.Title,tendências) | String.IsEqual(Container(8033).ListItem.Title,tendência) | String.IsEqual(Container(8033).ListItem.Title,tendencias) | String.IsEqual(Container(8033).ListItem.Title,tendencia) | String.IsEqual(Container(8033).ListItem.Title,tendances) | String.IsEqual(Container(8033).ListItem.Title,tendance) | String.IsEqual(Container(8033).ListItem.Title,tendenze) | String.IsEqual(Container(8033).ListItem.Title,em alta)]">$LOCALIZE[Shows]</value>
-    <value>$INFO[Window.Property(name33)]</value>
   </variable>
 
   <!-- The picture of a genre (list 93k) is that of its first title that has this genre itself, or else the first one, and never the same as
@@ -816,19 +850,6 @@
       <onfocus condition="String.IsEqual(Window.Property(is32),genre) + Integer.IsGreater(Container(9332).NumItems,1) + [[String.IsEqual(Window.Property(is31),genre) + String.IsEqual(Container(9332).ListItem.Title,Container(9331).ListItem.Title)] | [String.IsEqual(Window.Property(is30),genre) + String.IsEqual(Container(9332).ListItem.Title,Container(9330).ListItem.Title)] | [String.IsEqual(Window.Property(is29),genre) + String.IsEqual(Container(9332).ListItem.Title,Container(9329).ListItem.Title)] | [String.IsEqual(Window.Property(is28),genre) + String.IsEqual(Container(9332).ListItem.Title,Container(9328).ListItem.Title)] | [String.IsEqual(Window.Property(is27),genre) + String.IsEqual(Container(9332).ListItem.Title,Container(9327).ListItem.Title)]]">Control.Move(9332,1)</onfocus>
       <onfocus condition="String.IsEqual(Window.Property(is32),genre) + Integer.IsGreater(Container(9332).NumItems,1) + [[String.IsEqual(Window.Property(is31),genre) + String.IsEqual(Container(9332).ListItem.Title,Container(9331).ListItem.Title)] | [String.IsEqual(Window.Property(is30),genre) + String.IsEqual(Container(9332).ListItem.Title,Container(9330).ListItem.Title)] | [String.IsEqual(Window.Property(is29),genre) + String.IsEqual(Container(9332).ListItem.Title,Container(9329).ListItem.Title)] | [String.IsEqual(Window.Property(is28),genre) + String.IsEqual(Container(9332).ListItem.Title,Container(9328).ListItem.Title)] | [String.IsEqual(Window.Property(is27),genre) + String.IsEqual(Container(9332).ListItem.Title,Container(9327).ListItem.Title)]]">Control.Move(9332,1)</onfocus>
       <onfocus condition="String.IsEqual(Window.Property(is32),genre) + Integer.IsGreater(Container(9332).NumItems,1) + [[String.IsEqual(Window.Property(is31),genre) + String.IsEqual(Container(9332).ListItem.Title,Container(9331).ListItem.Title)] | [String.IsEqual(Window.Property(is30),genre) + String.IsEqual(Container(9332).ListItem.Title,Container(9330).ListItem.Title)] | [String.IsEqual(Window.Property(is29),genre) + String.IsEqual(Container(9332).ListItem.Title,Container(9329).ListItem.Title)] | [String.IsEqual(Window.Property(is28),genre) + String.IsEqual(Container(9332).ListItem.Title,Container(9328).ListItem.Title)] | [String.IsEqual(Window.Property(is27),genre) + String.IsEqual(Container(9332).ListItem.Title,Container(9327).ListItem.Title)]]">Control.Move(9332,1)</onfocus>
-      <onfocus condition="String.IsEqual(Window.Property(is33),genre) + Integer.IsGreater(Container(9333).NumItems,1)">Control.Move(9333,-99)</onfocus>
-      <onfocus condition="String.IsEqual(Window.Property(is33),genre) + Integer.IsGreater(Container(9333).NumItems,1) + !String.IsEmpty(Window.Property(look33)) + !String.Contains(Container(9333).ListItem.Genres,Window.Property(look33)) + Integer.IsLess(Container(9333).CurrentItem,8)">Control.Move(9333,1)</onfocus>
-      <onfocus condition="String.IsEqual(Window.Property(is33),genre) + Integer.IsGreater(Container(9333).NumItems,1) + !String.IsEmpty(Window.Property(look33)) + !String.Contains(Container(9333).ListItem.Genres,Window.Property(look33)) + Integer.IsLess(Container(9333).CurrentItem,8)">Control.Move(9333,1)</onfocus>
-      <onfocus condition="String.IsEqual(Window.Property(is33),genre) + Integer.IsGreater(Container(9333).NumItems,1) + !String.IsEmpty(Window.Property(look33)) + !String.Contains(Container(9333).ListItem.Genres,Window.Property(look33)) + Integer.IsLess(Container(9333).CurrentItem,8)">Control.Move(9333,1)</onfocus>
-      <onfocus condition="String.IsEqual(Window.Property(is33),genre) + Integer.IsGreater(Container(9333).NumItems,1) + !String.IsEmpty(Window.Property(look33)) + !String.Contains(Container(9333).ListItem.Genres,Window.Property(look33)) + Integer.IsLess(Container(9333).CurrentItem,8)">Control.Move(9333,1)</onfocus>
-      <onfocus condition="String.IsEqual(Window.Property(is33),genre) + Integer.IsGreater(Container(9333).NumItems,1) + !String.IsEmpty(Window.Property(look33)) + !String.Contains(Container(9333).ListItem.Genres,Window.Property(look33)) + Integer.IsLess(Container(9333).CurrentItem,8)">Control.Move(9333,1)</onfocus>
-      <onfocus condition="String.IsEqual(Window.Property(is33),genre) + Integer.IsGreater(Container(9333).NumItems,1) + !String.IsEmpty(Window.Property(look33)) + !String.Contains(Container(9333).ListItem.Genres,Window.Property(look33)) + Integer.IsLess(Container(9333).CurrentItem,8)">Control.Move(9333,1)</onfocus>
-      <onfocus condition="String.IsEqual(Window.Property(is33),genre) + Integer.IsGreater(Container(9333).NumItems,1) + !String.IsEmpty(Window.Property(look33)) + !String.Contains(Container(9333).ListItem.Genres,Window.Property(look33)) + Integer.IsLess(Container(9333).CurrentItem,8)">Control.Move(9333,1)</onfocus>
-      <onfocus condition="String.IsEqual(Window.Property(is33),genre) + Integer.IsGreater(Container(9333).NumItems,1) + !String.IsEmpty(Window.Property(look33)) + !String.Contains(Container(9333).ListItem.Genres,Window.Property(look33))">Control.Move(9333,-99)</onfocus>
-      <onfocus condition="String.IsEqual(Window.Property(is33),genre) + Integer.IsGreater(Container(9333).NumItems,1) + [[String.IsEqual(Window.Property(is32),genre) + String.IsEqual(Container(9333).ListItem.Title,Container(9332).ListItem.Title)] | [String.IsEqual(Window.Property(is31),genre) + String.IsEqual(Container(9333).ListItem.Title,Container(9331).ListItem.Title)] | [String.IsEqual(Window.Property(is30),genre) + String.IsEqual(Container(9333).ListItem.Title,Container(9330).ListItem.Title)] | [String.IsEqual(Window.Property(is29),genre) + String.IsEqual(Container(9333).ListItem.Title,Container(9329).ListItem.Title)] | [String.IsEqual(Window.Property(is28),genre) + String.IsEqual(Container(9333).ListItem.Title,Container(9328).ListItem.Title)]]">Control.Move(9333,1)</onfocus>
-      <onfocus condition="String.IsEqual(Window.Property(is33),genre) + Integer.IsGreater(Container(9333).NumItems,1) + [[String.IsEqual(Window.Property(is32),genre) + String.IsEqual(Container(9333).ListItem.Title,Container(9332).ListItem.Title)] | [String.IsEqual(Window.Property(is31),genre) + String.IsEqual(Container(9333).ListItem.Title,Container(9331).ListItem.Title)] | [String.IsEqual(Window.Property(is30),genre) + String.IsEqual(Container(9333).ListItem.Title,Container(9330).ListItem.Title)] | [String.IsEqual(Window.Property(is29),genre) + String.IsEqual(Container(9333).ListItem.Title,Container(9329).ListItem.Title)] | [String.IsEqual(Window.Property(is28),genre) + String.IsEqual(Container(9333).ListItem.Title,Container(9328).ListItem.Title)]]">Control.Move(9333,1)</onfocus>
-      <onfocus condition="String.IsEqual(Window.Property(is33),genre) + Integer.IsGreater(Container(9333).NumItems,1) + [[String.IsEqual(Window.Property(is32),genre) + String.IsEqual(Container(9333).ListItem.Title,Container(9332).ListItem.Title)] | [String.IsEqual(Window.Property(is31),genre) + String.IsEqual(Container(9333).ListItem.Title,Container(9331).ListItem.Title)] | [String.IsEqual(Window.Property(is30),genre) + String.IsEqual(Container(9333).ListItem.Title,Container(9330).ListItem.Title)] | [String.IsEqual(Window.Property(is29),genre) + String.IsEqual(Container(9333).ListItem.Title,Container(9329).ListItem.Title)] | [String.IsEqual(Window.Property(is28),genre) + String.IsEqual(Container(9333).ListItem.Title,Container(9328).ListItem.Title)]]">Control.Move(9333,1)</onfocus>
-      <onfocus condition="String.IsEqual(Window.Property(is33),genre) + Integer.IsGreater(Container(9333).NumItems,1) + [[String.IsEqual(Window.Property(is32),genre) + String.IsEqual(Container(9333).ListItem.Title,Container(9332).ListItem.Title)] | [String.IsEqual(Window.Property(is31),genre) + String.IsEqual(Container(9333).ListItem.Title,Container(9331).ListItem.Title)] | [String.IsEqual(Window.Property(is30),genre) + String.IsEqual(Container(9333).ListItem.Title,Container(9330).ListItem.Title)] | [String.IsEqual(Window.Property(is29),genre) + String.IsEqual(Container(9333).ListItem.Title,Container(9329).ListItem.Title)] | [String.IsEqual(Window.Property(is28),genre) + String.IsEqual(Container(9333).ListItem.Title,Container(9328).ListItem.Title)]]">Control.Move(9333,1)</onfocus>
     </definition>
   </include>
 </includes>

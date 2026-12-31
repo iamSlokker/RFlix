@@ -1,6 +1,7 @@
 <window name="servers">
   <defaultcontrol>50</defaultcontrol>
-  <onload condition="Page.IsEmpty">SetFocus(70)</onload>
+  <onload condition="Page.IsEmpty + !Skin.HasSetting(look)">SetFocus(70)</onload>
+  <onload condition="Skin.HasSetting(look)">SetFocus(81)</onload>
 
   <!-- The colours of the big card on Home. -->
   <background>
@@ -34,6 +35,7 @@
     </control>
 
     <control type="group" id="200">
+      <visible>!Skin.HasSetting(look)</visible>
       <control type="label">
         <left>90</left>
         <top>172</top>
@@ -448,6 +450,79 @@
       </control>
     </control>
 
-    <include content="TopMenu"><param name="first" value="905"/><param name="servers" value="true"/><param name="serversfill" value="focus"/><param name="serverstext" value="onfocus"/><param name="content" value="SetFocus(200)"/><param name="back" value="ActivateWindow(home)"/></include>
+    <control type="group">
+      <visible>!Skin.HasSetting(look)</visible>
+      <include content="TopMenu"><param name="look" value="SetFocus(81)"/><param name="first" value="905"/><param name="servers" value="true"/><param name="serversfill" value="focus"/><param name="serverstext" value="onfocus"/><param name="content" value="SetFocus(200)"/><param name="back" value="ActivateWindow(home)"/></include>
+    </control>
+
+    <!-- The choices: the list on the left, on the right a row to try the selector, or what the catalogs look like. -->
+    <control type="group" id="80">
+      <visible>Skin.HasSetting(look)</visible>
+      <animation type="Visible" effect="fade" start="0" end="100" time="200"/>
+      <control type="label"><left>90</left><top>64</top><width>1500</width><height>76</height><aligny>center</aligny><font>title</font><label>RFlix</label></control>
+      <control type="label"><left>90</left><top>176</top><width>420</width><height>42</height><aligny>center</aligny><font>heading</font><label>$LOCALIZE[seltitle]</label></control>
+      <control type="list" id="81">
+        <left>84</left><top>228</top><width>416</width><height>540</height>
+        <orientation>vertical</orientation><itemgap>6</itemgap>
+        <content>
+          <item id="light"><label>$LOCALIZE[sellight]</label><label2>$LOCALIZE[sellightnote]</label2><checked>String.IsEmpty(Skin.String(selector))</checked><onclick>Skin.Reset(selector)</onclick><onclick>Skin.Reset(selectorbare)</onclick><onclick>Skin.Reset(selectormark)</onclick><onclick>SetFocus(82)</onclick></item>
+          <item id="frame"><label>$LOCALIZE[selframe]</label><label2>$LOCALIZE[selframenote]</label2><checked>String.IsEqual(Skin.String(selector),frame)</checked><onclick>Skin.SetString(selector,frame)</onclick><onclick>Skin.Reset(selectorbare)</onclick><onclick>Skin.Reset(selectormark)</onclick><onclick>SetFocus(82)</onclick></item>
+          <item id="stretch"><label>$LOCALIZE[selstretch]</label><label2>$LOCALIZE[selstretchnote]</label2><checked>String.IsEqual(Skin.String(selector),stretch)</checked><onclick>Skin.SetString(selector,stretch)</onclick><onclick>Skin.Reset(selectorbare)</onclick><onclick>Skin.Reset(selectormark)</onclick><onclick>SetFocus(82)</onclick></item>
+          <item id="pop"><label>$LOCALIZE[selpop]</label><label2>$LOCALIZE[selpopnote]</label2><checked>String.IsEqual(Skin.String(selector),pop)</checked><onclick>Skin.SetString(selector,pop)</onclick><onclick>Skin.Reset(selectorbare)</onclick><onclick>Skin.Reset(selectormark)</onclick><onclick>SetFocus(82)</onclick></item>
+          <item id="glass"><label>$LOCALIZE[selglass]</label><label2>$LOCALIZE[selglassnote]</label2><checked>String.IsEqual(Skin.String(selector),glass)</checked><onclick>Skin.SetString(selector,glass)</onclick><onclick>Skin.SetBool(selectorbare)</onclick><onclick>Skin.SetBool(selectormark)</onclick><onclick>SetFocus(82)</onclick></item>
+          <item id="draw"><label>$LOCALIZE[seldraw]</label><label2>$LOCALIZE[seldrawnote]</label2><checked>String.IsEqual(Skin.String(selector),draw)</checked><onclick>Skin.SetString(selector,draw)</onclick><onclick>Skin.SetBool(selectorbare)</onclick><onclick>Skin.Reset(selectormark)</onclick><onclick>SetFocus(82)</onclick></item>
+          <item id="corners"><label>$LOCALIZE[selcorners]</label><label2>$LOCALIZE[selcornersnote]</label2><checked>String.IsEqual(Skin.String(selector),corners)</checked><onclick>Skin.SetString(selector,corners)</onclick><onclick>Skin.SetBool(selectorbare)</onclick><onclick>Skin.SetBool(selectormark)</onclick><onclick>SetFocus(82)</onclick></item>
+          <item id="spot"><label>$LOCALIZE[selspot]</label><label2>$LOCALIZE[selspotnote]</label2><checked>String.IsEqual(Skin.String(selector),spot)</checked><onclick>Skin.SetString(selector,spot)</onclick><onclick>Skin.SetBool(selectorbare)</onclick><onclick>Skin.Reset(selectormark)</onclick><onclick>SetFocus(82)</onclick></item>
+          <item id="glow"><label>$LOCALIZE[selglow]</label><label2>$LOCALIZE[selglownote]</label2><checked>String.IsEqual(Skin.String(selector),glow)</checked><onclick>Skin.SetString(selector,glow)</onclick><onclick>Skin.Reset(selectorbare)</onclick><onclick>Skin.SetBool(selectormark)</onclick><onclick>SetFocus(82)</onclick></item>
+        </content>
+        <onright>SetFocus(82)</onright><onleft>noop</onleft><onup>noop</onup><ondown>SetFocus(83)</ondown>
+        <onback>Back</onback><onback>Skin.Reset(look)</onback>
+        <itemlayout width="416" height="54"><include content="LibraryChoice"/></itemlayout>
+      </control>
+      <control type="label"><left>90</left><top>814</top><width>420</width><height>42</height><aligny>center</aligny><font>heading</font><label>$LOCALIZE[catalogs]</label></control>
+      <control type="list" id="83">
+        <left>84</left><top>866</top><width>416</width><height>120</height>
+        <orientation>vertical</orientation><itemgap>6</itemgap>
+        <content>
+          <item id="cards"><label>RFlix</label><label2>$LOCALIZE[catcardsnote]</label2><checked>!Skin.HasSetting(clean)</checked><onclick>Skin.Reset(clean)</onclick></item>
+          <item id="clean"><label>$LOCALIZE[catclean]</label><label2>$LOCALIZE[catcleannote]</label2><checked>Skin.HasSetting(clean)</checked><onclick>Skin.SetBool(clean)</onclick></item>
+        </content>
+        <onright>noop</onright><onleft>noop</onleft><onup>SetFocus(81)</onup><ondown>noop</ondown>
+        <onback>Back</onback><onback>Skin.Reset(look)</onback>
+        <itemlayout width="416" height="54"><include content="LibraryChoice"/></itemlayout>
+      </control>
+      <control type="list" id="82">
+        <left>600</left><top>220</top><width>1120</width><height>316</height>
+        <content>home.hero</content>
+        <visible>![Control.HasFocus(83) + Integer.IsEqual(Container(83).CurrentItem,1)]</visible>
+        <focusposition>12</focusposition><padding start="12" end="1100"/><scrolltime>280</scrolltime>
+        <onleft>SetFocus(81)</onleft><onright>noop</onright><onup>noop</onup><ondown>noop</ondown><onclick>noop</onclick>
+        <onback>SetFocus(81)</onback>
+        <itemlayout width="220" height="316">
+          <control type="group">
+            <left>8</left><top>8</top><width>200</width><height>300</height><animation type="Conditional" condition="String.IsEqual(Skin.String(selector),pop) + ListItem.HasFocus" effect="zoom" start="100" end="106" center="108,158" time="300" tween="back" easing="out"/><animation type="Conditional" condition="String.IsEqual(Skin.String(selector),spot) + Container(82).HasFocus + !ListItem.HasFocus" effect="fade" start="100" end="38" time="240"/>
+            <control type="image"><radius>14</radius><color>card</color><texture>$INFO[ListItem.Art(poster)]</texture><aspectratio>scale</aspectratio><fadetime>200</fadetime></control>
+            <include content="Sweep"><param name="width" value="200"/><param name="height" value="300"/></include>
+            <include content="Marks"><param name="width" value="200"/><param name="height" value="300"/><param name="fw" value="214"/><param name="fh" value="314"/><param name="mw" value="280"/><param name="mh" value="380"/><param name="mid" value="100,150"/></include>
+          </control>
+        </itemlayout>
+      </control>
+      <control type="group">
+        <left>620</left><top>228</top><width>1080</width><height>300</height>
+        <!-- Nearly gone instead of hidden (1 percent): so its pictures are there when you come to it. -->
+        <animation type="Conditional" condition="![Control.HasFocus(83) + Integer.IsEqual(Container(83).CurrentItem,1)]" effect="fade" start="100" end="1" time="1"/>
+        <control type="image"><left>0</left><width>200</width><height>84</height><radius>12</radius><texture>service-netflix.png</texture><aspectratio>scale</aspectratio></control>
+        <control type="image"><left>220</left><width>200</width><height>84</height><radius>12</radius><texture>service-disney.png</texture><aspectratio>scale</aspectratio></control>
+        <control type="image"><left>440</left><width>200</width><height>84</height><radius>12</radius><texture>service-prime.png</texture><aspectratio>scale</aspectratio></control>
+        <control type="image"><left>660</left><width>200</width><height>84</height><radius>12</radius><texture>service-hbo.png</texture><aspectratio>scale</aspectratio></control>
+        <control type="image"><left>880</left><width>200</width><height>84</height><radius>12</radius><texture>service-apple.png</texture><aspectratio>scale</aspectratio></control>
+        <control type="image"><left>240</left><top>100</top><width>356</width><height>200</height><texture>$INFO[Container(82).ListItem.Art(fanart)]</texture><aspectratio>scale</aspectratio></control>
+        <control type="image"><top>100</top><width>1080</width><height>200</height><radius>16</radius><texture>stage-action.png</texture><aspectratio>scale</aspectratio></control>
+        <control type="label"><left>34</left><top>170</top><width>300</width><height>60</height><aligny>center</aligny><font>headline</font><label>$LOCALIZE[selaction]</label></control>
+      </control>
+      <control type="label"><left>620</left><top>566</top><width>1200</width><height>44</height><aligny>center</aligny><font>heading</font><label>$VAR[ChoiceName]</label></control>
+      <control type="textbox"><left>620</left><top>614</top><width>1100</width><maxlines>3</maxlines><font>body</font><textcolor>grey</textcolor><label>$VAR[ChoiceNote]</label></control>
+    </control>
+
   </controls>
 </window>

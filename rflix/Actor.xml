@@ -218,7 +218,7 @@
           <font>heading</font>
           <label>$LOCALIZE[Movies]</label>
         </control>
-        <control type="list" id="51">
+        <control type="list" id="51"><animation type="Conditional" condition="String.IsEqual(Skin.String(selector),spot) + Control.HasFocus(51)" effect="fade" start="100" end="38" time="240"/>
           <onfocus condition="!String.IsEqual(Skin.String(holdat),card)">Skin.SetString(holdat,card)</onfocus>
           <left>82</left>
           <top>52</top>
@@ -266,7 +266,7 @@
           <font>heading</font>
           <label>$LOCALIZE[Shows]</label>
         </control>
-        <control type="list" id="52">
+        <control type="list" id="52"><animation type="Conditional" condition="String.IsEqual(Skin.String(selector),spot) + Control.HasFocus(52)" effect="fade" start="100" end="38" time="240"/>
           <onfocus condition="!String.IsEqual(Skin.String(holdat),card)">Skin.SetString(holdat,card)</onfocus>
           <left>82</left>
           <top>52</top>

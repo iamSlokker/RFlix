@@ -1,0 +1,99 @@
+<includes>
+  <!-- What shows where you are, chosen on the page behind the sliders in the menu. Without a choice it is the light (Sweep) and the white ring. -->
+
+  <!-- For an entry of a list, from the corner of its picture. -->
+  <include name="Marks">
+    <param name="ring" default="true"/>
+    <param name="width"/><param name="height"/><param name="fw"/><param name="fh"/><param name="mw"/><param name="mh"/><param name="mid"/>
+    <definition>
+      <control type="image">
+        <left>-7</left><top>-7</top><width>$PARAM[fw]</width><height>$PARAM[fh]</height>
+        <radius>20</radius>
+        <border size="4">focus</border>
+        <visible>ListItem.HasFocus + !Skin.HasSetting(selectorbare) + [$PARAM[ring]]</visible>
+        <animation type="Conditional" condition="String.IsEqual(Skin.String(selector),stretch) + ListItem.HasFocus">
+          <effect type="zoom" start="100,100" end="116,93" center="$PARAM[mid]" time="120" tween="sine" easing="out"/>
+          <effect type="zoom" start="100,100" end="86.207,107.527" center="$PARAM[mid]" delay="120" time="230" tween="back" easing="out"/>
+        </animation>
+      </control>
+      <control type="image">
+        <left>-40</left><top>-40</top><width>$PARAM[mw]</width><height>$PARAM[mh]</height>
+        <texture>mark-$INFO[Skin.String(selector)]-$PARAM[width]x$PARAM[height].png</texture>
+        <visible>ListItem.HasFocus + Skin.HasSetting(selectormark)</visible>
+        <animation type="Conditional" condition="String.IsEqual(Skin.String(selector),corners) + ListItem.HasFocus">
+          <effect type="zoom" start="100,100" end="112,112" center="$PARAM[mid]" time="120" tween="sine" easing="out"/>
+          <effect type="zoom" start="100,100" end="89.286,89.286" center="$PARAM[mid]" delay="120" time="230" tween="back" easing="out"/>
+        </animation><animation type="Focus" effect="fade" start="0" end="100" time="160"/>
+      </control>
+
+      <control type="grouplist">
+        <left>-7</left><top>-7</top><width>$PARAM[fw]</width><height>$PARAM[fh]</height><orientation>horizontal</orientation><padding start="0" end="40"/>
+        <visible>String.IsEqual(Skin.String(selector),draw)</visible>
+        <animation type="Focus" effect="slide" start="-$PARAM[fw],0" end="0,0" time="420" tween="sine" easing="inout"/>
+        <control type="group">
+          <width>$PARAM[fw]</width><height>$PARAM[fh]</height>
+          <animation type="Focus" effect="slide" start="$PARAM[fw],0" end="0,0" time="420" tween="sine" easing="inout"/>
+          <control type="image">
+            <radius>20</radius><border size="4">focus</border><visible>ListItem.HasFocus</visible>
+          </control>
+        </control>
+      </control>
+
+    </definition>
+  </include>
+
+  <!-- For an open card, which stays and changes its picture. odd: true for the 1st, 3rd, 5th title. -->
+  <include name="CardMarks">
+    <param name="width"/><param name="height"/><param name="fw"/><param name="fh"/><param name="mw"/><param name="mh"/><param name="mid"/><param name="on"/><param name="odd"/>
+    <definition>
+      <control type="image">
+        <left>-40</left><top>-40</top><width>$PARAM[mw]</width><height>$PARAM[mh]</height>
+        <texture>mark-$INFO[Skin.String(selector)]-$PARAM[width]x$PARAM[height].png</texture>
+        <visible>[$PARAM[on]] + Skin.HasSetting(selectormark)</visible>
+        <animation type="Conditional" condition="String.IsEqual(Skin.String(selector),corners) + [$PARAM[odd]]">
+          <effect type="zoom" start="100,100" end="106,106" center="$PARAM[mid]" time="120" tween="sine" easing="out"/>
+          <effect type="zoom" start="100,100" end="94.340,94.340" center="$PARAM[mid]" delay="120" time="230" tween="back" easing="out"/>
+        </animation><animation type="Visible" effect="fade" start="0" end="100" time="200"/>
+      </control>
+
+    </definition>
+  </include>
+
+  <!-- The ring that is drawn anew at every title: two take turns. -->
+  <include name="CardDraw">
+    <param name="width"/><param name="height"/><param name="fw"/><param name="fh"/><param name="mw"/><param name="mh"/><param name="mid"/><param name="on"/><param name="odd"/>
+    <definition>
+      <control type="grouplist">
+        <left>-7</left><top>-7</top><width>$PARAM[fw]</width><height>$PARAM[fh]</height><orientation>horizontal</orientation><padding start="0" end="40"/>
+        <visible>String.IsEqual(Skin.String(selector),draw) + [$PARAM[on]]</visible>
+        <animation type="Conditional" condition="[$PARAM[odd]]" effect="slide" start="-$PARAM[fw],0" end="0,0" time="420" tween="sine" easing="inout"/>
+        <control type="group">
+          <width>$PARAM[fw]</width><height>$PARAM[fh]</height>
+          <animation type="Conditional" condition="[$PARAM[odd]]" effect="slide" start="$PARAM[fw],0" end="0,0" time="420" tween="sine" easing="inout"/>
+          <control type="image">
+            <radius>20</radius><border size="4">focus</border><visible>[$PARAM[odd]]</visible>
+          </control>
+        </control>
+      </control>
+
+      <control type="grouplist">
+        <left>-7</left><top>-7</top><width>$PARAM[fw]</width><height>$PARAM[fh]</height><orientation>horizontal</orientation><padding start="0" end="40"/>
+        <visible>String.IsEqual(Skin.String(selector),draw) + [$PARAM[on]]</visible>
+        <animation type="Conditional" condition="![$PARAM[odd]]" effect="slide" start="-$PARAM[fw],0" end="0,0" time="420" tween="sine" easing="inout"/>
+        <control type="group">
+          <width>$PARAM[fw]</width><height>$PARAM[fh]</height>
+          <animation type="Conditional" condition="![$PARAM[odd]]" effect="slide" start="$PARAM[fw],0" end="0,0" time="420" tween="sine" easing="inout"/>
+          <control type="image">
+            <radius>20</radius><border size="4">focus</border><visible>![$PARAM[odd]]</visible>
+          </control>
+        </control>
+      </control>
+
+    </definition>
+  </include>
+
+  <variable name="GenreTint"><value condition="String.IsEqual(Skin.String(selector),spot) + ControlGroup(710).HasFocus + !ListItem.HasFocus">stepback</value><value>text</value></variable>
+
+  <variable name="ChoiceName"><value condition="Control.HasFocus(83)">$INFO[Container(83).ListItem.Label]</value><value>$INFO[Container(81).ListItem.Label]</value></variable>
+  <variable name="ChoiceNote"><value condition="Control.HasFocus(83)">$INFO[Container(83).ListItem.Label2]</value><value condition="Control.HasFocus(82)">$INFO[Container(81).ListItem.Label2]</value><value>$INFO[Container(81).ListItem.Label2] $LOCALIZE[selhow]</value></variable>
+</includes>

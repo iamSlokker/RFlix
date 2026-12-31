@@ -244,14 +244,14 @@
         </control>
         <control type="panel" id="50">
           <onfocus condition="!String.IsEmpty(Skin.String(holdat))">Skin.Reset(holdat)</onfocus>
-          <left>70</left><top>90</top><width>1784</width><height>990</height><content>library.items</content><scrolltime>300</scrolltime><focusposition>0</focusposition><padding start="0" end="254"/>
+          <left>56</left><top>90</top><width>1798</width><height>990</height><content>library.items</content><scrolltime>300</scrolltime><focusposition>0</focusposition><padding start="0" end="254"/>
           <onup>SetFocus(310)</onup><ondown>noop</ondown><onleft>noop</onleft>
           <onright condition="Integer.IsGreater(Container(216).NumItems,1)">SetFocus(216)</onright><onright condition="!Integer.IsGreater(Container(216).NumItems,1)">noop</onright>
           <!-- Back: up to the buttons, with the first titles below them again. -->
           <onback>Control.Move(50,-9999)</onback><onback>SetFocus(310)</onback>
           <!-- 990 high = two rows of 368 and the 254 of the padding: so it always stops at whole rows, at the end too. -->
           <itemlayout width="446" height="368" condition="Page.IsLandscape">
-            <include content="GlassPicture"><param name="width" value="406"/><param name="height" value="228"/><param name="art" value="thumb"/><param name="edge" value="edge-wide.png"/><param name="center" value="223,136"/><param name="under" value="260"/><param name="lifted" value="270"/><param name="grown" value="426"/></include>
+            <include content="GlassPicture"><param name="width" value="406"/><param name="height" value="228"/><param name="art" value="thumb"/><param name="edge" value="edge-wide.png"/><param name="center" value="237,136"/><param name="under" value="260"/><param name="lifted" value="270"/><param name="grown" value="426"/><param name="fw" value="420"/><param name="fh" value="242"/><param name="mw" value="486"/><param name="mh" value="308"/><param name="mid" value="203,114"/></include>
           </itemlayout>
           <itemlayout width="220" height="368">
             <include content="GlassPicture"/>
@@ -281,7 +281,7 @@
       <visible>!Control.HasFocus(50) + !Control.HasFocus(216)</visible>
       <animation type="Visible" effect="slide" start="0,-712" end="0,0" time="450" tween="cubic" easing="out"/>
       <animation type="Hidden" effect="slide" start="0,0" end="0,-712" time="450" tween="cubic" easing="out"/>
-      <include content="TopMenu"><param name="first" value="901"/><param name="library" value="!Page.IsWatchlist"/><param name="libraryfill" value="$VAR[LibraryFill]"/><param name="librarytext" value="$VAR[LibraryText]"/><param name="watchlist" value="Page.IsWatchlist"/><param name="watchlistfill" value="$VAR[ListFill]"/><param name="watchlisttext" value="$VAR[ListText]"/><param name="content" value="SetFocus(310)"/><param name="back" value="Back"/></include>
+      <include content="TopMenu"><param name="first" value="901"/><param name="library" value="!Page.IsWatchlist"/><param name="libraryfill" value="$VAR[LibraryFill]"/><param name="librarytext" value="$VAR[LibraryText]"/><param name="watchlist" value="Page.IsWatchlist"/><param name="watchlistfill" value="$VAR[ListFill]"/><param name="watchlisttext" value="$VAR[ListText]"/><param name="content" value="SetFocus(310)"/><param name="looked" value="SetFocus(310)"/><param name="back" value="Back"/></include>
     </control>
 
     <!-- The lists behind the title and the buttons. The buttons in front of each are not seen, they only push it to its place. -->

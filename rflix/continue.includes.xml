@@ -386,6 +386,7 @@
         <texture>$PARAM[poster]</texture>
         <aspectratio>scale</aspectratio>
         <fadetime>200</fadetime>
+        <animation type="Conditional" condition="String.IsEqual(Skin.String(selector),spot) + [$PARAM[row]]" effect="fade" start="100" end="38" time="240"/>
       </control>
       <control type="textbox">
         <left>22</left>

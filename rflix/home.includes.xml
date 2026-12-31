@@ -43,6 +43,8 @@
     <param name="first"/>
     <param name="content"/>
     <param name="back"/>
+    <param name="look" default="ActivateWindow(servers)"/>
+    <param name="looked" default="noop"/>
     <definition>
       <control type="group" id="900">
         <onup>noop</onup>
@@ -168,6 +170,7 @@
             <param name="fill" value="$PARAM[serversfill]"/>
             <param name="text" value="$PARAM[serverstext]"/>
             <label>$LOCALIZE[Servers]</label>
+            <onclick>Skin.Reset(look)</onclick>
             <onclick>ActivateWindow(servers)</onclick>
             <onclick>$PARAM[content]</onclick>
           </include>
@@ -197,6 +200,13 @@
             <icon size="30">settings</icon>
             <onclick>ActivateWindow(settings)</onclick>
             <onclick>$PARAM[content]</onclick>
+          </include>
+          <include content="MenuItem">
+            <param name="id" value="911"/>
+            <icon size="30">sliders</icon>
+            <onclick>Skin.SetBool(look)</onclick>
+            <onclick>$PARAM[look]</onclick>
+            <onclick>$PARAM[looked]</onclick>
           </include>
         </control>
         <control type="label">
@@ -375,6 +385,10 @@
         <top>$PARAM[top]</top>
         <width>640</width>
         <height>300</height>
+        <animation type="Conditional" condition="String.IsEqual(Skin.String(selector),pop) + [String.EndsWith(Container($PARAM[id]).CurrentItem,1) | String.EndsWith(Container($PARAM[id]).CurrentItem,3) | String.EndsWith(Container($PARAM[id]).CurrentItem,5) | String.EndsWith(Container($PARAM[id]).CurrentItem,7) | String.EndsWith(Container($PARAM[id]).CurrentItem,9)]">
+          <effect type="zoom" start="100,100" end="104,104" center="410,210" time="120" tween="sine" easing="out"/>
+          <effect type="zoom" start="100,100" end="96.154,96.154" center="410,210" delay="120" time="230" tween="back" easing="out"/>
+        </animation>
         <animation type="Conditional" condition="![$PARAM[open]]">
           <effect type="fade" start="100" end="0" delay="180" time="100"/>
           <effect type="zoom" start="100,100" end="31,100" center="$PARAM[left],150" time="280" tween="cubic" easing="in"/>
@@ -428,16 +442,19 @@
           <label>$INFO[Container($PARAM[id]).ListItem.Title]</label>
           <visible>String.IsEmpty(Container($PARAM[id]).ListItem.Art(clearlogo)) | Container($PARAM[id]).ListItem.IsSeeAll</visible>
         </control>
-        <include content="SweepCard"><param name="id" value="$PARAM[id]"/><param name="on" value="$PARAM[framed]"/></include>
+        <include content="SweepCard"><param name="id" value="$PARAM[id]"/><param name="on" value="[$PARAM[framed]] + String.IsEmpty(Skin.String(selector))"/></include>
         <control type="image">
-          <left>-7</left>
-          <top>-7</top>
-          <width>654</width>
-          <height>314</height>
+          <left>-7</left><top>-7</top><width>654</width><height>314</height>
           <radius>20</radius>
           <border size="4">focus</border>
-          <visible>$PARAM[framed]</visible>
+          <visible>[$PARAM[framed]] + !Skin.HasSetting(selectorbare)</visible>
+          <animation type="Conditional" condition="String.IsEqual(Skin.String(selector),stretch) + [[String.EndsWith(Container($PARAM[id]).CurrentItem,1) | String.EndsWith(Container($PARAM[id]).CurrentItem,3) | String.EndsWith(Container($PARAM[id]).CurrentItem,5) | String.EndsWith(Container($PARAM[id]).CurrentItem,7) | String.EndsWith(Container($PARAM[id]).CurrentItem,9)]]">
+          <effect type="zoom" start="100,100" end="108,100" center="-7,150" time="120" tween="sine" easing="out"/>
+          <effect type="zoom" start="100,100" end="92.593,100.000" center="-7,150" delay="120" time="230" tween="back" easing="out"/>
+        </animation>
         </control>
+        <include content="CardMarks"><param name="width" value="640"/><param name="height" value="300"/><param name="fw" value="654"/><param name="fh" value="314"/><param name="mw" value="720"/><param name="mh" value="380"/><param name="mid" value="320,150"/><param name="on" value="$PARAM[framed]"/><param name="odd" value="[String.EndsWith(Container($PARAM[id]).CurrentItem,1) | String.EndsWith(Container($PARAM[id]).CurrentItem,3) | String.EndsWith(Container($PARAM[id]).CurrentItem,5) | String.EndsWith(Container($PARAM[id]).CurrentItem,7) | String.EndsWith(Container($PARAM[id]).CurrentItem,9)]"/></include>
+        <include content="CardDraw"><param name="width" value="640"/><param name="height" value="300"/><param name="fw" value="654"/><param name="fh" value="314"/><param name="mw" value="720"/><param name="mh" value="380"/><param name="mid" value="320,150"/><param name="on" value="$PARAM[framed]"/><param name="odd" value="[String.EndsWith(Container($PARAM[id]).CurrentItem,1) | String.EndsWith(Container($PARAM[id]).CurrentItem,3) | String.EndsWith(Container($PARAM[id]).CurrentItem,5) | String.EndsWith(Container($PARAM[id]).CurrentItem,7) | String.EndsWith(Container($PARAM[id]).CurrentItem,9)]"/></include>
       </control>
     </definition>
   </include>
@@ -446,6 +463,7 @@
        near: when the wide picture is fetched. -->
   <include name="HomePoster">
     <param name="near"/>
+    <param name="tint" default="text"/>
     <definition>
       <include content="SoonThere"><param name="art" value="$VAR[OpenArt]"/><param name="logo" value="$INFO[ListItem.Art(clearlogo)]"/><param name="near" value="$PARAM[near]"/></include>
       <control type="image">
@@ -457,7 +475,10 @@
         <color>card</color>
         <texture>$INFO[ListItem.Art(poster)]</texture>
         <aspectratio>scale</aspectratio>
+        <colordiffuse>$PARAM[tint]</colordiffuse>
         <fadetime>200</fadetime>
+        <animation type="Conditional" condition="String.IsEqual(Skin.String(selector),spot) + [$PARAM[near]]" effect="fade" start="100" end="38" time="240"/>
+        <animation type="Conditional" condition="String.IsEqual(Skin.String(selector),pop) + ListItem.HasFocus" effect="zoom" start="100" end="106" center="108,158" time="300" tween="back" easing="out"/>
       </control>
       <control type="textbox">
         <left>22</left>
@@ -490,6 +511,7 @@
        inside the list is see-through for a moment, and you look at two posters. odd: true for the 1st, 3rd, 5th title. -->
   <include name="HomeCard">
     <param name="top" default="60"/>
+    <param name="middle" default="410,210"/>
     <param name="art"/>
     <param name="logo"/>
     <param name="haslogo"/>
@@ -505,6 +527,10 @@
         <height>300</height>
         <!-- Out of sight instead of hidden: its picture is there before you get to the row. It opens from the poster's width. 1 and not 0 percent:
              RealFin fetches no pictures for what can't be seen at all. -->
+        <animation type="Conditional" condition="String.IsEqual(Skin.String(selector),pop) + [$PARAM[odd]]">
+          <effect type="zoom" start="100,100" end="104,104" center="$PARAM[middle]" time="120" tween="sine" easing="out"/>
+          <effect type="zoom" start="100,100" end="96.154,96.154" center="$PARAM[middle]" delay="120" time="230" tween="back" easing="out"/>
+        </animation>
         <animation type="Conditional" condition="![$PARAM[open]]">
           <effect type="fade" start="100" end="1" delay="180" time="100"/>
           <effect type="zoom" start="100,100" end="31,100" center="90,150" time="280" tween="cubic" easing="in"/>
@@ -550,16 +576,18 @@
           <label>$PARAM[name]</label>
           <visible>![$PARAM[haslogo]]</visible>
         </control>
-        <include content="SweepTurns"><param name="odd" value="$PARAM[odd]"/><param name="on" value="$PARAM[framed]"/></include>
+        <include content="SweepTurns"><param name="odd" value="$PARAM[odd]"/><param name="on" value="[$PARAM[framed]] + String.IsEmpty(Skin.String(selector))"/></include>
         <control type="image">
-          <left>-7</left>
-          <top>-7</top>
-          <width>654</width>
-          <height>314</height>
+          <left>-7</left><top>-7</top><width>654</width><height>314</height>
           <radius>20</radius>
           <border size="4">focus</border>
-          <visible>$PARAM[framed]</visible>
+          <visible>[$PARAM[framed]] + !Skin.HasSetting(selectorbare)</visible>
+          <animation type="Conditional" condition="String.IsEqual(Skin.String(selector),stretch) + [$PARAM[odd]]">
+          <effect type="zoom" start="100,100" end="108,100" center="-7,150" time="120" tween="sine" easing="out"/>
+          <effect type="zoom" start="100,100" end="92.593,100.000" center="-7,150" delay="120" time="230" tween="back" easing="out"/>
+        </animation>
         </control>
+        <include content="CardMarks"><param name="width" value="640"/><param name="height" value="300"/><param name="fw" value="654"/><param name="fh" value="314"/><param name="mw" value="720"/><param name="mh" value="380"/><param name="mid" value="320,150"/><param name="on" value="$PARAM[framed]"/><param name="odd" value="$PARAM[odd]"/></include>
       </control>
     </definition>
   </include>
@@ -750,9 +778,5 @@
   <variable name="Other32Wide">
     <value condition="!String.IsEmpty(Container(5532).ListItem.Art(fanart))">$INFO[Container(5532).ListItem.Art(fanart)]</value>
     <value>$INFO[Container(5532).ListItem.Art(poster)]</value>
-  </variable>
-  <variable name="Other33Wide">
-    <value condition="!String.IsEmpty(Container(5533).ListItem.Art(fanart))">$INFO[Container(5533).ListItem.Art(fanart)]</value>
-    <value>$INFO[Container(5533).ListItem.Art(poster)]</value>
   </variable>
 </includes>

@@ -58,4 +58,6 @@
   <color name="wallplate">FF191919</color>
   <color name="gridbottom">D1000000</color>
   <color name="postershade">CC000000</color>
+  <!-- The posters of a genre beside the selected one, with the spotlight. -->
+  <color name="stepback">FF5E5E5E</color>
 </colors>

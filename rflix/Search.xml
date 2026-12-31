@@ -599,9 +599,9 @@
         <onclick>Select</onclick>
       </include>
       <control type="panel" id="53">
-        <left>582</left>
+        <left>575</left>
         <top>178</top>
-        <width>1254</width>
+        <width>1261</width>
         <height>900</height>
         <itemgap>0</itemgap>
         <focusposition>300</focusposition>
@@ -627,10 +627,10 @@
         <onclick>Select</onclick>
         <itemlayout width="209" height="300">
           <control type="group">
-            <left>8</left>
+            <left>15</left>
             <top>8</top>
             <width>194</width>
-            <height>240</height>
+            <height>240</height><animation type="Conditional" condition="String.IsEqual(Skin.String(selector),pop) + ListItem.HasFocus" effect="zoom" start="100" end="106" center="112,128" time="300" tween="back" easing="out"/><animation type="Conditional" condition="String.IsEqual(Skin.String(selector),spot) + Container(53).HasFocus + !ListItem.HasFocus" effect="fade" start="100" end="38" time="240"/>
             <control type="image">
               <radius>14</radius>
               <color>card</color>
@@ -650,18 +650,10 @@
               <fadetime>200</fadetime>
             </control>
             <include content="Sweep"><param name="width" value="194"/><param name="height" value="240"/><param name="light" value="300"/></include>
-            <control type="image">
-              <left>-7</left>
-              <top>-7</top>
-              <width>208</width>
-              <height>254</height>
-              <radius>20</radius>
-              <border size="4">focus</border>
-              <visible>ListItem.HasFocus</visible>
-            </control>
+            <include content="Marks"><param name="width" value="194"/><param name="height" value="240"/><param name="fw" value="208"/><param name="fh" value="254"/><param name="mw" value="274"/><param name="mh" value="320"/><param name="mid" value="97,120"/></include>
           </control>
           <control type="label">
-            <left>8</left>
+            <left>15</left>
             <top>256</top>
             <width>194</width>
             <height>34</height>
@@ -688,6 +680,6 @@
       <visible>!String.IsEmpty(Page.Query) + !Page.IsLoading + [[String.IsEmpty(Window.Property(only)) + Integer.IsEqual(Container(50).NumItems,0) + Integer.IsEqual(Container(53).NumItems,0)] | [String.IsEqual(Window.Property(only),movies) + Integer.IsEqual(Container(51).NumItems,0)] | [String.IsEqual(Window.Property(only),shows) + Integer.IsEqual(Container(52).NumItems,0)] | [String.IsEqual(Window.Property(only),people) + Integer.IsEqual(Container(53).NumItems,0)]]</visible>
     </control>
 
-    <include content="TopMenu"><param name="first" value="901"/><param name="search" value="true"/><param name="searchfill" value="focus"/><param name="searchtext" value="onfocus"/><param name="content" value="SetFocus(100)"/><param name="back" value="Back"/></include>
+    <include content="TopMenu"><param name="first" value="901"/><param name="search" value="true"/><param name="searchfill" value="focus"/><param name="searchtext" value="onfocus"/><param name="content" value="SetFocus(100)"/><param name="looked" value="SetFocus(100)"/><param name="back" value="Back"/></include>
   </controls>
 </window>

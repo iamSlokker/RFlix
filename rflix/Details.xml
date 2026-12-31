@@ -403,13 +403,13 @@
             <onclick>Skin.SetString(playcode,$INFO[ListItem.SeasonNumber,S]$INFO[ListItem.EpisodeNumber, E])</onclick>
             <onclick>Select</onclick>
             <onfocus condition="!String.IsEmpty(Skin.String(holdat))">Skin.Reset(holdat)</onfocus>
-            <left>82</left>
+            <left>70</left>
             <top>64</top>
-            <width>1760</width>
+            <width>1772</width>
             <height>470</height>
             <content>details.episodes</content>
-            <focusposition>0</focusposition>
-            <padding start="0" end="1320"/>
+            <focusposition>12</focusposition>
+            <padding start="12" end="1320"/>
             <scrolltime>280</scrolltime>
             <onfocus>SetProperty(part,more)</onfocus>
             <onfocus>Skin.SetString(from,more)</onfocus>
@@ -424,7 +424,7 @@
                 <left>8</left>
                 <top>8</top>
                 <width>420</width>
-                <height>236</height>
+                <height>236</height><animation type="Conditional" condition="String.IsEqual(Skin.String(selector),pop) + ListItem.HasFocus" effect="zoom" start="100" end="106" center="218,126" time="300" tween="back" easing="out"/><animation type="Conditional" condition="String.IsEqual(Skin.String(selector),spot) + Container(501).HasFocus + !ListItem.HasFocus" effect="fade" start="100" end="38" time="240"/>
                 <control type="image">
                   <radius>14</radius>
                   <color>card</color>
@@ -435,15 +435,7 @@
                 <include content="CardProgress"><param name="width" value="392"/><param name="top" value="219"/></include>
                 <include content="SeenSign"><param name="left" value="372"/></include>
                 <include content="Sweep"><param name="width" value="420"/><param name="height" value="236"/><param name="light" value="380"/><param name="time" value="560"/></include>
-                <control type="image">
-                  <left>-7</left>
-                  <top>-7</top>
-                  <width>434</width>
-                  <height>250</height>
-                  <radius>20</radius>
-                  <border size="4">focus</border>
-                  <visible>ListItem.HasFocus</visible>
-                </control>
+                <include content="Marks"><param name="width" value="420"/><param name="height" value="236"/><param name="fw" value="434"/><param name="fh" value="250"/><param name="mw" value="500"/><param name="mh" value="316"/><param name="mid" value="210,118"/></include>
               </control>
               <!-- The words of the others step back. -->
               <control type="group">
@@ -490,13 +482,13 @@
           </control>
           <control type="list" id="502">
             <onfocus condition="!String.IsEmpty(Skin.String(holdat))">Skin.Reset(holdat)</onfocus>
-            <left>82</left>
+            <left>75</left>
             <top>52</top>
-            <width>1755</width>
+            <width>1762</width>
             <height>340</height>
             <content>details.cast</content>
-            <focusposition>0</focusposition>
-            <padding start="0" end="1569"/>
+            <focusposition>7</focusposition>
+            <padding start="7" end="1569"/>
             <scrolltime>280</scrolltime>
             <onfocus>SetProperty(part,more)</onfocus>
             <onleft>noop</onleft>
@@ -512,7 +504,7 @@
                 <left>8</left>
                 <top>8</top>
                 <width>180</width>
-                <height>240</height>
+                <height>240</height><animation type="Conditional" condition="String.IsEqual(Skin.String(selector),pop) + ListItem.HasFocus" effect="zoom" start="100" end="106" center="98,128" time="300" tween="back" easing="out"/><animation type="Conditional" condition="String.IsEqual(Skin.String(selector),spot) + Container(502).HasFocus + !ListItem.HasFocus" effect="fade" start="100" end="38" time="240"/>
                 <control type="image">
                   <radius>14</radius>
                   <color>card</color>
@@ -530,15 +522,7 @@
                   <visible>String.IsEmpty(ListItem.Art(thumb))</visible>
                 </control>
                 <include content="Sweep"><param name="width" value="180"/><param name="height" value="240"/><param name="light" value="300"/></include>
-                <control type="image">
-                  <left>-7</left>
-                  <top>-7</top>
-                  <width>194</width>
-                  <height>254</height>
-                  <radius>20</radius>
-                  <border size="4">focus</border>
-                  <visible>ListItem.HasFocus</visible>
-                </control>
+                <include content="Marks"><param name="width" value="180"/><param name="height" value="240"/><param name="fw" value="194"/><param name="fh" value="254"/><param name="mw" value="260"/><param name="mh" value="320"/><param name="mid" value="90,120"/></include>
               </control>
               <control type="label">
                 <left>8</left>
@@ -579,7 +563,7 @@
             <font>heading</font>
             <label>$LOCALIZE[More Like This]</label>
           </control>
-          <control type="list" id="503">
+          <control type="list" id="503"><animation type="Conditional" condition="String.IsEqual(Skin.String(selector),spot) + Control.HasFocus(503)" effect="fade" start="100" end="38" time="240"/>
             <onfocus condition="!String.IsEqual(Skin.String(holdat),card)">Skin.SetString(holdat,card)</onfocus>
             <left>82</left>
             <top>52</top>
