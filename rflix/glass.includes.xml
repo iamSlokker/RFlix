@@ -19,12 +19,9 @@
         <width>$PARAM[width]</width>
         <height>$PARAM[height]</height>
         <orientation>horizontal</orientation>
-        <padding start="0" end="40"/>
+        <padding start="0" end="640"/>
         <visible>String.IsEmpty(Skin.String(selector))</visible>
-        <control type="group">
-          <width>$PARAM[width]</width>
-          <height>$PARAM[height]</height>
-          <control type="image">
+        <control type="image">
             <width>$PARAM[light]</width>
             <height>$PARAM[height]</height>
             <texture>$PARAM[texture]</texture>
@@ -32,7 +29,6 @@
             <animation type="Visible" effect="slide" start="-$PARAM[light],0" end="$PARAM[width],0" delay="60" time="$PARAM[time]"/>
             <animation type="Hidden" effect="fade" start="0" end="0" time="1"/>
           </control>
-        </control>
       </control>
     </definition>
   </include>
@@ -52,11 +48,8 @@
         <width>$PARAM[width]</width>
         <height>$PARAM[height]</height>
         <orientation>horizontal</orientation>
-        <padding start="0" end="40"/>
-        <control type="group">
-          <width>$PARAM[width]</width>
-          <height>$PARAM[height]</height>
-          <control type="image">
+        <padding start="0" end="640"/>
+        <control type="image">
             <width>$PARAM[light]</width>
             <height>$PARAM[height]</height>
             <texture>sheen.png</texture>
@@ -72,7 +65,6 @@
             <animation type="Visible" effect="slide" start="-$PARAM[light],0" end="$PARAM[width],0" delay="$PARAM[wait]" time="$PARAM[time]"/>
             <animation type="Hidden" effect="fade" start="0" end="0" time="1"/>
           </control>
-        </control>
       </control>
     </definition>
   </include>
@@ -91,11 +83,8 @@
         <width>$PARAM[width]</width>
         <height>$PARAM[height]</height>
         <orientation>horizontal</orientation>
-        <padding start="0" end="40"/>
-        <control type="group">
-          <width>$PARAM[width]</width>
-          <height>$PARAM[height]</height>
-          <control type="image">
+        <padding start="0" end="640"/>
+        <control type="image">
             <width>$PARAM[light]</width>
             <height>$PARAM[height]</height>
             <texture>sheen.png</texture>
@@ -111,7 +100,6 @@
             <animation type="Visible" effect="slide" start="-$PARAM[light],0" end="$PARAM[width],0" delay="$PARAM[wait]" time="$PARAM[time]"/>
             <animation type="Hidden" effect="fade" start="0" end="0" time="1"/>
           </control>
-        </control>
       </control>
     </definition>
   </include>
@@ -139,7 +127,18 @@
           <radius>14</radius>
           <color>card</color>
           <shadow>postershade</shadow>
-          <visible>ListItem.HasFocus</visible>
+          <visible>[ListItem.HasFocus] + String.IsEmpty(Skin.String(square))</visible>
+        </control>
+        <control type="image">
+          <radius>6</radius>
+          <color>card</color>
+          <shadow>postershade</shadow>
+          <visible>[ListItem.HasFocus] + String.IsEqual(Skin.String(square),6)</visible>
+        </control>
+        <control type="image">
+          <color>card</color>
+          <shadow>postershade</shadow>
+          <visible>[ListItem.HasFocus] + String.IsEqual(Skin.String(square),1)</visible>
         </control>
         <control type="image">
           <radius>14</radius>
@@ -147,7 +146,20 @@
           <texture>$INFO[ListItem.Art($PARAM[art])]</texture>
           <aspectratio>scale</aspectratio>
           <fadetime>200</fadetime>
-        </control>
+        <visible>String.IsEmpty(Skin.String(square))</visible></control>
+        <control type="image">
+          <radius>6</radius>
+          <color>card</color>
+          <texture>$INFO[ListItem.Art($PARAM[art])]</texture>
+          <aspectratio>scale</aspectratio>
+          <fadetime>200</fadetime>
+        <visible>String.IsEqual(Skin.String(square),6)</visible></control>
+        <control type="image">
+          <color>card</color>
+          <texture>$INFO[ListItem.Art($PARAM[art])]</texture>
+          <aspectratio>scale</aspectratio>
+          <fadetime>200</fadetime>
+        <visible>String.IsEqual(Skin.String(square),1)</visible></control>
         <control type="textbox">
           <left>14</left>
           <right>14</right>
@@ -166,7 +178,7 @@
           <bottom>9</bottom>
           <height>5</height>
           <radius>3</radius>
-          <color>accent</color>
+          <color>$VAR[Accent]</color>
           <trackcolor>track</trackcolor>
           <info>ListItem.PercentPlayed</info>
           <visible>!String.IsEmpty(ListItem.PercentPlayed)</visible>
@@ -195,7 +207,18 @@
         <control type="image">
           <texture>$PARAM[edge]</texture>
           <radius>14</radius>
-          <visible>ListItem.HasFocus + String.IsEmpty(Skin.String(selector))</visible>
+          <visible>[ListItem.HasFocus + String.IsEmpty(Skin.String(selector))] + String.IsEmpty(Skin.String(square))</visible>
+          <animation type="Visible" effect="fade" start="0" end="100" time="200"/>
+        </control>
+        <control type="image">
+          <texture>$PARAM[edge]</texture>
+          <radius>6</radius>
+          <visible>[ListItem.HasFocus + String.IsEmpty(Skin.String(selector))] + String.IsEqual(Skin.String(square),6)</visible>
+          <animation type="Visible" effect="fade" start="0" end="100" time="200"/>
+        </control>
+        <control type="image">
+          <texture>$PARAM[edge]</texture>
+          <visible>[ListItem.HasFocus + String.IsEmpty(Skin.String(selector))] + String.IsEqual(Skin.String(square),1)</visible>
           <animation type="Visible" effect="fade" start="0" end="100" time="200"/>
         </control>
         <include content="Marks"><param name="ring" value="!String.IsEmpty(Skin.String(selector))"/><param name="width" value="$PARAM[width]"/><param name="height" value="$PARAM[height]"/><param name="fw" value="$PARAM[fw]"/><param name="fh" value="$PARAM[fh]"/><param name="mw" value="$PARAM[mw]"/><param name="mh" value="$PARAM[mh]"/><param name="mid" value="$PARAM[mid]"/></include>
@@ -241,16 +264,8 @@
         <width>24</width>
         <height>54</height>
         <icon size="24">check</icon>
-        <color>text</color>
-        <visible>ListItem.IsChecked + !ListItem.HasFocus</visible>
-      </control>
-      <control type="icon">
-        <left>18</left>
-        <width>24</width>
-        <height>54</height>
-        <icon size="24">check</icon>
-        <color>onfocus</color>
-        <visible>ListItem.IsChecked + ListItem.HasFocus</visible>
+        <color>$VAR[CheckColour]</color>
+        <visible>ListItem.IsChecked</visible>
       </control>
       <control type="label">
         <left>58</left>

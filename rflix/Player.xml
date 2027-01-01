@@ -13,7 +13,9 @@
   <background>
     <control type="image">
       <color>playdim</color>
-      <visible>![String.IsEqual(Window.Property(overlay),tracks) | String.IsEqual(Window.Property(overlay),picture)]</visible>
+      <visible>![String.IsEqual(Window.Property(overlay),tracks) | String.IsEqual(Window.Property(overlay),picture)] + ![Skin.HasSetting(calmpause) + Player.IsPaused + String.IsEmpty(Window.Property(overlay))]</visible>
+      <animation type="Visible" effect="fade" start="0" end="100" time="200"/>
+      <animation type="Hidden" effect="fade" start="100" end="0" time="300"/>
     </control>
     <control type="image">
       <color>shade</color>
@@ -42,8 +44,8 @@
         <width>1740</width>
         <height>10</height>
         <radius>5</radius>
-        <color>accent</color>
-        <focuscolor>accent</focuscolor>
+        <color>$VAR[Accent]</color>
+        <focuscolor>$VAR[Accent]</focuscolor>
         <trackcolor>playtrack</trackcolor>
         <knob size="40">text</knob>
         <chaptergap>4</chaptergap>
@@ -59,8 +61,8 @@
         <width>1740</width>
         <height>10</height>
         <radius>5</radius>
-        <color>accent</color>
-        <focuscolor>accent</focuscolor>
+        <color>$VAR[Accent]</color>
+        <focuscolor>$VAR[Accent]</focuscolor>
         <trackcolor>playtrack</trackcolor>
         <knob size="40">text</knob>
         <chaptergap>4</chaptergap>
@@ -80,7 +82,7 @@
           <width>960</width>
           <height>350</height>
           <animation type="Conditional" condition="Player.IsPaused + !Player.IsSeeking + !String.IsEqual(Player.Time,0:00)" effect="fade" start="100" end="0" delay="1700" time="400"/>
-          <animation type="Conditional" condition="Player.IsPaused + !Player.IsSeeking + !String.IsEqual(Player.Time,0:00) + !String.IsEmpty(Window.Property(back))" effect="fade" start="100" end="0" time="100"/>
+          <animation type="Conditional" condition="Player.IsPaused + !Player.IsSeeking + !String.IsEqual(Player.Time,0:00) + [!String.IsEmpty(Window.Property(back)) | Skin.HasSetting(calmpause)]" effect="fade" start="100" end="0" time="200"/>
           <include content="PlayerTitle"><param name="height" value="350"/><param name="logo" value="104"/><param name="font" value="plot"/><param name="lines" value="1"/><param name="about" value="false"/></include>
         </control>
         <!-- Paused for two seconds: what you are watching, with a few lines about it. Not at 0:00: a film that is still opening counts as paused. -->
@@ -89,10 +91,10 @@
           <top>200</top>
           <width>960</width>
           <height>606</height>
-          <visible>Player.IsPaused + !Player.IsSeeking + !String.IsEqual(Player.Time,0:00) + String.IsEmpty(Window.Property(back))</visible>
+          <visible>Player.IsPaused + !Player.IsSeeking + !String.IsEqual(Player.Time,0:00) + String.IsEmpty(Window.Property(back)) + !Skin.HasSetting(calmpause)</visible>
           <animation type="Visible" effect="fade" start="0" end="100" delay="2000" time="500"/>
           <animation type="Hidden" effect="fade" start="100" end="0" time="150"/>
-          <include content="PlayerTitle"><param name="height" value="606"/><param name="logo" value="150"/><param name="font" value="heading"/><param name="lines" value="7"/><param name="about" value="!String.IsEmpty(Skin.String(playplot)) + String.IsEqual(Skin.String(playid),Page.Id)"/></include>
+          <include content="PlayerTitle"><param name="height" value="606"/><param name="logo" value="150"/><param name="font" value="heading"/><param name="lines" value="7"/><param name="about" value="[!String.IsEmpty(Skin.String(playplot)) + String.IsEqual(Skin.String(playid),Page.Id)] + ![Skin.HasSetting(nospoil) + !String.IsEmpty(Page.Subtitle)]"/></include>
         </control>
         <!-- The same, back from a list: there at once. -->
         <control type="group">
@@ -100,10 +102,10 @@
           <top>200</top>
           <width>960</width>
           <height>606</height>
-          <visible>Player.IsPaused + !Player.IsSeeking + !String.IsEqual(Player.Time,0:00) + !String.IsEmpty(Window.Property(back))</visible>
+          <visible>Player.IsPaused + !Player.IsSeeking + !String.IsEqual(Player.Time,0:00) + !String.IsEmpty(Window.Property(back)) + !Skin.HasSetting(calmpause)</visible>
           <animation type="Visible" effect="fade" start="0" end="100" time="200"/>
           <animation type="Hidden" effect="fade" start="100" end="0" time="150"/>
-          <include content="PlayerTitle"><param name="height" value="606"/><param name="logo" value="150"/><param name="font" value="heading"/><param name="lines" value="7"/><param name="about" value="!String.IsEmpty(Skin.String(playplot)) + String.IsEqual(Skin.String(playid),Page.Id)"/></include>
+          <include content="PlayerTitle"><param name="height" value="606"/><param name="logo" value="150"/><param name="font" value="heading"/><param name="lines" value="7"/><param name="about" value="[!String.IsEmpty(Skin.String(playplot)) + String.IsEqual(Skin.String(playid),Page.Id)] + ![Skin.HasSetting(nospoil) + !String.IsEmpty(Page.Subtitle)]"/></include>
         </control>
 
         <!-- X-Ray comes by itself with the pause: who is on screen, bottom right. Nothing at all if it knows nobody. -->
@@ -564,7 +566,28 @@
             <texture>$INFO[ListItem.Art(thumb)]</texture>
             <aspectratio>scale</aspectratio>
             <fadetime>200</fadetime>
-          </control>
+          <visible>String.IsEmpty(Skin.String(square))</visible></control>
+        <control type="image">
+            <left>8</left>
+            <top>8</top>
+            <width>336</width>
+            <height>189</height>
+            <radius>6</radius>
+            <color>card</color>
+            <texture>$INFO[ListItem.Art(thumb)]</texture>
+            <aspectratio>scale</aspectratio>
+            <fadetime>200</fadetime>
+          <visible>String.IsEqual(Skin.String(square),6)</visible></control>
+        <control type="image">
+            <left>8</left>
+            <top>8</top>
+            <width>336</width>
+            <height>189</height>
+            <color>card</color>
+            <texture>$INFO[ListItem.Art(thumb)]</texture>
+            <aspectratio>scale</aspectratio>
+            <fadetime>200</fadetime>
+          <visible>String.IsEqual(Skin.String(square),1)</visible></control>
           <control type="image">
             <left>1</left>
             <top>1</top>
@@ -572,7 +595,24 @@
             <height>203</height>
             <radius>20</radius>
             <border size="4">focus</border>
-            <visible>ListItem.HasFocus</visible>
+            <visible>[ListItem.HasFocus] + String.IsEmpty(Skin.String(square))</visible>
+          </control>
+        <control type="image">
+            <left>1</left>
+            <top>1</top>
+            <width>350</width>
+            <height>203</height>
+            <radius>12</radius>
+            <border size="4">focus</border>
+            <visible>[ListItem.HasFocus] + String.IsEqual(Skin.String(square),6)</visible>
+          </control>
+        <control type="image">
+            <left>1</left>
+            <top>1</top>
+            <width>350</width>
+            <height>203</height>
+            <border size="4">focus</border>
+            <visible>[ListItem.HasFocus] + String.IsEqual(Skin.String(square),1)</visible>
           </control>
           <control type="label">
             <left>8</left>
@@ -637,7 +677,28 @@
             <texture>$INFO[ListItem.Art(poster)]</texture>
             <aspectratio>scale</aspectratio>
             <fadetime>200</fadetime>
-          </control>
+          <visible>String.IsEmpty(Skin.String(square))</visible></control>
+        <control type="image">
+            <left>8</left>
+            <top>8</top>
+            <width>200</width>
+            <height>300</height>
+            <radius>6</radius>
+            <color>card</color>
+            <texture>$INFO[ListItem.Art(poster)]</texture>
+            <aspectratio>scale</aspectratio>
+            <fadetime>200</fadetime>
+          <visible>String.IsEqual(Skin.String(square),6)</visible></control>
+        <control type="image">
+            <left>8</left>
+            <top>8</top>
+            <width>200</width>
+            <height>300</height>
+            <color>card</color>
+            <texture>$INFO[ListItem.Art(poster)]</texture>
+            <aspectratio>scale</aspectratio>
+            <fadetime>200</fadetime>
+          <visible>String.IsEqual(Skin.String(square),1)</visible></control>
           <control type="textbox">
             <left>22</left>
             <top>8</top>
@@ -658,7 +719,24 @@
             <height>314</height>
             <radius>20</radius>
             <border size="4">focus</border>
-            <visible>ListItem.HasFocus</visible>
+            <visible>[ListItem.HasFocus] + String.IsEmpty(Skin.String(square))</visible>
+          </control>
+        <control type="image">
+            <left>1</left>
+            <top>1</top>
+            <width>214</width>
+            <height>314</height>
+            <radius>12</radius>
+            <border size="4">focus</border>
+            <visible>[ListItem.HasFocus] + String.IsEqual(Skin.String(square),6)</visible>
+          </control>
+        <control type="image">
+            <left>1</left>
+            <top>1</top>
+            <width>214</width>
+            <height>314</height>
+            <border size="4">focus</border>
+            <visible>[ListItem.HasFocus] + String.IsEqual(Skin.String(square),1)</visible>
           </control>
         </itemlayout>
       </control>

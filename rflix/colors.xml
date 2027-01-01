@@ -65,4 +65,11 @@
   <!-- Over the small posters in the big card that you are not on. -->
   <color name="posterrest">6B000000</color>
   <color name="previewground">FF0E0E10</color>
+  <!-- The choices for the background and for the bars. -->
+  <color name="accentblue">FF2F8CFF</color>
+  <color name="accentgreen">FF23C16B</color>
+  <color name="accentgold">FFF0B429</color>
+  <color name="darktop">E0000000</color>
+  <color name="darkbottom">F4000000</color>
+  <color name="darkdusk">FF1E1E1E</color>
 </colors>

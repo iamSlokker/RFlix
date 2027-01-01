@@ -17,11 +17,11 @@
       <aspectratio>scale</aspectratio>
       <blur>90</blur>
       <fadetime wait="300">500</fadetime>
-    </control>
+    <visible>!String.IsEqual(Skin.String(ground),black)</visible></control>
     <control type="gradient">
       <direction>down</direction>
-      <from>washtop</from>
-      <to>washbottom</to>
+      <from>$VAR[WashTop]</from>
+      <to>$VAR[WashBottom]</to>
     </control>
   </background>
 
@@ -58,7 +58,20 @@
           <texture>$INFO[Page.Art(thumb)]</texture>
           <aspectratio>scale</aspectratio>
           <fadetime>250</fadetime>
-        </control>
+        <visible>String.IsEmpty(Skin.String(square))</visible></control>
+        <control type="image">
+          <radius>10</radius>
+          <color>card</color>
+          <texture>$INFO[Page.Art(thumb)]</texture>
+          <aspectratio>scale</aspectratio>
+          <fadetime>250</fadetime>
+        <visible>String.IsEqual(Skin.String(square),6)</visible></control>
+        <control type="image">
+          <color>card</color>
+          <texture>$INFO[Page.Art(thumb)]</texture>
+          <aspectratio>scale</aspectratio>
+          <fadetime>250</fadetime>
+        <visible>String.IsEqual(Skin.String(square),1)</visible></control>
         <control type="icon">
           <left>80</left>
           <top>120</top>
@@ -80,7 +93,7 @@
           <width>6</width>
           <height>28</height>
           <radius>3</radius>
-          <color>accent</color>
+          <color>$VAR[Accent]</color>
           <visible>!String.IsEmpty(Page.Subtitle)</visible>
         </control>
         <control type="label">
@@ -218,15 +231,15 @@
           <font>heading</font>
           <label>$LOCALIZE[Movies]</label>
         </control>
-        <control type="list" id="51"><animation type="Conditional" condition="String.IsEqual(Skin.String(selector),spot) + Control.HasFocus(51)" effect="fade" start="100" end="38" time="240"/>
-          <onfocus condition="!String.IsEqual(Skin.String(holdat),card)">Skin.SetString(holdat,card)</onfocus>
-          <left>82</left>
+        <control type="list" id="51"><animation type="Conditional" condition="String.IsEqual(Skin.String(selector),spot) + Control.HasFocus(51) + !Skin.HasSetting(plain)" effect="fade" start="100" end="38" time="240"/>
+          <onfocus condition="!String.IsEqual(Skin.String(holdat),card) + !Skin.HasSetting(plain)">Skin.SetString(holdat,card)</onfocus><onfocus condition="Skin.HasSetting(plain) + !String.IsEmpty(Skin.String(holdat))">Skin.Reset(holdat)</onfocus>
+          <left>70</left>
           <top>52</top>
-          <width>1760</width>
+          <width>1772</width>
           <height>316</height>
           <content>person.movies</content>
-          <focusposition>0</focusposition>
-          <padding start="0" end="1100"/>
+          <focusposition>12</focusposition>
+          <padding start="12" end="1100"/>
           <scrolltime>280</scrolltime>
           <onleft>noop</onleft>
           <onright>noop</onright>
@@ -237,15 +250,12 @@
           <itemlayout width="220" height="316">
             <include content="RowPoster"/>
           </itemlayout>
-          <focusedlayout width="660" height="316" condition="Container(51).HasFocus">
+          <focusedlayout width="660" height="316" condition="[Container(51).HasFocus] + !Skin.HasSetting(plain)">
             <include content="BehindCard"/>
-          </focusedlayout>
-          <focusedlayout width="220" height="316">
-            <include content="RowPoster"/>
           </focusedlayout>
         </control>
         <include content="OpenCardAt"><param name="id" value="51"/><param name="top" value="60"/><param name="open" value="Container(51).HasFocus"/><param name="framed" value="Container(51).HasFocus"/></include>
-        <include content="RowWords"><param name="top" value="386"/><param name="of" value="Container(51)"/><param name="shown" value="Container(51).HasFocus"/></include>
+        <include content="RowWords"><param name="top" value="386"/><param name="of" value="Container(51)"/><param name="year" value="$VAR[Year51]"/><param name="shown" value="Container(51).HasFocus"/></include>
       </control>
 
       <!-- Someone without films has the shows in their place, 40 higher. Out of sight from the start, or they would flash up when
@@ -266,15 +276,15 @@
           <font>heading</font>
           <label>$LOCALIZE[Shows]</label>
         </control>
-        <control type="list" id="52"><animation type="Conditional" condition="String.IsEqual(Skin.String(selector),spot) + Control.HasFocus(52)" effect="fade" start="100" end="38" time="240"/>
-          <onfocus condition="!String.IsEqual(Skin.String(holdat),card)">Skin.SetString(holdat,card)</onfocus>
-          <left>82</left>
+        <control type="list" id="52"><animation type="Conditional" condition="String.IsEqual(Skin.String(selector),spot) + Control.HasFocus(52) + !Skin.HasSetting(plain)" effect="fade" start="100" end="38" time="240"/>
+          <onfocus condition="!String.IsEqual(Skin.String(holdat),card) + !Skin.HasSetting(plain)">Skin.SetString(holdat,card)</onfocus><onfocus condition="Skin.HasSetting(plain) + !String.IsEmpty(Skin.String(holdat))">Skin.Reset(holdat)</onfocus>
+          <left>70</left>
           <top>52</top>
-          <width>1760</width>
+          <width>1772</width>
           <height>316</height>
           <content>person.shows</content>
-          <focusposition>0</focusposition>
-          <padding start="0" end="1100"/>
+          <focusposition>12</focusposition>
+          <padding start="12" end="1100"/>
           <scrolltime>280</scrolltime>
           <onleft>noop</onleft>
           <onright>noop</onright>
@@ -285,15 +295,12 @@
           <itemlayout width="220" height="316">
             <include content="RowPoster"/>
           </itemlayout>
-          <focusedlayout width="660" height="316" condition="Container(52).HasFocus">
+          <focusedlayout width="660" height="316" condition="[Container(52).HasFocus] + !Skin.HasSetting(plain)">
             <include content="BehindCard"/>
-          </focusedlayout>
-          <focusedlayout width="220" height="316">
-            <include content="RowPoster"/>
           </focusedlayout>
         </control>
         <include content="OpenCardAt"><param name="id" value="52"/><param name="top" value="60"/><param name="open" value="Container(52).HasFocus"/><param name="framed" value="Container(52).HasFocus"/></include>
-        <include content="RowWords"><param name="top" value="386"/><param name="of" value="Container(52)"/><param name="shown" value="Container(52).HasFocus"/></include>
+        <include content="RowWords"><param name="top" value="386"/><param name="of" value="Container(52)"/><param name="year" value="$VAR[Year52]"/><param name="shown" value="Container(52).HasFocus"/></include>
       </control>
     </control>
 

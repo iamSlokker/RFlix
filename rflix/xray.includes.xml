@@ -309,7 +309,28 @@
         <texture>$INFO[ListItem.Art(thumb)]</texture>
         <aspectratio>scale</aspectratio>
         <fadetime>200</fadetime>
-      </control>
+      <visible>String.IsEmpty(Skin.String(square))</visible></control>
+        <control type="image">
+        <left>8</left>
+        <top>8</top>
+        <width>180</width>
+        <height>240</height>
+        <radius>6</radius>
+        <color>card</color>
+        <texture>$INFO[ListItem.Art(thumb)]</texture>
+        <aspectratio>scale</aspectratio>
+        <fadetime>200</fadetime>
+      <visible>String.IsEqual(Skin.String(square),6)</visible></control>
+        <control type="image">
+        <left>8</left>
+        <top>8</top>
+        <width>180</width>
+        <height>240</height>
+        <color>card</color>
+        <texture>$INFO[ListItem.Art(thumb)]</texture>
+        <aspectratio>scale</aspectratio>
+        <fadetime>200</fadetime>
+      <visible>String.IsEqual(Skin.String(square),1)</visible></control>
       <control type="icon">
         <left>66</left>
         <top>96</top>
@@ -326,7 +347,24 @@
         <height>254</height>
         <radius>20</radius>
         <border size="4">focus</border>
-        <visible>ListItem.HasFocus</visible>
+        <visible>[ListItem.HasFocus] + String.IsEmpty(Skin.String(square))</visible>
+      </control>
+        <control type="image">
+        <left>1</left>
+        <top>1</top>
+        <width>194</width>
+        <height>254</height>
+        <radius>12</radius>
+        <border size="4">focus</border>
+        <visible>[ListItem.HasFocus] + String.IsEqual(Skin.String(square),6)</visible>
+      </control>
+        <control type="image">
+        <left>1</left>
+        <top>1</top>
+        <width>194</width>
+        <height>254</height>
+        <border size="4">focus</border>
+        <visible>[ListItem.HasFocus] + String.IsEqual(Skin.String(square),1)</visible>
       </control>
       <control type="grouplist">
         <left>8</left>

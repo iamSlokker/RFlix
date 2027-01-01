@@ -133,64 +133,64 @@
     <value condition="String.IsEqual(ListItem.Label2,20)">$INFO[Container(8720).ListItem.Art(poster)]</value>
   </variable>
   <variable name="ContinueArt">
-    <value condition="String.IsEqual(ListItem.Label2,1) + !String.IsEmpty(Container(871).ListItem.EpisodeNumber) + !String.IsEmpty(Container(871).ListItem.Art(thumb))">$INFO[Container(871).ListItem.Art(thumb)]</value>
+    <value condition="String.IsEqual(ListItem.Label2,1) + !String.IsEmpty(Container(871).ListItem.EpisodeNumber) + !String.IsEmpty(Container(871).ListItem.Art(thumb)) + !Skin.HasSetting(nospoil)">$INFO[Container(871).ListItem.Art(thumb)]</value>
     <value condition="String.IsEqual(ListItem.Label2,1) + !String.IsEmpty(Container(871).ListItem.Art(fanart))">$INFO[Container(871).ListItem.Art(fanart)]</value>
     <value condition="String.IsEqual(ListItem.Label2,1)">$INFO[Container(871).ListItem.Art(thumb)]</value>
-    <value condition="String.IsEqual(ListItem.Label2,2) + !String.IsEmpty(Container(872).ListItem.EpisodeNumber) + !String.IsEmpty(Container(872).ListItem.Art(thumb))">$INFO[Container(872).ListItem.Art(thumb)]</value>
+    <value condition="String.IsEqual(ListItem.Label2,2) + !String.IsEmpty(Container(872).ListItem.EpisodeNumber) + !String.IsEmpty(Container(872).ListItem.Art(thumb)) + !Skin.HasSetting(nospoil)">$INFO[Container(872).ListItem.Art(thumb)]</value>
     <value condition="String.IsEqual(ListItem.Label2,2) + !String.IsEmpty(Container(872).ListItem.Art(fanart))">$INFO[Container(872).ListItem.Art(fanart)]</value>
     <value condition="String.IsEqual(ListItem.Label2,2)">$INFO[Container(872).ListItem.Art(thumb)]</value>
-    <value condition="String.IsEqual(ListItem.Label2,3) + !String.IsEmpty(Container(873).ListItem.EpisodeNumber) + !String.IsEmpty(Container(873).ListItem.Art(thumb))">$INFO[Container(873).ListItem.Art(thumb)]</value>
+    <value condition="String.IsEqual(ListItem.Label2,3) + !String.IsEmpty(Container(873).ListItem.EpisodeNumber) + !String.IsEmpty(Container(873).ListItem.Art(thumb)) + !Skin.HasSetting(nospoil)">$INFO[Container(873).ListItem.Art(thumb)]</value>
     <value condition="String.IsEqual(ListItem.Label2,3) + !String.IsEmpty(Container(873).ListItem.Art(fanart))">$INFO[Container(873).ListItem.Art(fanart)]</value>
     <value condition="String.IsEqual(ListItem.Label2,3)">$INFO[Container(873).ListItem.Art(thumb)]</value>
-    <value condition="String.IsEqual(ListItem.Label2,4) + !String.IsEmpty(Container(874).ListItem.EpisodeNumber) + !String.IsEmpty(Container(874).ListItem.Art(thumb))">$INFO[Container(874).ListItem.Art(thumb)]</value>
+    <value condition="String.IsEqual(ListItem.Label2,4) + !String.IsEmpty(Container(874).ListItem.EpisodeNumber) + !String.IsEmpty(Container(874).ListItem.Art(thumb)) + !Skin.HasSetting(nospoil)">$INFO[Container(874).ListItem.Art(thumb)]</value>
     <value condition="String.IsEqual(ListItem.Label2,4) + !String.IsEmpty(Container(874).ListItem.Art(fanart))">$INFO[Container(874).ListItem.Art(fanart)]</value>
     <value condition="String.IsEqual(ListItem.Label2,4)">$INFO[Container(874).ListItem.Art(thumb)]</value>
-    <value condition="String.IsEqual(ListItem.Label2,5) + !String.IsEmpty(Container(875).ListItem.EpisodeNumber) + !String.IsEmpty(Container(875).ListItem.Art(thumb))">$INFO[Container(875).ListItem.Art(thumb)]</value>
+    <value condition="String.IsEqual(ListItem.Label2,5) + !String.IsEmpty(Container(875).ListItem.EpisodeNumber) + !String.IsEmpty(Container(875).ListItem.Art(thumb)) + !Skin.HasSetting(nospoil)">$INFO[Container(875).ListItem.Art(thumb)]</value>
     <value condition="String.IsEqual(ListItem.Label2,5) + !String.IsEmpty(Container(875).ListItem.Art(fanart))">$INFO[Container(875).ListItem.Art(fanart)]</value>
     <value condition="String.IsEqual(ListItem.Label2,5)">$INFO[Container(875).ListItem.Art(thumb)]</value>
-    <value condition="String.IsEqual(ListItem.Label2,6) + !String.IsEmpty(Container(876).ListItem.EpisodeNumber) + !String.IsEmpty(Container(876).ListItem.Art(thumb))">$INFO[Container(876).ListItem.Art(thumb)]</value>
+    <value condition="String.IsEqual(ListItem.Label2,6) + !String.IsEmpty(Container(876).ListItem.EpisodeNumber) + !String.IsEmpty(Container(876).ListItem.Art(thumb)) + !Skin.HasSetting(nospoil)">$INFO[Container(876).ListItem.Art(thumb)]</value>
     <value condition="String.IsEqual(ListItem.Label2,6) + !String.IsEmpty(Container(876).ListItem.Art(fanart))">$INFO[Container(876).ListItem.Art(fanart)]</value>
     <value condition="String.IsEqual(ListItem.Label2,6)">$INFO[Container(876).ListItem.Art(thumb)]</value>
-    <value condition="String.IsEqual(ListItem.Label2,7) + !String.IsEmpty(Container(877).ListItem.EpisodeNumber) + !String.IsEmpty(Container(877).ListItem.Art(thumb))">$INFO[Container(877).ListItem.Art(thumb)]</value>
+    <value condition="String.IsEqual(ListItem.Label2,7) + !String.IsEmpty(Container(877).ListItem.EpisodeNumber) + !String.IsEmpty(Container(877).ListItem.Art(thumb)) + !Skin.HasSetting(nospoil)">$INFO[Container(877).ListItem.Art(thumb)]</value>
     <value condition="String.IsEqual(ListItem.Label2,7) + !String.IsEmpty(Container(877).ListItem.Art(fanart))">$INFO[Container(877).ListItem.Art(fanart)]</value>
     <value condition="String.IsEqual(ListItem.Label2,7)">$INFO[Container(877).ListItem.Art(thumb)]</value>
-    <value condition="String.IsEqual(ListItem.Label2,8) + !String.IsEmpty(Container(878).ListItem.EpisodeNumber) + !String.IsEmpty(Container(878).ListItem.Art(thumb))">$INFO[Container(878).ListItem.Art(thumb)]</value>
+    <value condition="String.IsEqual(ListItem.Label2,8) + !String.IsEmpty(Container(878).ListItem.EpisodeNumber) + !String.IsEmpty(Container(878).ListItem.Art(thumb)) + !Skin.HasSetting(nospoil)">$INFO[Container(878).ListItem.Art(thumb)]</value>
     <value condition="String.IsEqual(ListItem.Label2,8) + !String.IsEmpty(Container(878).ListItem.Art(fanart))">$INFO[Container(878).ListItem.Art(fanart)]</value>
     <value condition="String.IsEqual(ListItem.Label2,8)">$INFO[Container(878).ListItem.Art(thumb)]</value>
-    <value condition="String.IsEqual(ListItem.Label2,9) + !String.IsEmpty(Container(879).ListItem.EpisodeNumber) + !String.IsEmpty(Container(879).ListItem.Art(thumb))">$INFO[Container(879).ListItem.Art(thumb)]</value>
+    <value condition="String.IsEqual(ListItem.Label2,9) + !String.IsEmpty(Container(879).ListItem.EpisodeNumber) + !String.IsEmpty(Container(879).ListItem.Art(thumb)) + !Skin.HasSetting(nospoil)">$INFO[Container(879).ListItem.Art(thumb)]</value>
     <value condition="String.IsEqual(ListItem.Label2,9) + !String.IsEmpty(Container(879).ListItem.Art(fanart))">$INFO[Container(879).ListItem.Art(fanart)]</value>
     <value condition="String.IsEqual(ListItem.Label2,9)">$INFO[Container(879).ListItem.Art(thumb)]</value>
-    <value condition="String.IsEqual(ListItem.Label2,10) + !String.IsEmpty(Container(8710).ListItem.EpisodeNumber) + !String.IsEmpty(Container(8710).ListItem.Art(thumb))">$INFO[Container(8710).ListItem.Art(thumb)]</value>
+    <value condition="String.IsEqual(ListItem.Label2,10) + !String.IsEmpty(Container(8710).ListItem.EpisodeNumber) + !String.IsEmpty(Container(8710).ListItem.Art(thumb)) + !Skin.HasSetting(nospoil)">$INFO[Container(8710).ListItem.Art(thumb)]</value>
     <value condition="String.IsEqual(ListItem.Label2,10) + !String.IsEmpty(Container(8710).ListItem.Art(fanart))">$INFO[Container(8710).ListItem.Art(fanart)]</value>
     <value condition="String.IsEqual(ListItem.Label2,10)">$INFO[Container(8710).ListItem.Art(thumb)]</value>
-    <value condition="String.IsEqual(ListItem.Label2,11) + !String.IsEmpty(Container(8711).ListItem.EpisodeNumber) + !String.IsEmpty(Container(8711).ListItem.Art(thumb))">$INFO[Container(8711).ListItem.Art(thumb)]</value>
+    <value condition="String.IsEqual(ListItem.Label2,11) + !String.IsEmpty(Container(8711).ListItem.EpisodeNumber) + !String.IsEmpty(Container(8711).ListItem.Art(thumb)) + !Skin.HasSetting(nospoil)">$INFO[Container(8711).ListItem.Art(thumb)]</value>
     <value condition="String.IsEqual(ListItem.Label2,11) + !String.IsEmpty(Container(8711).ListItem.Art(fanart))">$INFO[Container(8711).ListItem.Art(fanart)]</value>
     <value condition="String.IsEqual(ListItem.Label2,11)">$INFO[Container(8711).ListItem.Art(thumb)]</value>
-    <value condition="String.IsEqual(ListItem.Label2,12) + !String.IsEmpty(Container(8712).ListItem.EpisodeNumber) + !String.IsEmpty(Container(8712).ListItem.Art(thumb))">$INFO[Container(8712).ListItem.Art(thumb)]</value>
+    <value condition="String.IsEqual(ListItem.Label2,12) + !String.IsEmpty(Container(8712).ListItem.EpisodeNumber) + !String.IsEmpty(Container(8712).ListItem.Art(thumb)) + !Skin.HasSetting(nospoil)">$INFO[Container(8712).ListItem.Art(thumb)]</value>
     <value condition="String.IsEqual(ListItem.Label2,12) + !String.IsEmpty(Container(8712).ListItem.Art(fanart))">$INFO[Container(8712).ListItem.Art(fanart)]</value>
     <value condition="String.IsEqual(ListItem.Label2,12)">$INFO[Container(8712).ListItem.Art(thumb)]</value>
-    <value condition="String.IsEqual(ListItem.Label2,13) + !String.IsEmpty(Container(8713).ListItem.EpisodeNumber) + !String.IsEmpty(Container(8713).ListItem.Art(thumb))">$INFO[Container(8713).ListItem.Art(thumb)]</value>
+    <value condition="String.IsEqual(ListItem.Label2,13) + !String.IsEmpty(Container(8713).ListItem.EpisodeNumber) + !String.IsEmpty(Container(8713).ListItem.Art(thumb)) + !Skin.HasSetting(nospoil)">$INFO[Container(8713).ListItem.Art(thumb)]</value>
     <value condition="String.IsEqual(ListItem.Label2,13) + !String.IsEmpty(Container(8713).ListItem.Art(fanart))">$INFO[Container(8713).ListItem.Art(fanart)]</value>
     <value condition="String.IsEqual(ListItem.Label2,13)">$INFO[Container(8713).ListItem.Art(thumb)]</value>
-    <value condition="String.IsEqual(ListItem.Label2,14) + !String.IsEmpty(Container(8714).ListItem.EpisodeNumber) + !String.IsEmpty(Container(8714).ListItem.Art(thumb))">$INFO[Container(8714).ListItem.Art(thumb)]</value>
+    <value condition="String.IsEqual(ListItem.Label2,14) + !String.IsEmpty(Container(8714).ListItem.EpisodeNumber) + !String.IsEmpty(Container(8714).ListItem.Art(thumb)) + !Skin.HasSetting(nospoil)">$INFO[Container(8714).ListItem.Art(thumb)]</value>
     <value condition="String.IsEqual(ListItem.Label2,14) + !String.IsEmpty(Container(8714).ListItem.Art(fanart))">$INFO[Container(8714).ListItem.Art(fanart)]</value>
     <value condition="String.IsEqual(ListItem.Label2,14)">$INFO[Container(8714).ListItem.Art(thumb)]</value>
-    <value condition="String.IsEqual(ListItem.Label2,15) + !String.IsEmpty(Container(8715).ListItem.EpisodeNumber) + !String.IsEmpty(Container(8715).ListItem.Art(thumb))">$INFO[Container(8715).ListItem.Art(thumb)]</value>
+    <value condition="String.IsEqual(ListItem.Label2,15) + !String.IsEmpty(Container(8715).ListItem.EpisodeNumber) + !String.IsEmpty(Container(8715).ListItem.Art(thumb)) + !Skin.HasSetting(nospoil)">$INFO[Container(8715).ListItem.Art(thumb)]</value>
     <value condition="String.IsEqual(ListItem.Label2,15) + !String.IsEmpty(Container(8715).ListItem.Art(fanart))">$INFO[Container(8715).ListItem.Art(fanart)]</value>
     <value condition="String.IsEqual(ListItem.Label2,15)">$INFO[Container(8715).ListItem.Art(thumb)]</value>
-    <value condition="String.IsEqual(ListItem.Label2,16) + !String.IsEmpty(Container(8716).ListItem.EpisodeNumber) + !String.IsEmpty(Container(8716).ListItem.Art(thumb))">$INFO[Container(8716).ListItem.Art(thumb)]</value>
+    <value condition="String.IsEqual(ListItem.Label2,16) + !String.IsEmpty(Container(8716).ListItem.EpisodeNumber) + !String.IsEmpty(Container(8716).ListItem.Art(thumb)) + !Skin.HasSetting(nospoil)">$INFO[Container(8716).ListItem.Art(thumb)]</value>
     <value condition="String.IsEqual(ListItem.Label2,16) + !String.IsEmpty(Container(8716).ListItem.Art(fanart))">$INFO[Container(8716).ListItem.Art(fanart)]</value>
     <value condition="String.IsEqual(ListItem.Label2,16)">$INFO[Container(8716).ListItem.Art(thumb)]</value>
-    <value condition="String.IsEqual(ListItem.Label2,17) + !String.IsEmpty(Container(8717).ListItem.EpisodeNumber) + !String.IsEmpty(Container(8717).ListItem.Art(thumb))">$INFO[Container(8717).ListItem.Art(thumb)]</value>
+    <value condition="String.IsEqual(ListItem.Label2,17) + !String.IsEmpty(Container(8717).ListItem.EpisodeNumber) + !String.IsEmpty(Container(8717).ListItem.Art(thumb)) + !Skin.HasSetting(nospoil)">$INFO[Container(8717).ListItem.Art(thumb)]</value>
     <value condition="String.IsEqual(ListItem.Label2,17) + !String.IsEmpty(Container(8717).ListItem.Art(fanart))">$INFO[Container(8717).ListItem.Art(fanart)]</value>
     <value condition="String.IsEqual(ListItem.Label2,17)">$INFO[Container(8717).ListItem.Art(thumb)]</value>
-    <value condition="String.IsEqual(ListItem.Label2,18) + !String.IsEmpty(Container(8718).ListItem.EpisodeNumber) + !String.IsEmpty(Container(8718).ListItem.Art(thumb))">$INFO[Container(8718).ListItem.Art(thumb)]</value>
+    <value condition="String.IsEqual(ListItem.Label2,18) + !String.IsEmpty(Container(8718).ListItem.EpisodeNumber) + !String.IsEmpty(Container(8718).ListItem.Art(thumb)) + !Skin.HasSetting(nospoil)">$INFO[Container(8718).ListItem.Art(thumb)]</value>
     <value condition="String.IsEqual(ListItem.Label2,18) + !String.IsEmpty(Container(8718).ListItem.Art(fanart))">$INFO[Container(8718).ListItem.Art(fanart)]</value>
     <value condition="String.IsEqual(ListItem.Label2,18)">$INFO[Container(8718).ListItem.Art(thumb)]</value>
-    <value condition="String.IsEqual(ListItem.Label2,19) + !String.IsEmpty(Container(8719).ListItem.EpisodeNumber) + !String.IsEmpty(Container(8719).ListItem.Art(thumb))">$INFO[Container(8719).ListItem.Art(thumb)]</value>
+    <value condition="String.IsEqual(ListItem.Label2,19) + !String.IsEmpty(Container(8719).ListItem.EpisodeNumber) + !String.IsEmpty(Container(8719).ListItem.Art(thumb)) + !Skin.HasSetting(nospoil)">$INFO[Container(8719).ListItem.Art(thumb)]</value>
     <value condition="String.IsEqual(ListItem.Label2,19) + !String.IsEmpty(Container(8719).ListItem.Art(fanart))">$INFO[Container(8719).ListItem.Art(fanart)]</value>
     <value condition="String.IsEqual(ListItem.Label2,19)">$INFO[Container(8719).ListItem.Art(thumb)]</value>
-    <value condition="String.IsEqual(ListItem.Label2,20) + !String.IsEmpty(Container(8720).ListItem.EpisodeNumber) + !String.IsEmpty(Container(8720).ListItem.Art(thumb))">$INFO[Container(8720).ListItem.Art(thumb)]</value>
+    <value condition="String.IsEqual(ListItem.Label2,20) + !String.IsEmpty(Container(8720).ListItem.EpisodeNumber) + !String.IsEmpty(Container(8720).ListItem.Art(thumb)) + !Skin.HasSetting(nospoil)">$INFO[Container(8720).ListItem.Art(thumb)]</value>
     <value condition="String.IsEqual(ListItem.Label2,20) + !String.IsEmpty(Container(8720).ListItem.Art(fanart))">$INFO[Container(8720).ListItem.Art(fanart)]</value>
     <value condition="String.IsEqual(ListItem.Label2,20)">$INFO[Container(8720).ListItem.Art(thumb)]</value>
   </variable>
@@ -325,12 +325,12 @@
   </variable>
   <!-- What the open card shows: the picture of the episode, or the film's own wide one. -->
   <variable name="Open50Art">
-    <value condition="!String.IsEmpty(Container(50).ListItem.EpisodeNumber) + !String.IsEmpty(Container(50).ListItem.Art(thumb))">$INFO[Container(50).ListItem.Art(thumb)]</value>
+    <value condition="!String.IsEmpty(Container(50).ListItem.EpisodeNumber) + !String.IsEmpty(Container(50).ListItem.Art(thumb)) + !Skin.HasSetting(nospoil)">$INFO[Container(50).ListItem.Art(thumb)]</value>
     <value condition="!String.IsEmpty(Container(50).ListItem.Art(fanart))">$INFO[Container(50).ListItem.Art(fanart)]</value>
     <value>$INFO[Container(50).ListItem.Art(thumb)]</value>
   </variable>
   <variable name="Open52Art">
-    <value condition="!String.IsEmpty(Container(52).ListItem.EpisodeNumber) + !String.IsEmpty(Container(52).ListItem.Art(thumb))">$INFO[Container(52).ListItem.Art(thumb)]</value>
+    <value condition="!String.IsEmpty(Container(52).ListItem.EpisodeNumber) + !String.IsEmpty(Container(52).ListItem.Art(thumb)) + !Skin.HasSetting(nospoil)">$INFO[Container(52).ListItem.Art(thumb)]</value>
     <value condition="!String.IsEmpty(Container(52).ListItem.Art(fanart))">$INFO[Container(52).ListItem.Art(fanart)]</value>
     <value>$INFO[Container(52).ListItem.Art(thumb)]</value>
   </variable>
@@ -348,7 +348,7 @@
         <texture>$PARAM[art]</texture>
         <aspectratio>scale</aspectratio>
         <colordiffuse>clear</colordiffuse>
-        <visible>$PARAM[near]</visible>
+        <visible>[$PARAM[near]] + !Skin.HasSetting(plain)</visible>
         <animation type="Conditional" condition="true" effect="zoom" start="1" end="1" time="0"/>
       </control>
       <control type="image">
@@ -357,7 +357,7 @@
         <texture>$PARAM[logo]</texture>
         <aspectratio>keep</aspectratio>
         <colordiffuse>clear</colordiffuse>
-        <visible>$PARAM[near]</visible>
+        <visible>[$PARAM[near]] + !Skin.HasSetting(plain)</visible>
         <animation type="Conditional" condition="true" effect="zoom" start="1" end="1" time="0"/>
       </control>
     </definition>
@@ -386,8 +386,34 @@
         <texture>$PARAM[poster]</texture>
         <aspectratio>scale</aspectratio>
         <fadetime>200</fadetime>
-        <animation type="Conditional" condition="String.IsEqual(Skin.String(selector),spot) + [$PARAM[row]]" effect="fade" start="100" end="38" time="240"/>
-      </control>
+        <animation type="Conditional" condition="String.IsEqual(Skin.String(selector),pop) + Skin.HasSetting(plain) + [$PARAM[row]] + ListItem.IsSelected" effect="zoom" start="100" end="106" center="108,158" time="300" tween="back" easing="out"/>
+        <animation type="Conditional" condition="String.IsEqual(Skin.String(selector),spot) + [$PARAM[row]] + ![Skin.HasSetting(plain) + ListItem.IsSelected]" effect="fade" start="100" end="38" time="240"/>
+      <visible>String.IsEmpty(Skin.String(square))</visible></control>
+        <control type="image">
+        <left>8</left>
+        <top>8</top>
+        <width>200</width>
+        <height>300</height>
+        <radius>6</radius>
+        <color>card</color>
+        <texture>$PARAM[poster]</texture>
+        <aspectratio>scale</aspectratio>
+        <fadetime>200</fadetime>
+        <animation type="Conditional" condition="String.IsEqual(Skin.String(selector),pop) + Skin.HasSetting(plain) + [$PARAM[row]] + ListItem.IsSelected" effect="zoom" start="100" end="106" center="108,158" time="300" tween="back" easing="out"/>
+        <animation type="Conditional" condition="String.IsEqual(Skin.String(selector),spot) + [$PARAM[row]] + ![Skin.HasSetting(plain) + ListItem.IsSelected]" effect="fade" start="100" end="38" time="240"/>
+      <visible>String.IsEqual(Skin.String(square),6)</visible></control>
+        <control type="image">
+        <left>8</left>
+        <top>8</top>
+        <width>200</width>
+        <height>300</height>
+        <color>card</color>
+        <texture>$PARAM[poster]</texture>
+        <aspectratio>scale</aspectratio>
+        <fadetime>200</fadetime>
+        <animation type="Conditional" condition="String.IsEqual(Skin.String(selector),pop) + Skin.HasSetting(plain) + [$PARAM[row]] + ListItem.IsSelected" effect="zoom" start="100" end="106" center="108,158" time="300" tween="back" easing="out"/>
+        <animation type="Conditional" condition="String.IsEqual(Skin.String(selector),spot) + [$PARAM[row]] + ![Skin.HasSetting(plain) + ListItem.IsSelected]" effect="fade" start="100" end="38" time="240"/>
+      <visible>String.IsEqual(Skin.String(square),1)</visible></control>
       <control type="textbox">
         <left>22</left>
         <top>8</top>
@@ -407,7 +433,7 @@
         <top>8</top>
         <width>200</width>
         <height>374</height>
-        <visible>![$PARAM[row] + ListItem.IsSelected]</visible>
+        <visible>![$PARAM[row] + ListItem.IsSelected + !Skin.HasSetting(plain)]</visible>
         <animation type="Visible" effect="fade" start="0" end="100" delay="240" time="160"/>
         <!-- The grey part on its own: under one percent there is no red one yet. -->
         <control type="image">
@@ -425,7 +451,7 @@
           <font>info</font>
           <textcolor>grey</textcolor>
           <label>$PARAM[under]</label>
-          <visible>$PARAM[begun]</visible>
+          <visible>$PARAM[begun] + !String.IsEqual(Skin.String(words),none)</visible>
         </control>
         <control type="label">
           <top>309</top>
@@ -434,7 +460,7 @@
           <font>info</font>
           <textcolor>grey</textcolor>
           <label>$PARAM[under]</label>
-          <visible>![$PARAM[begun]] + !ListItem.IsSeeAll</visible>
+          <visible>![$PARAM[begun]] + !ListItem.IsSeeAll + !String.IsEqual(Skin.String(words),none)</visible>
         </control>
       </control>
     </definition>
@@ -448,7 +474,7 @@
         <top>318</top>
         <height>6</height>
         <radius>3</radius>
-        <color>accent</color>
+        <color>$VAR[Accent]</color>
         <trackcolor>none</trackcolor>
         <info>$PARAM[info]</info>
         <visible>$PARAM[shown]</visible>
@@ -472,7 +498,7 @@
         <height>40</height>
         <orientation>horizontal</orientation>
         <itemgap>14</itemgap>
-        <visible>$PARAM[shown]</visible>
+        <visible>[$PARAM[shown]] + !String.IsEqual(Skin.String(words),none)</visible>
         <control type="label">
           <width>auto</width>
           <height>40</height>
@@ -503,7 +529,7 @@
         <top>378</top>
         <width>640</width>
         <height>6</height>
-        <visible>$PARAM[row] + Container($PARAM[id]).ListItem.IsResumable</visible>
+        <visible>$PARAM[row] + Container($PARAM[id]).ListItem.IsResumable + !Skin.HasSetting(plain)</visible>
         <animation type="Visible" effect="fade" start="0" end="100" delay="60" time="160"/>
         <animation type="Hidden" effect="fade" start="100" end="0" time="100"/>
         <control type="image">
@@ -512,7 +538,7 @@
         </control>
         <control type="progress">
           <radius>3</radius>
-          <color>accent</color>
+          <color>$VAR[Accent]</color>
           <trackcolor>none</trackcolor>
           <info>Container($PARAM[id]).ListItem.PercentPlayed</info>
         </control>
@@ -522,6 +548,8 @@
 
   <!-- What the selected one is about. -->
   <include name="RowPlot">
+    <param name="drop" default="38"/>
+    <param name="text"/>
     <param name="top"/>
     <param name="id"/>
     <param name="shown"/>
@@ -531,8 +559,9 @@
         <top>$PARAM[top]</top>
         <width>1140</width>
         <maxlines>2</maxlines>
-        <label>$INFO[Container($PARAM[id]).ListItem.Plot]</label>
-        <visible>$PARAM[shown]</visible>
+        <label>$PARAM[text]</label>
+        <visible>$PARAM[shown] + String.IsEmpty(Skin.String(words))</visible>
+        <animation type="Conditional" condition="Skin.HasSetting(plain)" effect="slide" start="0,0" end="0,$PARAM[drop]" time="0"/>
         <animation type="Visible" effect="fade" start="0" end="100" delay="150" time="250"/>
         <animation type="Hidden" effect="fade" start="100" end="0" time="120"/>
       </control>

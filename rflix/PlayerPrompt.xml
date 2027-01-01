@@ -73,7 +73,13 @@
           <radius>18</radius>
           <texture>$INFO[Page.NextImage]</texture>
           <aspectratio>scale</aspectratio>
-        </control>
+        <visible>!Skin.HasSetting(nospoil)</visible></control>
+        <control type="image">
+          <radius>18</radius>
+          <texture>$INFO[Page.NextImage]</texture>
+          <blur>40</blur>
+          <aspectratio>scale</aspectratio>
+        <visible>Skin.HasSetting(nospoil)</visible></control>
         <control type="image">
           <texture>shade-next.png</texture>
         </control>
@@ -180,7 +186,7 @@
           <width>47</width>
           <height>7</height>
           <radius>3</radius>
-          <color>accent</color>
+          <color>$VAR[Accent]</color>
           <visible>Integer.IsEqual(Page.Countdown,10)</visible>
           <animation type="Visible" effect="zoom" start="0.00,100" end="100,100" center="26,264" time="1000" tween="linear"/>
           <animation type="WindowOpen" effect="zoom" start="0,100" end="100,100" center="26,264" time="1000" tween="linear"/>
@@ -191,7 +197,7 @@
           <width>94</width>
           <height>7</height>
           <radius>3</radius>
-          <color>accent</color>
+          <color>$VAR[Accent]</color>
           <visible>Integer.IsEqual(Page.Countdown,9)</visible>
           <animation type="Visible" effect="zoom" start="50.00,100" end="100,100" center="26,264" time="1000" tween="linear"/>
         </control>
@@ -201,7 +207,7 @@
           <width>140</width>
           <height>7</height>
           <radius>3</radius>
-          <color>accent</color>
+          <color>$VAR[Accent]</color>
           <visible>Integer.IsEqual(Page.Countdown,8)</visible>
           <animation type="Visible" effect="zoom" start="66.67,100" end="100,100" center="26,264" time="1000" tween="linear"/>
         </control>
@@ -211,7 +217,7 @@
           <width>187</width>
           <height>7</height>
           <radius>3</radius>
-          <color>accent</color>
+          <color>$VAR[Accent]</color>
           <visible>Integer.IsEqual(Page.Countdown,7)</visible>
           <animation type="Visible" effect="zoom" start="75.00,100" end="100,100" center="26,264" time="1000" tween="linear"/>
         </control>
@@ -221,7 +227,7 @@
           <width>234</width>
           <height>7</height>
           <radius>3</radius>
-          <color>accent</color>
+          <color>$VAR[Accent]</color>
           <visible>Integer.IsEqual(Page.Countdown,6)</visible>
           <animation type="Visible" effect="zoom" start="80.00,100" end="100,100" center="26,264" time="1000" tween="linear"/>
         </control>
@@ -231,7 +237,7 @@
           <width>281</width>
           <height>7</height>
           <radius>3</radius>
-          <color>accent</color>
+          <color>$VAR[Accent]</color>
           <visible>Integer.IsEqual(Page.Countdown,5)</visible>
           <animation type="Visible" effect="zoom" start="83.33,100" end="100,100" center="26,264" time="1000" tween="linear"/>
         </control>
@@ -241,7 +247,7 @@
           <width>328</width>
           <height>7</height>
           <radius>3</radius>
-          <color>accent</color>
+          <color>$VAR[Accent]</color>
           <visible>Integer.IsEqual(Page.Countdown,4)</visible>
           <animation type="Visible" effect="zoom" start="85.71,100" end="100,100" center="26,264" time="1000" tween="linear"/>
         </control>
@@ -251,7 +257,7 @@
           <width>374</width>
           <height>7</height>
           <radius>3</radius>
-          <color>accent</color>
+          <color>$VAR[Accent]</color>
           <visible>Integer.IsEqual(Page.Countdown,3)</visible>
           <animation type="Visible" effect="zoom" start="87.50,100" end="100,100" center="26,264" time="1000" tween="linear"/>
         </control>
@@ -261,7 +267,7 @@
           <width>421</width>
           <height>7</height>
           <radius>3</radius>
-          <color>accent</color>
+          <color>$VAR[Accent]</color>
           <visible>Integer.IsEqual(Page.Countdown,2)</visible>
           <animation type="Visible" effect="zoom" start="88.89,100" end="100,100" center="26,264" time="1000" tween="linear"/>
         </control>
@@ -271,7 +277,7 @@
           <width>468</width>
           <height>7</height>
           <radius>3</radius>
-          <color>accent</color>
+          <color>$VAR[Accent]</color>
           <visible>Integer.IsEqual(Page.Countdown,1)</visible>
           <animation type="Visible" effect="zoom" start="90.00,100" end="100,100" center="26,264" time="1000" tween="linear"/>
         </control>

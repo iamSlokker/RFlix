@@ -11,8 +11,8 @@
     </control>
     <control type="gradient">
       <direction>down</direction>
-      <from>washtop</from>
-      <to>washbottom</to>
+      <from>$VAR[WashTop]</from>
+      <to>$VAR[WashBottom]</to>
     </control>
   </background>
 
@@ -83,7 +83,7 @@
             <width>6</width>
             <height>28</height>
             <radius>3</radius>
-            <color>accent</color>
+            <color>$VAR[Accent]</color>
           </control>
           <control type="label">
             <left>20</left>

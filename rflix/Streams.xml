@@ -4,13 +4,14 @@
   <!-- While RealFin searches, the picture fills the screen like on the film page. When the list comes it moves aside. -->
   <background>
     <!-- Its colours, which the page before had too: until the picture has been loaded, and behind it while it moves aside. -->
+    <control type="image"><color>background</color></control>
     <control type="image">
       <color>background</color>
       <texture>$INFO[Page.Art(fanart)]</texture>
       <aspectratio>scale</aspectratio>
       <blur>90</blur>
-      <colordiffuse>dusk</colordiffuse>
-    </control>
+      <colordiffuse>$VAR[Dusk]</colordiffuse>
+    <visible>!String.IsEqual(Skin.String(ground),black)</visible></control>
     <control type="image">
       <texture>$INFO[Page.Art(fanart)]</texture>
       <aspectratio>scale</aspectratio>
@@ -26,11 +27,11 @@
         <texture>$INFO[Page.Art(thumb)]</texture>
         <aspectratio>scale</aspectratio>
         <blur>90</blur>
-      </control>
+      <visible>!String.IsEqual(Skin.String(ground),black)</visible></control>
       <control type="gradient">
         <direction>down</direction>
-        <from>washtop</from>
-        <to>washbottom</to>
+        <from>$VAR[WashTop]</from>
+        <to>$VAR[WashBottom]</to>
       </control>
     </control>
   </background>

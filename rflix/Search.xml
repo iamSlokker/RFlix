@@ -15,11 +15,11 @@
       <aspectratio>scale</aspectratio>
       <blur>90</blur>
       <fadetime wait="300">500</fadetime>
-    </control>
+    <visible>!String.IsEqual(Skin.String(ground),black)</visible></control>
     <control type="gradient">
       <direction>down</direction>
-      <from>washtop</from>
-      <to>washbottom</to>
+      <from>$VAR[WashTop]</from>
+      <to>$VAR[WashBottom]</to>
     </control>
   </background>
 
@@ -83,7 +83,7 @@
           <height>64</height>
           <aligny>center</aligny>
           <font>heading</font>
-          <textcolor>accent</textcolor>
+          <textcolor>$VAR[Accent]</textcolor>
           <label>$LOCALIZE[Listening…]</label>
           <visible>Page.IsListening</visible>
         </control>
@@ -648,7 +648,18 @@
               <texture>$INFO[ListItem.Art(thumb)]</texture>
               <aspectratio>scale</aspectratio>
               <fadetime>200</fadetime>
-            </control>
+            <visible>String.IsEmpty(Skin.String(square))</visible></control>
+        <control type="image">
+              <radius>6</radius>
+              <texture>$INFO[ListItem.Art(thumb)]</texture>
+              <aspectratio>scale</aspectratio>
+              <fadetime>200</fadetime>
+            <visible>String.IsEqual(Skin.String(square),6)</visible></control>
+        <control type="image">
+              <texture>$INFO[ListItem.Art(thumb)]</texture>
+              <aspectratio>scale</aspectratio>
+              <fadetime>200</fadetime>
+            <visible>String.IsEqual(Skin.String(square),1)</visible></control>
             <include content="Sweep"><param name="width" value="194"/><param name="height" value="240"/><param name="light" value="300"/></include>
             <include content="Marks"><param name="width" value="194"/><param name="height" value="240"/><param name="fw" value="208"/><param name="fh" value="254"/><param name="mw" value="274"/><param name="mh" value="320"/><param name="mid" value="97,120"/></include>
           </control>

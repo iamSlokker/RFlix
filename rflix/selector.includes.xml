@@ -10,7 +10,7 @@
         <left>-7</left><top>-7</top><width>$PARAM[fw]</width><height>$PARAM[fh]</height>
         <radius>20</radius>
         <border size="4">focus</border>
-        <visible>ListItem.HasFocus + !Skin.HasSetting(selectorbare) + [$PARAM[ring]]</visible>
+        <visible>ListItem.HasFocus + !Skin.HasSetting(selectorbare) + [$PARAM[ring]] + String.IsEmpty(Skin.String(square))</visible>
         <animation type="Conditional" condition="String.IsEqual(Skin.String(selector),stretch) + ListItem.HasFocus">
           <effect type="zoom" start="100,100" end="116,93" center="$PARAM[mid]" time="120" tween="sine" easing="out"/>
           <effect type="zoom" start="100,100" end="86.207,107.527" center="$PARAM[mid]" delay="120" time="230" tween="back" easing="out"/>
@@ -18,12 +18,12 @@
       </control>
       <control type="image">
         <left>-40</left><top>-40</top><width>$PARAM[mw]</width><height>$PARAM[mh]</height>
-        <texture>mark-$INFO[Skin.String(selector)]-$PARAM[width]x$PARAM[height].png</texture>
-        <visible>ListItem.HasFocus + Skin.HasSetting(selectormark)</visible>
+        <texture>mark$INFO[Skin.String(square)]-$VAR[MarkName]-$PARAM[width]x$PARAM[height].png</texture>
+        <visible>ListItem.HasFocus + [Skin.HasSetting(selectormark) | [!String.IsEmpty(Skin.String(square)) + !Skin.HasSetting(selectorbare) + [$PARAM[ring]]]]</visible>
         <animation type="Conditional" condition="String.IsEqual(Skin.String(selector),corners) + ListItem.HasFocus">
           <effect type="zoom" start="100,100" end="112,112" center="$PARAM[mid]" time="120" tween="sine" easing="out"/>
           <effect type="zoom" start="100,100" end="89.286,89.286" center="$PARAM[mid]" delay="120" time="230" tween="back" easing="out"/>
-        </animation><animation type="Focus" effect="fade" start="0" end="100" time="160"/>
+        </animation><animation type="Conditional" condition="String.IsEqual(Skin.String(selector),stretch) + !String.IsEmpty(Skin.String(square)) + ListItem.HasFocus"><effect type="zoom" start="100,100" end="112,95" center="$PARAM[mid]" time="120" tween="sine" easing="out"/><effect type="zoom" start="100,100" end="89.286,105.263" center="$PARAM[mid]" delay="120" time="230" tween="back" easing="out"/></animation><animation type="Focus" effect="fade" start="0" end="100" time="160"/>
       </control>
 
       <control type="grouplist">
@@ -34,7 +34,7 @@
           <width>$PARAM[fw]</width><height>$PARAM[fh]</height>
           <animation type="Focus" effect="slide" start="$PARAM[fw],0" end="0,0" time="420" tween="sine" easing="inout"/>
           <control type="image">
-            <radius>20</radius><border size="4">focus</border><visible>ListItem.HasFocus</visible>
+            <left>-33</left><top>-33</top><width>$PARAM[mw]</width><height>$PARAM[mh]</height><texture>mark$INFO[Skin.String(square)]-ring-$PARAM[width]x$PARAM[height].png</texture><visible>ListItem.HasFocus</visible>
           </control>
         </control>
       </control>
@@ -48,12 +48,12 @@
     <definition>
       <control type="image">
         <left>-40</left><top>-40</top><width>$PARAM[mw]</width><height>$PARAM[mh]</height>
-        <texture>mark-$INFO[Skin.String(selector)]-$PARAM[width]x$PARAM[height].png</texture>
-        <visible>[$PARAM[on]] + Skin.HasSetting(selectormark)</visible>
+        <texture>mark$INFO[Skin.String(square)]-$VAR[MarkName]-$PARAM[width]x$PARAM[height].png</texture>
+        <visible>[$PARAM[on]] + [Skin.HasSetting(selectormark) | [!String.IsEmpty(Skin.String(square)) + !Skin.HasSetting(selectorbare)]]</visible>
         <animation type="Conditional" condition="String.IsEqual(Skin.String(selector),corners) + [$PARAM[odd]]">
           <effect type="zoom" start="100,100" end="106,106" center="$PARAM[mid]" time="120" tween="sine" easing="out"/>
           <effect type="zoom" start="100,100" end="94.340,94.340" center="$PARAM[mid]" delay="120" time="230" tween="back" easing="out"/>
-        </animation><animation type="Visible" effect="fade" start="0" end="100" time="200"/>
+        </animation><animation type="Conditional" condition="String.IsEqual(Skin.String(selector),stretch) + !String.IsEmpty(Skin.String(square)) + [$PARAM[odd]]"><effect type="zoom" start="100,100" end="106,97" center="$PARAM[mid]" time="120" tween="sine" easing="out"/><effect type="zoom" start="100,100" end="94.340,103.093" center="$PARAM[mid]" delay="120" time="230" tween="back" easing="out"/></animation><animation type="Visible" effect="fade" start="0" end="100" time="200"/>
       </control>
 
     </definition>
@@ -71,7 +71,7 @@
           <width>$PARAM[fw]</width><height>$PARAM[fh]</height>
           <animation type="Conditional" condition="[$PARAM[odd]]" effect="slide" start="$PARAM[fw],0" end="0,0" time="420" tween="sine" easing="inout"/>
           <control type="image">
-            <radius>20</radius><border size="4">focus</border><visible>[$PARAM[odd]]</visible>
+            <left>-33</left><top>-33</top><width>$PARAM[mw]</width><height>$PARAM[mh]</height><texture>mark$INFO[Skin.String(square)]-ring-$PARAM[width]x$PARAM[height].png</texture><visible>[$PARAM[odd]]</visible>
           </control>
         </control>
       </control>
@@ -84,7 +84,7 @@
           <width>$PARAM[fw]</width><height>$PARAM[fh]</height>
           <animation type="Conditional" condition="![$PARAM[odd]]" effect="slide" start="$PARAM[fw],0" end="0,0" time="420" tween="sine" easing="inout"/>
           <control type="image">
-            <radius>20</radius><border size="4">focus</border><visible>![$PARAM[odd]]</visible>
+            <left>-33</left><top>-33</top><width>$PARAM[mw]</width><height>$PARAM[mh]</height><texture>mark$INFO[Skin.String(square)]-ring-$PARAM[width]x$PARAM[height].png</texture><visible>![$PARAM[odd]]</visible>
           </control>
         </control>
       </control>
@@ -100,4 +100,72 @@
   <variable name="PreviewLogo"><value condition="Integer.IsEqual(Container(84).CurrentItem,2) + Integer.IsEqual(Container(87).CurrentItem,2)">$INFO[Container(86).ListItem.Art(clearlogo)]</value><value>$INFO[Container(85).ListItem.Art(clearlogo)]</value></variable>
   <variable name="PreviewShade"><value condition="Integer.IsEqual(Container(84).CurrentItem,1)">shade-card.png</value><value>shade-hero.png</value></variable>
   <variable name="PreviewFacts"><value condition="Integer.IsEqual(Container(84).CurrentItem,2) + Integer.IsEqual(Container(87).CurrentItem,2) + !String.IsEmpty(Container(86).ListItem.Match)">$INFO[Container(86).ListItem.Match]$LOCALIZE[match]   $INFO[Container(86).ListItem.Year]   $INFO[Container(86).ListItem.Length]</value><value condition="Integer.IsEqual(Container(84).CurrentItem,2) + Integer.IsEqual(Container(87).CurrentItem,2)">$INFO[Container(86).ListItem.Year]   $INFO[Container(86).ListItem.Length]</value><value condition="!String.IsEmpty(Container(85).ListItem.Match)">$INFO[Container(85).ListItem.Match]$LOCALIZE[match]   $INFO[Container(85).ListItem.Year]   $INFO[Container(85).ListItem.Length]</value><value>$INFO[Container(85).ListItem.Year]   $INFO[Container(85).ListItem.Length]</value></variable>
+
+  <!-- What the choices behind the sliders change. -->
+  <variable name="Year503"><value condition="!String.IsEmpty(Container(503).ListItem.Year)">$INFO[Container(503).ListItem.Year]</value><value>$INFO[Container(503).ListItem.Meta]</value></variable>
+  <variable name="Year51"><value condition="!String.IsEmpty(Container(51).ListItem.Year)">$INFO[Container(51).ListItem.Year]</value><value>$INFO[Container(51).ListItem.Meta]</value></variable>
+  <variable name="Year52"><value condition="!String.IsEmpty(Container(52).ListItem.Year)">$INFO[Container(52).ListItem.Year]</value><value>$INFO[Container(52).ListItem.Meta]</value></variable>
+  <variable name="Year551"><value condition="!String.IsEmpty(Container(551).ListItem.Year)">$INFO[Container(551).ListItem.Year]</value><value>$INFO[Container(551).ListItem.Meta]</value></variable>
+  <variable name="Year552"><value condition="!String.IsEmpty(Container(552).ListItem.Year)">$INFO[Container(552).ListItem.Year]</value><value>$INFO[Container(552).ListItem.Meta]</value></variable>
+  <variable name="Year553"><value condition="!String.IsEmpty(Container(553).ListItem.Year)">$INFO[Container(553).ListItem.Year]</value><value>$INFO[Container(553).ListItem.Meta]</value></variable>
+  <variable name="Year554"><value condition="!String.IsEmpty(Container(554).ListItem.Year)">$INFO[Container(554).ListItem.Year]</value><value>$INFO[Container(554).ListItem.Meta]</value></variable>
+  <variable name="Year555"><value condition="!String.IsEmpty(Container(555).ListItem.Year)">$INFO[Container(555).ListItem.Year]</value><value>$INFO[Container(555).ListItem.Meta]</value></variable>
+  <variable name="Year556"><value condition="!String.IsEmpty(Container(556).ListItem.Year)">$INFO[Container(556).ListItem.Year]</value><value>$INFO[Container(556).ListItem.Meta]</value></variable>
+  <variable name="Year557"><value condition="!String.IsEmpty(Container(557).ListItem.Year)">$INFO[Container(557).ListItem.Year]</value><value>$INFO[Container(557).ListItem.Meta]</value></variable>
+  <variable name="Year558"><value condition="!String.IsEmpty(Container(558).ListItem.Year)">$INFO[Container(558).ListItem.Year]</value><value>$INFO[Container(558).ListItem.Meta]</value></variable>
+  <variable name="Year559"><value condition="!String.IsEmpty(Container(559).ListItem.Year)">$INFO[Container(559).ListItem.Year]</value><value>$INFO[Container(559).ListItem.Meta]</value></variable>
+  <variable name="Year5510"><value condition="!String.IsEmpty(Container(5510).ListItem.Year)">$INFO[Container(5510).ListItem.Year]</value><value>$INFO[Container(5510).ListItem.Meta]</value></variable>
+  <variable name="Year5511"><value condition="!String.IsEmpty(Container(5511).ListItem.Year)">$INFO[Container(5511).ListItem.Year]</value><value>$INFO[Container(5511).ListItem.Meta]</value></variable>
+  <variable name="Year5512"><value condition="!String.IsEmpty(Container(5512).ListItem.Year)">$INFO[Container(5512).ListItem.Year]</value><value>$INFO[Container(5512).ListItem.Meta]</value></variable>
+  <variable name="Year5513"><value condition="!String.IsEmpty(Container(5513).ListItem.Year)">$INFO[Container(5513).ListItem.Year]</value><value>$INFO[Container(5513).ListItem.Meta]</value></variable>
+  <variable name="Year5514"><value condition="!String.IsEmpty(Container(5514).ListItem.Year)">$INFO[Container(5514).ListItem.Year]</value><value>$INFO[Container(5514).ListItem.Meta]</value></variable>
+  <variable name="Year5515"><value condition="!String.IsEmpty(Container(5515).ListItem.Year)">$INFO[Container(5515).ListItem.Year]</value><value>$INFO[Container(5515).ListItem.Meta]</value></variable>
+  <variable name="Year5516"><value condition="!String.IsEmpty(Container(5516).ListItem.Year)">$INFO[Container(5516).ListItem.Year]</value><value>$INFO[Container(5516).ListItem.Meta]</value></variable>
+  <variable name="Year5517"><value condition="!String.IsEmpty(Container(5517).ListItem.Year)">$INFO[Container(5517).ListItem.Year]</value><value>$INFO[Container(5517).ListItem.Meta]</value></variable>
+  <variable name="Year5518"><value condition="!String.IsEmpty(Container(5518).ListItem.Year)">$INFO[Container(5518).ListItem.Year]</value><value>$INFO[Container(5518).ListItem.Meta]</value></variable>
+  <variable name="Year5519"><value condition="!String.IsEmpty(Container(5519).ListItem.Year)">$INFO[Container(5519).ListItem.Year]</value><value>$INFO[Container(5519).ListItem.Meta]</value></variable>
+  <variable name="Year5520"><value condition="!String.IsEmpty(Container(5520).ListItem.Year)">$INFO[Container(5520).ListItem.Year]</value><value>$INFO[Container(5520).ListItem.Meta]</value></variable>
+  <variable name="Year5521"><value condition="!String.IsEmpty(Container(5521).ListItem.Year)">$INFO[Container(5521).ListItem.Year]</value><value>$INFO[Container(5521).ListItem.Meta]</value></variable>
+  <variable name="Year5522"><value condition="!String.IsEmpty(Container(5522).ListItem.Year)">$INFO[Container(5522).ListItem.Year]</value><value>$INFO[Container(5522).ListItem.Meta]</value></variable>
+  <variable name="Year5523"><value condition="!String.IsEmpty(Container(5523).ListItem.Year)">$INFO[Container(5523).ListItem.Year]</value><value>$INFO[Container(5523).ListItem.Meta]</value></variable>
+  <variable name="Year5524"><value condition="!String.IsEmpty(Container(5524).ListItem.Year)">$INFO[Container(5524).ListItem.Year]</value><value>$INFO[Container(5524).ListItem.Meta]</value></variable>
+  <variable name="Year5525"><value condition="!String.IsEmpty(Container(5525).ListItem.Year)">$INFO[Container(5525).ListItem.Year]</value><value>$INFO[Container(5525).ListItem.Meta]</value></variable>
+  <variable name="Year5526"><value condition="!String.IsEmpty(Container(5526).ListItem.Year)">$INFO[Container(5526).ListItem.Year]</value><value>$INFO[Container(5526).ListItem.Meta]</value></variable>
+  <variable name="Year5527"><value condition="!String.IsEmpty(Container(5527).ListItem.Year)">$INFO[Container(5527).ListItem.Year]</value><value>$INFO[Container(5527).ListItem.Meta]</value></variable>
+  <variable name="Year5528"><value condition="!String.IsEmpty(Container(5528).ListItem.Year)">$INFO[Container(5528).ListItem.Year]</value><value>$INFO[Container(5528).ListItem.Meta]</value></variable>
+  <variable name="Year5529"><value condition="!String.IsEmpty(Container(5529).ListItem.Year)">$INFO[Container(5529).ListItem.Year]</value><value>$INFO[Container(5529).ListItem.Meta]</value></variable>
+  <variable name="Year5530"><value condition="!String.IsEmpty(Container(5530).ListItem.Year)">$INFO[Container(5530).ListItem.Year]</value><value>$INFO[Container(5530).ListItem.Meta]</value></variable>
+  <variable name="CheckColour"><value condition="ListItem.HasFocus">onfocus</value><value>text</value></variable>
+  <variable name="Accent"><value condition="String.IsEqual(Skin.String(accent),blue)">accentblue</value><value condition="String.IsEqual(Skin.String(accent),green)">accentgreen</value><value condition="String.IsEqual(Skin.String(accent),gold)">accentgold</value><value>accent</value></variable>
+  <variable name="WashTop"><value condition="String.IsEqual(Skin.String(ground),black)">background</value><value condition="String.IsEqual(Skin.String(ground),dark)">darktop</value><value>washtop</value></variable>
+  <variable name="WashBottom"><value condition="String.IsEqual(Skin.String(ground),black)">background</value><value condition="String.IsEqual(Skin.String(ground),dark)">darkbottom</value><value>washbottom</value></variable>
+  <variable name="CalmTop"><value condition="String.IsEqual(Skin.String(ground),black)">background</value><value condition="String.IsEqual(Skin.String(ground),dark)">darktop</value><value>calmtop</value></variable>
+  <variable name="CalmBottom"><value condition="String.IsEqual(Skin.String(ground),black)">background</value><value condition="String.IsEqual(Skin.String(ground),dark)">darkbottom</value><value>calmbottom</value></variable>
+  <variable name="GridBottom"><value condition="String.IsEqual(Skin.String(ground),black)">background</value><value condition="String.IsEqual(Skin.String(ground),dark)">darkbottom</value><value>gridbottom</value></variable>
+  <variable name="Dusk"><value condition="String.IsEqual(Skin.String(ground),black)">background</value><value condition="String.IsEqual(Skin.String(ground),dark)">darkdusk</value><value>dusk</value></variable>
+  <variable name="MarkName"><value condition="Skin.HasSetting(selectormark)">$INFO[Skin.String(selector)]</value><value>ring</value></variable>
+  <variable name="Name50"><value condition="!String.IsEmpty(Container(50).ListItem.EpisodeTitle)">$INFO[Container(50).ListItem.Title]  ·  $INFO[Container(50).ListItem.EpisodeTitle]</value><value>$INFO[Container(50).ListItem.Title]</value></variable>
+  <variable name="Name52"><value condition="!String.IsEmpty(Container(52).ListItem.EpisodeTitle)">$INFO[Container(52).ListItem.Title]  ·  $INFO[Container(52).ListItem.EpisodeTitle]</value><value>$INFO[Container(52).ListItem.Title]</value></variable>
+  <variable name="MenuHome"><value condition="!Skin.HasSetting(icons)">$LOCALIZE[Home]</value></variable>
+  <variable name="MenuHomeSign"><value condition="Skin.HasSetting(icons)">home</value></variable>
+  <variable name="MenuLibrary"><value condition="!Skin.HasSetting(icons)">$LOCALIZE[Library]</value></variable>
+  <variable name="MenuLibrarySign"><value condition="Skin.HasSetting(icons)">library</value></variable>
+  <variable name="MenuList"><value condition="!Skin.HasSetting(icons)">$LOCALIZE[mylist]</value></variable>
+  <variable name="MenuListSign"><value condition="Skin.HasSetting(icons)">plus</value></variable>
+  <variable name="MenuServers"><value condition="!Skin.HasSetting(icons)">$LOCALIZE[Servers]</value></variable>
+  <variable name="MenuServersSign"><value condition="Skin.HasSetting(icons)">server</value></variable>
+  <variable name="Plot50"><value condition="Skin.HasSetting(nospoil) + !String.IsEmpty(Container(50).ListItem.EpisodeNumber)">$LOCALIZE[hiddenplot]</value><value>$INFO[Container(50).ListItem.Plot]</value></variable>
+  <variable name="Plot52"><value condition="Skin.HasSetting(nospoil) + !String.IsEmpty(Container(52).ListItem.EpisodeNumber)">$LOCALIZE[hiddenplot]</value><value>$INFO[Container(52).ListItem.Plot]</value></variable>
+  <variable name="Tab1"><value condition="[String.IsEmpty(Window.Property(tab)) | String.IsEqual(Window.Property(tab),1)]">menufocus</value><value>none</value></variable>
+  <variable name="Tab2"><value condition="String.IsEqual(Window.Property(tab),2)">menufocus</value><value>none</value></variable>
+  <variable name="Tab3"><value condition="String.IsEqual(Window.Property(tab),3)">menufocus</value><value>none</value></variable>
+  <variable name="Tab4"><value condition="String.IsEqual(Window.Property(tab),4)">menufocus</value><value>none</value></variable>
+  <variable name="Tab5"><value condition="String.IsEqual(Window.Property(tab),5)">menufocus</value><value>none</value></variable>
+  <variable name="PreviewBars"><value condition="[[Control.HasFocus(335) + Integer.IsEqual(Container(335).CurrentItem,2)] | [!Control.HasFocus(335) + String.IsEqual(Skin.String(accent),blue)]]">accentblue</value><value condition="[[Control.HasFocus(335) + Integer.IsEqual(Container(335).CurrentItem,3)] | [!Control.HasFocus(335) + String.IsEqual(Skin.String(accent),green)]]">accentgreen</value><value condition="[[Control.HasFocus(335) + Integer.IsEqual(Container(335).CurrentItem,4)] | [!Control.HasFocus(335) + String.IsEqual(Skin.String(accent),gold)]]">accentgold</value><value>accent</value></variable>
+  <variable name="PreviewTop"><value condition="[[Control.HasFocus(334) + Integer.IsEqual(Container(334).CurrentItem,3)] | [!Control.HasFocus(334) + String.IsEqual(Skin.String(ground),black)]]">background</value><value condition="[[Control.HasFocus(334) + Integer.IsEqual(Container(334).CurrentItem,2)] | [!Control.HasFocus(334) + String.IsEqual(Skin.String(ground),dark)]]">darktop</value><value>washtop</value></variable>
+  <variable name="PreviewBottom"><value condition="[[Control.HasFocus(334) + Integer.IsEqual(Container(334).CurrentItem,3)] | [!Control.HasFocus(334) + String.IsEqual(Skin.String(ground),black)]]">background</value><value condition="[[Control.HasFocus(334) + Integer.IsEqual(Container(334).CurrentItem,2)] | [!Control.HasFocus(334) + String.IsEqual(Skin.String(ground),dark)]]">darkbottom</value><value>washbottom</value></variable>
+  <variable name="PreviewSquare"><value condition="[[Control.HasFocus(333) + Integer.IsEqual(Container(333).CurrentItem,2)] | [!Control.HasFocus(333) + String.IsEqual(Skin.String(square),6)]]">6</value><value condition="[[Control.HasFocus(333) + Integer.IsEqual(Container(333).CurrentItem,3)] | [!Control.HasFocus(333) + String.IsEqual(Skin.String(square),1)]]">1</value></variable>
+  <variable name="OptionName"><value condition="Control.HasFocus(331)">$INFO[Container(331).ListItem.Label]</value><value condition="Control.HasFocus(332)">$INFO[Container(332).ListItem.Label]</value><value condition="Control.HasFocus(333)">$INFO[Container(333).ListItem.Label]</value><value condition="Control.HasFocus(334)">$INFO[Container(334).ListItem.Label]</value><value condition="Control.HasFocus(335)">$INFO[Container(335).ListItem.Label]</value><value condition="Control.HasFocus(336)">$INFO[Container(336).ListItem.Label]</value><value condition="Control.HasFocus(337)">$INFO[Container(337).ListItem.Label]</value><value condition="Control.HasFocus(338)">$INFO[Container(338).ListItem.Label]</value><value condition="Control.HasFocus(339)">$INFO[Container(339).ListItem.Label]</value><value condition="Control.HasFocus(340)">$INFO[Container(340).ListItem.Label]</value></variable>
+  <variable name="OptionNote"><value condition="Control.HasFocus(331)">$INFO[Container(331).ListItem.Label2]</value><value condition="Control.HasFocus(332)">$INFO[Container(332).ListItem.Label2]</value><value condition="Control.HasFocus(333)">$INFO[Container(333).ListItem.Label2]</value><value condition="Control.HasFocus(334)">$INFO[Container(334).ListItem.Label2]</value><value condition="Control.HasFocus(335)">$INFO[Container(335).ListItem.Label2]</value><value condition="Control.HasFocus(336)">$INFO[Container(336).ListItem.Label2]</value><value condition="Control.HasFocus(337)">$INFO[Container(337).ListItem.Label2]</value><value condition="Control.HasFocus(338)">$INFO[Container(338).ListItem.Label2]</value><value condition="Control.HasFocus(339)">$INFO[Container(339).ListItem.Label2]</value><value condition="Control.HasFocus(340)">$INFO[Container(340).ListItem.Label2]</value></variable>
+  <variable name="SignColour"><value condition="String.IsEqual(ListItem.Label2,1)">onfocus</value><value>menutext</value></variable>
 </includes>

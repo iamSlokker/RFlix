@@ -21,9 +21,9 @@
       <texture>$INFO[Page.Art(fanart)]</texture>
       <aspectratio>scale</aspectratio>
       <blur>90</blur>
-      <colordiffuse>dusk</colordiffuse>
+      <colordiffuse>$VAR[Dusk]</colordiffuse>
       <animation type="WindowOpen" effect="fade" start="100" end="0" delay="30000" time="500"/>
-    </control>
+    <visible>!String.IsEqual(Skin.String(ground),black)</visible></control>
     <control type="image">
       <texture>$INFO[Page.Art(fanart)]</texture>
       <aspectratio>scale</aspectratio>
@@ -65,11 +65,11 @@
         <aspectratio>scale</aspectratio>
         <blur>90</blur>
         <fadetime wait="300">500</fadetime>
-      </control>
+      <visible>!String.IsEqual(Skin.String(ground),black)</visible></control>
       <control type="gradient">
         <direction>down</direction>
-        <from>washtop</from>
-        <to>washbottom</to>
+        <from>$VAR[WashTop]</from>
+        <to>$VAR[WashBottom]</to>
       </control>
     </control>
 
@@ -108,7 +108,7 @@
             <width>6</width>
             <height>28</height>
             <radius>3</radius>
-            <color>accent</color>
+            <color>$VAR[Accent]</color>
           </control>
           <control type="label">
             <left>20</left>
@@ -288,7 +288,7 @@
           <width>300</width>
           <height>6</height>
           <radius>3</radius>
-          <color>accent</color>
+          <color>$VAR[Accent]</color>
           <trackcolor>track</trackcolor>
           <info>Page.PercentPlayed</info>
           <visible>!String.IsEmpty(Page.PercentPlayed)</visible>
@@ -431,6 +431,43 @@
                   <texture>$INFO[ListItem.Art(thumb)]</texture>
                   <aspectratio>scale</aspectratio>
                   <fadetime>200</fadetime>
+                <visible>[String.IsEmpty(Skin.String(square))] + ![Skin.HasSetting(nospoil) + !ListItem.IsWatched]</visible></control>
+        <control type="image">
+                  <radius>6</radius>
+                  <color>card</color>
+                  <texture>$INFO[ListItem.Art(thumb)]</texture>
+                  <aspectratio>scale</aspectratio>
+                  <fadetime>200</fadetime>
+                <visible>[String.IsEqual(Skin.String(square),6)] + ![Skin.HasSetting(nospoil) + !ListItem.IsWatched]</visible></control>
+        <control type="image">
+                  <color>card</color>
+                  <texture>$INFO[ListItem.Art(thumb)]</texture>
+                  <aspectratio>scale</aspectratio>
+                  <fadetime>200</fadetime>
+                <visible>[String.IsEqual(Skin.String(square),1)] + ![Skin.HasSetting(nospoil) + !ListItem.IsWatched]</visible></control>
+                <!-- No spoilers: what you haven't watched is only there as colours. -->
+                <control type="image">
+                  <radius>14</radius>
+                  <color>card</color>
+                  <texture>$INFO[ListItem.Art(thumb)]</texture>
+                  <aspectratio>scale</aspectratio>
+                  <blur>40</blur>
+                  <visible>[Skin.HasSetting(nospoil) + !ListItem.IsWatched] + String.IsEmpty(Skin.String(square))</visible>
+                </control>
+                <control type="image">
+                  <color>card</color>
+                  <texture>$INFO[ListItem.Art(thumb)]</texture>
+                  <aspectratio>scale</aspectratio>
+                  <blur>40</blur>
+                  <visible>[Skin.HasSetting(nospoil) + !ListItem.IsWatched] + String.IsEqual(Skin.String(square),1)</visible>
+                </control>
+                <control type="image">
+                  <radius>6</radius>
+                  <color>card</color>
+                  <texture>$INFO[ListItem.Art(thumb)]</texture>
+                  <aspectratio>scale</aspectratio>
+                  <blur>40</blur>
+                  <visible>[Skin.HasSetting(nospoil) + !ListItem.IsWatched] + String.IsEqual(Skin.String(square),6)</visible>
                 </control>
                 <include content="CardProgress"><param name="width" value="392"/><param name="top" value="219"/></include>
                 <include content="SeenSign"><param name="left" value="372"/></include>
@@ -459,6 +496,25 @@
                   <font>info</font>
                   <textcolor>grey</textcolor>
                   <label>$INFO[ListItem.Plot]</label>
+                  <visible>![Skin.HasSetting(nospoil) + !ListItem.IsWatched]</visible>
+                </control>
+                <control type="image">
+                  <top>46</top>
+                  <width>32</width>
+                  <height>32</height>
+                  <texture>eyeoff.png</texture>
+                  <colordiffuse>grey</colordiffuse>
+                  <visible>[Skin.HasSetting(nospoil) + !ListItem.IsWatched]</visible>
+                </control>
+                <control type="textbox">
+                  <left>46</left>
+                  <top>42</top>
+                  <width>364</width>
+                  <maxlines>2</maxlines>
+                  <font>info</font>
+                  <textcolor>grey</textcolor>
+                  <label>$LOCALIZE[hiddenplot]</label>
+                  <visible>[Skin.HasSetting(nospoil) + !ListItem.IsWatched]</visible>
                 </control>
               </control>
             </itemlayout>
@@ -511,7 +567,20 @@
                   <texture>$INFO[ListItem.Art(thumb)]</texture>
                   <aspectratio>scale</aspectratio>
                   <fadetime>200</fadetime>
-                </control>
+                <visible>String.IsEmpty(Skin.String(square))</visible></control>
+        <control type="image">
+                  <radius>6</radius>
+                  <color>card</color>
+                  <texture>$INFO[ListItem.Art(thumb)]</texture>
+                  <aspectratio>scale</aspectratio>
+                  <fadetime>200</fadetime>
+                <visible>String.IsEqual(Skin.String(square),6)</visible></control>
+        <control type="image">
+                  <color>card</color>
+                  <texture>$INFO[ListItem.Art(thumb)]</texture>
+                  <aspectratio>scale</aspectratio>
+                  <fadetime>200</fadetime>
+                <visible>String.IsEqual(Skin.String(square),1)</visible></control>
                 <control type="icon">
                   <left>58</left>
                   <top>88</top>
@@ -563,15 +632,15 @@
             <font>heading</font>
             <label>$LOCALIZE[More Like This]</label>
           </control>
-          <control type="list" id="503"><animation type="Conditional" condition="String.IsEqual(Skin.String(selector),spot) + Control.HasFocus(503)" effect="fade" start="100" end="38" time="240"/>
-            <onfocus condition="!String.IsEqual(Skin.String(holdat),card)">Skin.SetString(holdat,card)</onfocus>
-            <left>82</left>
+          <control type="list" id="503"><animation type="Conditional" condition="String.IsEqual(Skin.String(selector),spot) + Control.HasFocus(503) + !Skin.HasSetting(plain)" effect="fade" start="100" end="38" time="240"/>
+            <onfocus condition="!String.IsEqual(Skin.String(holdat),card) + !Skin.HasSetting(plain)">Skin.SetString(holdat,card)</onfocus><onfocus condition="Skin.HasSetting(plain) + !String.IsEmpty(Skin.String(holdat))">Skin.Reset(holdat)</onfocus>
+            <left>70</left>
             <top>52</top>
-            <width>1760</width>
+            <width>1772</width>
             <height>316</height>
             <content>details.similar</content>
-            <focusposition>0</focusposition>
-            <padding start="0" end="1100"/>
+            <focusposition>12</focusposition>
+            <padding start="12" end="1100"/>
             <scrolltime>280</scrolltime>
             <onfocus>SetProperty(part,more)</onfocus>
             <onleft>noop</onleft>
@@ -584,15 +653,12 @@
             <itemlayout width="220" height="316">
               <include content="RowPoster"/>
             </itemlayout>
-            <focusedlayout width="660" height="316" condition="Container(503).HasFocus">
+            <focusedlayout width="660" height="316" condition="[Container(503).HasFocus] + !Skin.HasSetting(plain)">
               <include content="BehindCard"/>
-            </focusedlayout>
-            <focusedlayout width="220" height="316">
-              <include content="RowPoster"/>
             </focusedlayout>
           </control>
           <include content="OpenCardAt"><param name="id" value="503"/><param name="top" value="60"/><param name="open" value="Container(503).HasFocus"/><param name="framed" value="Container(503).HasFocus"/></include>
-          <include content="RowWords"><param name="top" value="386"/><param name="of" value="Container(503)"/><param name="shown" value="Container(503).HasFocus"/></include>
+          <include content="RowWords"><param name="top" value="386"/><param name="of" value="Container(503)"/><param name="year" value="$VAR[Year503]"/><param name="shown" value="Container(503).HasFocus"/></include>
         </control>
 
         <!-- A show without a cast: room to scroll, so that its episodes aren't cut off. -->
