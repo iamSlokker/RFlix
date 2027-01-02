@@ -966,4 +966,76 @@
     <value condition="!String.IsEmpty(Container(5530).ListItem.Art(fanart))">$INFO[Container(5530).ListItem.Art(fanart)]</value>
     <value>$INFO[Container(5530).ListItem.Art(poster)]</value>
   </variable>
+  <!-- A poster of the clean catalogs. -->
+  <include name="SimplePoster">
+    <param name="near"/>
+    <param name="tint" default="text"/>
+    <definition>
+      <control type="image">
+        <left>8</left>
+        <top>8</top>
+        <width>200</width>
+        <height>300</height>
+        <radius>14</radius>
+        <color>card</color>
+        <texture>$INFO[ListItem.Art(poster)]</texture>
+        <aspectratio>scale</aspectratio>
+        <colordiffuse>$PARAM[tint]</colordiffuse>
+        <fadetime>200</fadetime>
+        <animation type="Conditional" condition="String.IsEqual(Skin.String(selector),spot) + [$PARAM[near]] + !ListItem.IsSelected" effect="fade" start="100" end="38" time="240"/>
+        <animation type="Conditional" condition="String.IsEqual(Skin.String(selector),pop) + ListItem.HasFocus" effect="zoom" start="100" end="106" center="108,158" time="300" tween="back" easing="out"/>
+      <visible>String.IsEmpty(Skin.String(square))</visible></control>
+        <control type="image">
+        <left>8</left>
+        <top>8</top>
+        <width>200</width>
+        <height>300</height>
+        <radius>6</radius>
+        <color>card</color>
+        <texture>$INFO[ListItem.Art(poster)]</texture>
+        <aspectratio>scale</aspectratio>
+        <colordiffuse>$PARAM[tint]</colordiffuse>
+        <fadetime>200</fadetime>
+        <animation type="Conditional" condition="String.IsEqual(Skin.String(selector),spot) + [$PARAM[near]] + !ListItem.IsSelected" effect="fade" start="100" end="38" time="240"/>
+        <animation type="Conditional" condition="String.IsEqual(Skin.String(selector),pop) + ListItem.HasFocus" effect="zoom" start="100" end="106" center="108,158" time="300" tween="back" easing="out"/>
+      <visible>String.IsEqual(Skin.String(square),6)</visible></control>
+        <control type="image">
+        <left>8</left>
+        <top>8</top>
+        <width>200</width>
+        <height>300</height>
+        <color>card</color>
+        <texture>$INFO[ListItem.Art(poster)]</texture>
+        <aspectratio>scale</aspectratio>
+        <colordiffuse>$PARAM[tint]</colordiffuse>
+        <fadetime>200</fadetime>
+        <animation type="Conditional" condition="String.IsEqual(Skin.String(selector),spot) + [$PARAM[near]] + !ListItem.IsSelected" effect="fade" start="100" end="38" time="240"/>
+        <animation type="Conditional" condition="String.IsEqual(Skin.String(selector),pop) + ListItem.HasFocus" effect="zoom" start="100" end="106" center="108,158" time="300" tween="back" easing="out"/>
+      <visible>String.IsEqual(Skin.String(square),1)</visible></control>
+      <control type="textbox">
+        <left>22</left>
+        <top>8</top>
+        <width>172</width>
+        <height>300</height>
+        <align>center</align>
+        <aligny>center</aligny>
+        <font>infobold</font>
+        <textcolor>text</textcolor>
+        <maxlines>4</maxlines>
+        <label>$INFO[ListItem.Title]</label>
+        <visible>String.IsEmpty(ListItem.Art(poster)) | ListItem.IsSeeAll</visible>
+      </control>
+      <control type="progress">
+        <left>22</left>
+        <top>299</top>
+        <width>172</width>
+        <height>5</height>
+        <radius>3</radius>
+        <color>$VAR[Accent]</color>
+        <trackcolor>track</trackcolor>
+        <info>ListItem.PercentPlayed</info>
+        <visible>!String.IsEmpty(ListItem.PercentPlayed)</visible>
+      </control>
+    </definition>
+  </include>
 </includes>
