@@ -8,7 +8,7 @@ A skin for RealFin on Android TV that looks and feels like a big streaming servi
 
 - **Home:** one big film on top, then Continue Watching with each series only once, Next Up, everything trending, your streaming services with their logos, and your genres, each in its own colour. All other libraries get a row of their own. Up to 30 catalogs in all.
 - **Film, series and actor pages,** an info card, a library with a moving wall of posters, and a search page that already shows what's trending.
-- **Player:** the details on pause, chapters, Skip Intro, and the next episode in a small card. With the X-Ray add-on, pause also shows who is in the scene.
+- **Player:** the details on pause, chapters, Skip Intro, and the next episode in a small card that counts down in the credits and then starts it (OK starts it at once, Back lets you watch the credits). With the X-Ray add-on, pause also shows who is in the scene.
 - **Your choice:** the sliders icon at the top opens RFlix's own settings. Choose the big card on Home: Classic, Posters (the next films as small posters in the picture) or Full (the picture fills the screen), each with a preview. Pick how the poster you're on stands out, from nine styles you can try right there, and choose between styled catalogs and plain rows.
 - **More to choose, each with a preview:**
   - Rows with an open card or simple posters, round, less round or square corners, and as much or as little text under them as you like.

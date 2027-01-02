@@ -154,6 +154,7 @@
   <variable name="MenuListSign"><value condition="Skin.HasSetting(icons)">plus</value></variable>
   <variable name="MenuServers"><value condition="!Skin.HasSetting(icons)">$LOCALIZE[Servers]</value></variable>
   <variable name="MenuServersSign"><value condition="Skin.HasSetting(icons)">server</value></variable>
+  <variable name="Count"><value condition="Page.HasUpNext">$INFO[Page.Countdown]</value><value>$INFO[Window.Property(count)]</value></variable>
   <variable name="Tab1"><value condition="[String.IsEmpty(Window.Property(tab)) | String.IsEqual(Window.Property(tab),1)]">menufocus</value><value>none</value></variable>
   <variable name="Tab2"><value condition="String.IsEqual(Window.Property(tab),2)">menufocus</value><value>none</value></variable>
   <variable name="Tab3"><value condition="String.IsEqual(Window.Property(tab),3)">menufocus</value><value>none</value></variable>

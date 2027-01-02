@@ -3,6 +3,7 @@
   <!-- In the credits of a show RealFin's skip button is called "Next Episode", in the language of the app. This is how the page knows it. -->
   <onload>SetProperty(nextword,$LOCALIZE[Next Episode])</onload>
   <!-- Back: watch the credits. Behind the countdown RealFin still has its skip button, which would bring the card back: "stay" is the episode where that one goes too (button 13). -->
+  <onload>ClearProperty(count)</onload>
   <onback condition="Page.HasUpNext">SetProperty(stay,$INFO[Page.Id])</onback>
   <onback>Player.Hide</onback>
 
@@ -43,7 +44,7 @@
       </control>
     </control>
 
-    <!-- The next episode: one picture with everything in it. With RealFin's countdown there is a number and a red line, without it the card just waits for OK. -->
+    <!-- The next episode: one picture with everything in it. A number and a red line show when it starts: RealFin's countdown, or in the credits the one of this page (buttons 20 to 29). -->
     <control type="image">
       <left>920</left>
       <top>440</top>
@@ -93,8 +94,8 @@
           <align>center</align>
           <aligny>center</aligny>
           <font>bodybold</font>
-          <label>$INFO[Page.Countdown]</label>
-          <visible>!String.IsEmpty(Page.Countdown)</visible>
+          <label>$VAR[Count]</label>
+          <visible>[!String.IsEmpty(Page.Countdown) | [!Page.HasUpNext + !String.IsEmpty(Window.Property(count))]]</visible>
         </control>
         <control type="icon">
           <left>458</left>
@@ -103,7 +104,7 @@
           <height>28</height>
           <icon size="28">play</icon>
           <color>text</color>
-          <visible>String.IsEmpty(Page.Countdown) + !String.IsEqual(Window.Property(stay),Page.Id)</visible>
+          <visible>Page.HasUpNext + String.IsEmpty(Page.Countdown)</visible>
         </control>
         <!-- Without the red line the words stand a little lower. -->
         <control type="group">
@@ -111,7 +112,7 @@
           <top>0</top>
           <width>520</width>
           <height>292</height>
-          <animation type="Conditional" condition="String.IsEmpty(Page.Countdown) + !String.IsEqual(Window.Property(stay),Page.Id)" effect="slide" start="0,0" end="0,18" time="0"/>
+          <animation type="Conditional" condition="Page.HasUpNext + String.IsEmpty(Page.Countdown)" effect="slide" start="0,0" end="0,18" time="0"/>
           <control type="grouplist">
             <left>26</left>
             <top>52</top>
@@ -171,49 +172,64 @@
           <height>7</height>
           <radius>3</radius>
           <color>playtrack</color>
-          <visible>!String.IsEmpty(Page.Countdown)</visible>
+          <visible>[!String.IsEmpty(Page.Countdown) | [!Page.HasUpNext + !String.IsEmpty(Window.Property(count))]]</visible>
         </control>
-        <!-- One piece for each second, each grows from the one before: that way the line is always where RealFin is. -->
+        <!-- The line of the page's own count: full at first, it runs out with the number. -->
         <control type="image">
           <left>26</left>
           <top>261</top>
-          <width>47</width>
+          <width>468</width>
+          <height>7</height>
+          <radius>3</radius>
+          <color>$VAR[Accent]</color>
+          <visible>!Page.HasUpNext + !String.IsEmpty(Window.Property(count))</visible>
+          <animation type="WindowOpen" effect="zoom" start="100,100" end="0,100" center="26,264" time="8000" tween="linear"/>
+        </control>
+        <!-- One piece for each second, each shrinks to the next one: that way the line is always where RealFin is. -->
+        <control type="image">
+          <left>26</left>
+          <top>261</top>
+          <width>421</width>
           <height>7</height>
           <radius>3</radius>
           <color>$VAR[Accent]</color>
           <visible>Integer.IsEqual(Page.Countdown,10)</visible>
-          <animation type="Visible" effect="zoom" start="0.00,100" end="100,100" center="26,264" time="1000" tween="linear"/>
-          <animation type="WindowOpen" effect="zoom" start="0,100" end="100,100" center="26,264" time="1000" tween="linear"/>
+          <animation type="Visible" effect="zoom" start="111.11,100" end="100,100" center="26,264" time="1000" tween="linear"/>
+          <animation type="WindowOpen" effect="zoom" start="111.11,100" end="100,100" center="26,264" time="1000" tween="linear"/>
+          <animation type="Hidden" effect="fade" start="100" end="0" time="1"/>
         </control>
         <control type="image">
           <left>26</left>
           <top>261</top>
-          <width>94</width>
+          <width>374</width>
           <height>7</height>
           <radius>3</radius>
           <color>$VAR[Accent]</color>
           <visible>Integer.IsEqual(Page.Countdown,9)</visible>
-          <animation type="Visible" effect="zoom" start="50.00,100" end="100,100" center="26,264" time="1000" tween="linear"/>
+          <animation type="Visible" effect="zoom" start="112.50,100" end="100,100" center="26,264" time="1000" tween="linear"/>
+          <animation type="Hidden" effect="fade" start="100" end="0" time="1"/>
         </control>
         <control type="image">
           <left>26</left>
           <top>261</top>
-          <width>140</width>
+          <width>328</width>
           <height>7</height>
           <radius>3</radius>
           <color>$VAR[Accent]</color>
           <visible>Integer.IsEqual(Page.Countdown,8)</visible>
-          <animation type="Visible" effect="zoom" start="66.67,100" end="100,100" center="26,264" time="1000" tween="linear"/>
+          <animation type="Visible" effect="zoom" start="114.29,100" end="100,100" center="26,264" time="1000" tween="linear"/>
+          <animation type="Hidden" effect="fade" start="100" end="0" time="1"/>
         </control>
         <control type="image">
           <left>26</left>
           <top>261</top>
-          <width>187</width>
+          <width>281</width>
           <height>7</height>
           <radius>3</radius>
           <color>$VAR[Accent]</color>
           <visible>Integer.IsEqual(Page.Countdown,7)</visible>
-          <animation type="Visible" effect="zoom" start="75.00,100" end="100,100" center="26,264" time="1000" tween="linear"/>
+          <animation type="Visible" effect="zoom" start="116.67,100" end="100,100" center="26,264" time="1000" tween="linear"/>
+          <animation type="Hidden" effect="fade" start="100" end="0" time="1"/>
         </control>
         <control type="image">
           <left>26</left>
@@ -223,57 +239,63 @@
           <radius>3</radius>
           <color>$VAR[Accent]</color>
           <visible>Integer.IsEqual(Page.Countdown,6)</visible>
-          <animation type="Visible" effect="zoom" start="80.00,100" end="100,100" center="26,264" time="1000" tween="linear"/>
+          <animation type="Visible" effect="zoom" start="120.00,100" end="100,100" center="26,264" time="1000" tween="linear"/>
+          <animation type="Hidden" effect="fade" start="100" end="0" time="1"/>
         </control>
         <control type="image">
           <left>26</left>
           <top>261</top>
-          <width>281</width>
+          <width>187</width>
           <height>7</height>
           <radius>3</radius>
           <color>$VAR[Accent]</color>
           <visible>Integer.IsEqual(Page.Countdown,5)</visible>
-          <animation type="Visible" effect="zoom" start="83.33,100" end="100,100" center="26,264" time="1000" tween="linear"/>
+          <animation type="Visible" effect="zoom" start="125.00,100" end="100,100" center="26,264" time="1000" tween="linear"/>
+          <animation type="Hidden" effect="fade" start="100" end="0" time="1"/>
         </control>
         <control type="image">
           <left>26</left>
           <top>261</top>
-          <width>328</width>
+          <width>140</width>
           <height>7</height>
           <radius>3</radius>
           <color>$VAR[Accent]</color>
           <visible>Integer.IsEqual(Page.Countdown,4)</visible>
-          <animation type="Visible" effect="zoom" start="85.71,100" end="100,100" center="26,264" time="1000" tween="linear"/>
+          <animation type="Visible" effect="zoom" start="133.33,100" end="100,100" center="26,264" time="1000" tween="linear"/>
+          <animation type="Hidden" effect="fade" start="100" end="0" time="1"/>
         </control>
         <control type="image">
           <left>26</left>
           <top>261</top>
-          <width>374</width>
+          <width>94</width>
           <height>7</height>
           <radius>3</radius>
           <color>$VAR[Accent]</color>
           <visible>Integer.IsEqual(Page.Countdown,3)</visible>
-          <animation type="Visible" effect="zoom" start="87.50,100" end="100,100" center="26,264" time="1000" tween="linear"/>
+          <animation type="Visible" effect="zoom" start="150.00,100" end="100,100" center="26,264" time="1000" tween="linear"/>
+          <animation type="Hidden" effect="fade" start="100" end="0" time="1"/>
         </control>
         <control type="image">
           <left>26</left>
           <top>261</top>
-          <width>421</width>
+          <width>47</width>
           <height>7</height>
           <radius>3</radius>
           <color>$VAR[Accent]</color>
           <visible>Integer.IsEqual(Page.Countdown,2)</visible>
-          <animation type="Visible" effect="zoom" start="88.89,100" end="100,100" center="26,264" time="1000" tween="linear"/>
+          <animation type="Visible" effect="zoom" start="200.00,100" end="100,100" center="26,264" time="1000" tween="linear"/>
+          <animation type="Hidden" effect="fade" start="100" end="0" time="1"/>
         </control>
         <control type="image">
           <left>26</left>
           <top>261</top>
-          <width>468</width>
+          <width>47</width>
           <height>7</height>
           <radius>3</radius>
           <color>$VAR[Accent]</color>
           <visible>Integer.IsEqual(Page.Countdown,1)</visible>
-          <animation type="Visible" effect="zoom" start="90.00,100" end="100,100" center="26,264" time="1000" tween="linear"/>
+          <animation type="Visible" effect="zoom" start="100,100" end="0,100" center="26,264" time="1000" tween="linear"/>
+          <animation type="Hidden" effect="fade" start="100" end="0" time="1"/>
         </control>
         <control type="image">
           <radius>18</radius>
@@ -328,8 +350,136 @@
         <color>none</color>
         <focuscolor>none</focuscolor>
         <label></label>
-        <visible>Page.HasSkip + !Page.HasUpNext</visible>
+        <visible>Page.HasSkip + !Page.HasUpNext + ![Page.HasSkip + !Page.HasUpNext + !String.IsEmpty(Window.Property(nextword)) + String.IsEqual(Page.SkipLabel,Window.Property(nextword)) + !String.IsEqual(Window.Property(stay),Page.Id)]</visible>
         <onfocus condition="String.IsEqual(Window.Property(stay),Page.Id)">Player.Hide</onfocus>
+        <onclick>Player.Skip</onclick>
+      </control>
+      <!-- The count of the page itself: 20 waits for the next second, 21 begins, the others take one off, the last one plays the next episode. -->
+      <control type="button" id="20">
+        <left>1734</left>
+        <top>894</top>
+        <width>96</width>
+        <height>96</height>
+        <color>none</color>
+        <focuscolor>none</focuscolor>
+        <label></label>
+        <visible>Page.HasSkip + !Page.HasUpNext + !String.IsEmpty(Window.Property(nextword)) + String.IsEqual(Page.SkipLabel,Window.Property(nextword)) + !String.IsEqual(Window.Property(stay),Page.Id) + !String.IsEmpty(Window.Property(count)) + String.IsEqual(Window.Property(second),Player.Time)</visible>
+        <onclick>Player.Skip</onclick>
+      </control>
+      <control type="button" id="21">
+        <left>1734</left>
+        <top>894</top>
+        <width>96</width>
+        <height>96</height>
+        <color>none</color>
+        <focuscolor>none</focuscolor>
+        <label></label>
+        <visible>Page.HasSkip + !Page.HasUpNext + !String.IsEmpty(Window.Property(nextword)) + String.IsEqual(Page.SkipLabel,Window.Property(nextword)) + !String.IsEqual(Window.Property(stay),Page.Id) + String.IsEmpty(Window.Property(count))</visible>
+        <onfocus>SetProperty(second,$INFO[Player.Time])</onfocus>
+        <onfocus>SetProperty(count,8)</onfocus>
+        <onclick>Player.Skip</onclick>
+      </control>
+      <control type="button" id="29">
+        <left>1734</left>
+        <top>894</top>
+        <width>96</width>
+        <height>96</height>
+        <color>none</color>
+        <focuscolor>none</focuscolor>
+        <label></label>
+        <visible>Page.HasSkip + !Page.HasUpNext + !String.IsEmpty(Window.Property(nextword)) + String.IsEqual(Page.SkipLabel,Window.Property(nextword)) + !String.IsEqual(Window.Property(stay),Page.Id) + Integer.IsEqual(Window.Property(count),8) + !String.IsEqual(Window.Property(second),Player.Time)</visible>
+        <onfocus>SetProperty(second,$INFO[Player.Time])</onfocus>
+        <onfocus>SetProperty(count,7)</onfocus>
+        <onclick>Player.Skip</onclick>
+      </control>
+      <control type="button" id="28">
+        <left>1734</left>
+        <top>894</top>
+        <width>96</width>
+        <height>96</height>
+        <color>none</color>
+        <focuscolor>none</focuscolor>
+        <label></label>
+        <visible>Page.HasSkip + !Page.HasUpNext + !String.IsEmpty(Window.Property(nextword)) + String.IsEqual(Page.SkipLabel,Window.Property(nextword)) + !String.IsEqual(Window.Property(stay),Page.Id) + Integer.IsEqual(Window.Property(count),7) + !String.IsEqual(Window.Property(second),Player.Time)</visible>
+        <onfocus>SetProperty(second,$INFO[Player.Time])</onfocus>
+        <onfocus>SetProperty(count,6)</onfocus>
+        <onclick>Player.Skip</onclick>
+      </control>
+      <control type="button" id="27">
+        <left>1734</left>
+        <top>894</top>
+        <width>96</width>
+        <height>96</height>
+        <color>none</color>
+        <focuscolor>none</focuscolor>
+        <label></label>
+        <visible>Page.HasSkip + !Page.HasUpNext + !String.IsEmpty(Window.Property(nextword)) + String.IsEqual(Page.SkipLabel,Window.Property(nextword)) + !String.IsEqual(Window.Property(stay),Page.Id) + Integer.IsEqual(Window.Property(count),6) + !String.IsEqual(Window.Property(second),Player.Time)</visible>
+        <onfocus>SetProperty(second,$INFO[Player.Time])</onfocus>
+        <onfocus>SetProperty(count,5)</onfocus>
+        <onclick>Player.Skip</onclick>
+      </control>
+      <control type="button" id="26">
+        <left>1734</left>
+        <top>894</top>
+        <width>96</width>
+        <height>96</height>
+        <color>none</color>
+        <focuscolor>none</focuscolor>
+        <label></label>
+        <visible>Page.HasSkip + !Page.HasUpNext + !String.IsEmpty(Window.Property(nextword)) + String.IsEqual(Page.SkipLabel,Window.Property(nextword)) + !String.IsEqual(Window.Property(stay),Page.Id) + Integer.IsEqual(Window.Property(count),5) + !String.IsEqual(Window.Property(second),Player.Time)</visible>
+        <onfocus>SetProperty(second,$INFO[Player.Time])</onfocus>
+        <onfocus>SetProperty(count,4)</onfocus>
+        <onclick>Player.Skip</onclick>
+      </control>
+      <control type="button" id="25">
+        <left>1734</left>
+        <top>894</top>
+        <width>96</width>
+        <height>96</height>
+        <color>none</color>
+        <focuscolor>none</focuscolor>
+        <label></label>
+        <visible>Page.HasSkip + !Page.HasUpNext + !String.IsEmpty(Window.Property(nextword)) + String.IsEqual(Page.SkipLabel,Window.Property(nextword)) + !String.IsEqual(Window.Property(stay),Page.Id) + Integer.IsEqual(Window.Property(count),4) + !String.IsEqual(Window.Property(second),Player.Time)</visible>
+        <onfocus>SetProperty(second,$INFO[Player.Time])</onfocus>
+        <onfocus>SetProperty(count,3)</onfocus>
+        <onclick>Player.Skip</onclick>
+      </control>
+      <control type="button" id="24">
+        <left>1734</left>
+        <top>894</top>
+        <width>96</width>
+        <height>96</height>
+        <color>none</color>
+        <focuscolor>none</focuscolor>
+        <label></label>
+        <visible>Page.HasSkip + !Page.HasUpNext + !String.IsEmpty(Window.Property(nextword)) + String.IsEqual(Page.SkipLabel,Window.Property(nextword)) + !String.IsEqual(Window.Property(stay),Page.Id) + Integer.IsEqual(Window.Property(count),3) + !String.IsEqual(Window.Property(second),Player.Time)</visible>
+        <onfocus>SetProperty(second,$INFO[Player.Time])</onfocus>
+        <onfocus>SetProperty(count,2)</onfocus>
+        <onclick>Player.Skip</onclick>
+      </control>
+      <control type="button" id="23">
+        <left>1734</left>
+        <top>894</top>
+        <width>96</width>
+        <height>96</height>
+        <color>none</color>
+        <focuscolor>none</focuscolor>
+        <label></label>
+        <visible>Page.HasSkip + !Page.HasUpNext + !String.IsEmpty(Window.Property(nextword)) + String.IsEqual(Page.SkipLabel,Window.Property(nextword)) + !String.IsEqual(Window.Property(stay),Page.Id) + Integer.IsEqual(Window.Property(count),2) + !String.IsEqual(Window.Property(second),Player.Time)</visible>
+        <onfocus>SetProperty(second,$INFO[Player.Time])</onfocus>
+        <onfocus>SetProperty(count,1)</onfocus>
+        <onclick>Player.Skip</onclick>
+      </control>
+      <control type="button" id="22">
+        <left>1734</left>
+        <top>894</top>
+        <width>96</width>
+        <height>96</height>
+        <color>none</color>
+        <focuscolor>none</focuscolor>
+        <label></label>
+        <visible>Page.HasSkip + !Page.HasUpNext + !String.IsEmpty(Window.Property(nextword)) + String.IsEqual(Page.SkipLabel,Window.Property(nextword)) + !String.IsEqual(Window.Property(stay),Page.Id) + Integer.IsEqual(Window.Property(count),1) + !String.IsEqual(Window.Property(second),Player.Time)</visible>
+        <onfocus>Player.Skip</onfocus>
         <onclick>Player.Skip</onclick>
       </control>
     </control>
