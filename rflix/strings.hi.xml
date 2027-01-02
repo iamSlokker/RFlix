@@ -65,11 +65,10 @@
   <string id="selspotnote">बाकी पोस्टर गहरे हो जाते हैं।</string>
   <string id="selglow">आभा</string>
   <string id="selglownote">तस्वीर के चारों ओर हल्की रोशनी।</string>
-  <string id="hiddenplot">देखने तक छिपा हुआ।</string>
   <string id="opttab2">पंक्तियाँ</string>
   <string id="opttab3">रंग</string>
   <string id="opttab4">मेनू और लाइब्रेरी</string>
-  <string id="opttab5">प्लेयर और एपिसोड</string>
+  <string id="opttab5">प्लेयर</string>
   <string id="optrows">पंक्तियाँ</string>
   <string id="optopen">खुला कार्ड</string>
   <string id="optopennote">चुना हुआ पोस्टर चौड़ी तस्वीर में खुलता है।</string>
@@ -120,9 +119,6 @@
   <string id="optdetailsnote">दो सेकंड बाद: शीर्षक और कहानी।</string>
   <string id="optcontrols">सिर्फ़ कंट्रोल</string>
   <string id="optcontrolsnote">तस्वीर साफ़ रहती है, उसके सामने कुछ नहीं।</string>
-  <string id="optspoil">नो स्पॉइलर</string>
-  <string id="optspoiloffnote">हर एपिसोड की तस्वीर और विवरण दिखता है।</string>
-  <string id="optspoilonnote">न देखे गए एपिसोड: तस्वीर धुंधली, विवरण छिपा।</string>
   <string id="optbluenote">आप कहाँ तक पहुँचे, यह दिखाने वाली पट्टियों का रंग।</string>
   <string id="optgreennote">आप कहाँ तक पहुँचे, यह दिखाने वाली पट्टियों का रंग।</string>
   <string id="optgoldnote">आप कहाँ तक पहुँचे, यह दिखाने वाली पट्टियों का रंग।</string>

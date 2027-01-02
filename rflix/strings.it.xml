@@ -65,11 +65,10 @@
   <string id="selspotnote">Le altre si scuriscono.</string>
   <string id="selglow">Bagliore</string>
   <string id="selglownote">Una luce morbida intorno all’immagine.</string>
-  <string id="hiddenplot">Nascosto finché non lo guardi.</string>
   <string id="opttab2">Righe</string>
   <string id="opttab3">Colori</string>
   <string id="opttab4">Menu e libreria</string>
-  <string id="opttab5">Player ed episodi</string>
+  <string id="opttab5">Player</string>
   <string id="optrows">Righe</string>
   <string id="optopen">Scheda aperta</string>
   <string id="optopennote">La locandina scelta si apre in una grande immagine.</string>
@@ -120,9 +119,6 @@
   <string id="optdetailsnote">Dopo due secondi: il titolo e la trama.</string>
   <string id="optcontrols">Solo i comandi</string>
   <string id="optcontrolsnote">L’immagine resta chiara, senza nulla davanti.</string>
-  <string id="optspoil">Niente spoiler</string>
-  <string id="optspoiloffnote">Ogni episodio mostra immagine e descrizione.</string>
-  <string id="optspoilonnote">Episodi non visti: immagine sfocata, descrizione nascosta.</string>
   <string id="optbluenote">Il colore delle barre che mostrano a che punto sei.</string>
   <string id="optgreennote">Il colore delle barre che mostrano a che punto sei.</string>
   <string id="optgoldnote">Il colore delle barre che mostrano a che punto sei.</string>

@@ -65,11 +65,10 @@
   <string id="selspotnote">Die anderen werden dunkler.</string>
   <string id="selglow">Leuchten</string>
   <string id="selglownote">Ein weiches Licht um das Bild.</string>
-  <string id="hiddenplot">Verborgen, bis du sie gesehen hast.</string>
   <string id="opttab2">Reihen</string>
   <string id="opttab3">Farben</string>
   <string id="opttab4">Menü und Mediathek</string>
-  <string id="opttab5">Player und Folgen</string>
+  <string id="opttab5">Player</string>
   <string id="optrows">Reihen</string>
   <string id="optopen">Offene Karte</string>
   <string id="optopennote">Das gewählte Poster öffnet sich zu einem breiten Bild.</string>
@@ -120,9 +119,6 @@
   <string id="optdetailsnote">Nach zwei Sekunden: der Titel und worum es geht.</string>
   <string id="optcontrols">Nur die Steuerung</string>
   <string id="optcontrolsnote">Das Bild bleibt hell, und nichts steht davor.</string>
-  <string id="optspoil">Keine Spoiler</string>
-  <string id="optspoiloffnote">Jede Folge zeigt ihr Bild und ihre Beschreibung.</string>
-  <string id="optspoilonnote">Folgen, die du nicht gesehen hast: Bild unscharf, Beschreibung verborgen.</string>
   <string id="optbluenote">Die Farbe der Balken, die zeigen, wie weit du bist.</string>
   <string id="optgreennote">Die Farbe der Balken, die zeigen, wie weit du bist.</string>
   <string id="optgoldnote">Die Farbe der Balken, die zeigen, wie weit du bist.</string>

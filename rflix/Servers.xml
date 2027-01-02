@@ -693,15 +693,7 @@
         <control type="list" id="339">
           <left>84</left><top>152</top><width>416</width><height>108</height><orientation>vertical</orientation>
           <content><item id="optdetails0"><label>$LOCALIZE[optdetails]</label><label2>$LOCALIZE[optdetailsnote]</label2><checked>!Skin.HasSetting(calmpause)</checked><onclick>Skin.Reset(calmpause)</onclick></item><item id="optcontrols1"><label>$LOCALIZE[optcontrols]</label><label2>$LOCALIZE[optcontrolsnote]</label2><checked>Skin.HasSetting(calmpause)</checked><onclick>Skin.SetBool(calmpause)</onclick></item></content>
-          <onleft>noop</onleft><onright>noop</onright><onup>SetFocus(325)</onup><ondown>SetFocus(340)</ondown>
-          <onback>Back</onback><onback>Skin.Reset(look)</onback>
-          <itemlayout width="416" height="54"><include content="LibraryChoice"/></itemlayout>
-        </control>
-        <control type="label"><left>90</left><top>282</top><width>420</width><height>42</height><aligny>center</aligny><font>heading</font><label>$LOCALIZE[optspoil]</label></control>
-        <control type="list" id="340">
-          <left>84</left><top>326</top><width>416</width><height>108</height><orientation>vertical</orientation>
-          <content><item id="optoff0"><label>$LOCALIZE[optoff]</label><label2>$LOCALIZE[optspoiloffnote]</label2><checked>!Skin.HasSetting(nospoil)</checked><onclick>Skin.Reset(nospoil)</onclick></item><item id="opton1"><label>$LOCALIZE[opton]</label><label2>$LOCALIZE[optspoilonnote]</label2><checked>Skin.HasSetting(nospoil)</checked><onclick>Skin.SetBool(nospoil)</onclick></item></content>
-          <onleft>noop</onleft><onright>noop</onright><onup>SetFocus(339)</onup><ondown>noop</ondown>
+          <onleft>noop</onleft><onright>noop</onright><onup>SetFocus(325)</onup><ondown>noop</ondown>
           <onback>Back</onback><onback>Skin.Reset(look)</onback>
           <itemlayout width="416" height="54"><include content="LibraryChoice"/></itemlayout>
         </control>
@@ -775,7 +767,7 @@
       </control>
       <control type="group">
         <left>620</left><top>152</top><width>1920</width><height>1080</height>
-        <visible>String.IsEqual(Window.Property(tab),5) + !Control.HasFocus(340)</visible>
+        <visible>String.IsEqual(Window.Property(tab),5)</visible>
         <animation type="Conditional" condition="true" effect="zoom" start="56.25" end="56.25" center="620,152" time="0"/>
         <animation type="Visible" effect="fade" start="0" end="100" time="200"/>
         <control type="image"><left>0</left><top>0</top><width>960</width><height>540</height><animation type="Conditional" condition="true" effect="zoom" start="200" end="200" center="0,0" time="0"/><color>card</color><texture>$INFO[Container(357).ListItem.Art(fanart)]</texture><aspectratio>scale</aspectratio></control>
@@ -790,28 +782,6 @@
         <control type="image"><left>90</left><top>947</top><width>640</width><height>10</height><radius>5</radius><color>$VAR[Accent]</color></control>
         <control type="image"><left>710</left><top>932</top><width>40</width><height>40</height><radius>20</radius><color>text</color></control>
         <control type="label"><left>90</left><top>980</top><width>300</width><height>40</height><aligny>center</aligny><font>infobold</font><textcolor>text</textcolor><label>42:10 / 1:18:32</label></control>
-      </control>
-      <control type="group">
-        <left>620</left><top>152</top><width>1920</width><height>1080</height>
-        <visible>String.IsEqual(Window.Property(tab),5) + Control.HasFocus(340)</visible>
-        <animation type="Conditional" condition="true" effect="zoom" start="56.25" end="56.25" center="620,152" time="0"/>
-        <animation type="Visible" effect="fade" start="0" end="100" time="200"/>
-        <control type="image"><left>0</left><top>0</top><width>960</width><height>540</height><animation type="Conditional" condition="true" effect="zoom" start="200" end="200" center="0,0" time="0"/><color>background</color><texture>$INFO[Container(359).ListItem.Art(fanart)]</texture><aspectratio>scale</aspectratio><blur>90</blur></control>
-        <control type="gradient"><left>0</left><top>0</top><width>960</width><height>540</height><animation type="Conditional" condition="true" effect="zoom" start="200" end="200" center="0,0" time="0"/><direction>down</direction><from>$VAR[WashTop]</from><to>$VAR[WashBottom]</to></control>
-        <control type="label"><left>90</left><top>150</top><width>1500</width><height>42</height><aligny>center</aligny><font>heading</font><textcolor>text</textcolor><label>$LOCALIZE[Episodes]</label></control>
-        <control type="list" id="359"><left>82</left><top>214</top><width>1760</width><height>470</height><enable>false</enable><content>home.nextup</content><itemlayout width="440" height="470">
-        <control type="image"><left>8</left><top>8</top><width>420</width><height>236</height><radius>14</radius><color>card</color><texture>$INFO[ListItem.Art(thumb)]</texture><aspectratio>scale</aspectratio><visible>![[[Control.HasFocus(340) + Integer.IsEqual(Container(340).CurrentItem,2)] | [!Control.HasFocus(340) + Skin.HasSetting(nospoil)]] + Integer.IsGreater(ListItem.CurrentItem,1)] + [[Control.HasFocus(333) + Integer.IsEqual(Container(333).CurrentItem,1)] | [!Control.HasFocus(333) + String.IsEmpty(Skin.String(square))]]</visible></control>
-        <control type="image"><left>8</left><top>8</top><width>420</width><height>236</height><radius>6</radius><color>card</color><texture>$INFO[ListItem.Art(thumb)]</texture><aspectratio>scale</aspectratio><visible>![[[Control.HasFocus(340) + Integer.IsEqual(Container(340).CurrentItem,2)] | [!Control.HasFocus(340) + Skin.HasSetting(nospoil)]] + Integer.IsGreater(ListItem.CurrentItem,1)] + [[Control.HasFocus(333) + Integer.IsEqual(Container(333).CurrentItem,2)] | [!Control.HasFocus(333) + String.IsEqual(Skin.String(square),6)]]</visible></control>
-        <control type="image"><left>8</left><top>8</top><width>420</width><height>236</height><color>card</color><texture>$INFO[ListItem.Art(thumb)]</texture><aspectratio>scale</aspectratio><visible>![[[Control.HasFocus(340) + Integer.IsEqual(Container(340).CurrentItem,2)] | [!Control.HasFocus(340) + Skin.HasSetting(nospoil)]] + Integer.IsGreater(ListItem.CurrentItem,1)] + [[Control.HasFocus(333) + Integer.IsEqual(Container(333).CurrentItem,3)] | [!Control.HasFocus(333) + String.IsEqual(Skin.String(square),1)]]</visible></control>
-        <control type="image"><left>8</left><top>8</top><width>420</width><height>236</height><radius>14</radius><color>card</color><texture>$INFO[ListItem.Art(thumb)]</texture><aspectratio>scale</aspectratio><blur>40</blur><visible>[[Control.HasFocus(333) + Integer.IsEqual(Container(333).CurrentItem,1)] | [!Control.HasFocus(333) + String.IsEmpty(Skin.String(square))]] + [[[Control.HasFocus(340) + Integer.IsEqual(Container(340).CurrentItem,2)] | [!Control.HasFocus(340) + Skin.HasSetting(nospoil)]] + Integer.IsGreater(ListItem.CurrentItem,1)]</visible></control>
-        <control type="image"><left>8</left><top>8</top><width>420</width><height>236</height><radius>6</radius><color>card</color><texture>$INFO[ListItem.Art(thumb)]</texture><aspectratio>scale</aspectratio><blur>40</blur><visible>[[Control.HasFocus(333) + Integer.IsEqual(Container(333).CurrentItem,2)] | [!Control.HasFocus(333) + String.IsEqual(Skin.String(square),6)]] + [[[Control.HasFocus(340) + Integer.IsEqual(Container(340).CurrentItem,2)] | [!Control.HasFocus(340) + Skin.HasSetting(nospoil)]] + Integer.IsGreater(ListItem.CurrentItem,1)]</visible></control>
-        <control type="image"><left>8</left><top>8</top><width>420</width><height>236</height><color>card</color><texture>$INFO[ListItem.Art(thumb)]</texture><aspectratio>scale</aspectratio><blur>40</blur><visible>[[Control.HasFocus(333) + Integer.IsEqual(Container(333).CurrentItem,3)] | [!Control.HasFocus(333) + String.IsEqual(Skin.String(square),1)]] + [[[Control.HasFocus(340) + Integer.IsEqual(Container(340).CurrentItem,2)] | [!Control.HasFocus(340) + Skin.HasSetting(nospoil)]] + Integer.IsGreater(ListItem.CurrentItem,1)]</visible></control>
-        <control type="icon"><left>376</left><top>16</top><width>40</width><height>40</height><icon size="34">check</icon><color>text</color><visible>Integer.IsEqual(ListItem.CurrentItem,1)</visible></control>
-        <control type="label"><left>8</left><top>258</top><width>420</width><height>38</height><aligny>center</aligny><font>bodybold</font><textcolor>text</textcolor><label>$INFO[ListItem.EpisodeTitle]</label></control>
-        <control type="textbox"><left>8</left><top>300</top><width>410</width><maxlines>3</maxlines><font>info</font><textcolor>grey</textcolor><label>$INFO[ListItem.Plot]</label><visible>![[[Control.HasFocus(340) + Integer.IsEqual(Container(340).CurrentItem,2)] | [!Control.HasFocus(340) + Skin.HasSetting(nospoil)]] + Integer.IsGreater(ListItem.CurrentItem,1)]</visible></control>
-        <control type="image"><left>8</left><top>304</top><width>32</width><height>32</height><texture>eyeoff.png</texture><aspectratio>scale</aspectratio><colordiffuse>grey</colordiffuse><visible>[[[Control.HasFocus(340) + Integer.IsEqual(Container(340).CurrentItem,2)] | [!Control.HasFocus(340) + Skin.HasSetting(nospoil)]] + Integer.IsGreater(ListItem.CurrentItem,1)]</visible></control>
-        <control type="textbox"><left>54</left><top>300</top><width>364</width><maxlines>2</maxlines><font>info</font><textcolor>grey</textcolor><label>$LOCALIZE[hiddenplot]</label><visible>[[[Control.HasFocus(340) + Integer.IsEqual(Container(340).CurrentItem,2)] | [!Control.HasFocus(340) + Skin.HasSetting(nospoil)]] + Integer.IsGreater(ListItem.CurrentItem,1)]</visible></control>
-        </itemlayout></control>
       </control>
         <control type="label"><left>620</left><top>784</top><width>1200</width><height>44</height><aligny>center</aligny><font>heading</font><textcolor>text</textcolor><label>$VAR[OptionName]</label></control>
       <control type="textbox"><left>620</left><top>832</top><width>1100</width><maxlines>3</maxlines><font>body</font><textcolor>grey</textcolor><label>$VAR[OptionNote]</label></control>

@@ -949,8 +949,8 @@
               <animation type="Visible" effect="fade" start="0" end="100" delay="150" time="250"/><animation type="Hidden" effect="fade" start="100" end="0" time="120"/>
             </control>
             <include content="OpenBar"><param name="id" value="50"/><param name="row" value="ControlGroup(501).HasFocus"/></include>
-            <include content="RowPlot"><param name="top" value="440"/><param name="id" value="50"/><param name="text" value="$VAR[Plot50]"/><param name="shown" value="ControlGroup(501).HasFocus + Container(50).ListItem.IsResumable"/></include>
-            <include content="RowPlot"><param name="top" value="421"/><param name="drop" value="57"/><param name="id" value="50"/><param name="text" value="$VAR[Plot50]"/><param name="shown" value="ControlGroup(501).HasFocus + !Container(50).ListItem.IsResumable"/></include>
+            <include content="RowPlot"><param name="top" value="440"/><param name="id" value="50"/><param name="shown" value="ControlGroup(501).HasFocus + Container(50).ListItem.IsResumable"/></include>
+            <include content="RowPlot"><param name="top" value="421"/><param name="drop" value="57"/><param name="id" value="50"/><param name="shown" value="ControlGroup(501).HasFocus + !Container(50).ListItem.IsResumable"/></include>
           </control>
         </control>
 
@@ -1026,8 +1026,8 @@
               <animation type="Visible" effect="fade" start="0" end="100" delay="150" time="250"/><animation type="Hidden" effect="fade" start="100" end="0" time="120"/>
             </control>
             <include content="OpenBar"><param name="id" value="52"/><param name="row" value="ControlGroup(502).HasFocus"/></include>
-            <include content="RowPlot"><param name="top" value="440"/><param name="id" value="52"/><param name="text" value="$VAR[Plot52]"/><param name="shown" value="ControlGroup(502).HasFocus + !Container(52).ListItem.IsSeeAll + Container(52).ListItem.IsResumable"/></include>
-            <include content="RowPlot"><param name="top" value="421"/><param name="drop" value="57"/><param name="id" value="52"/><param name="text" value="$VAR[Plot52]"/><param name="shown" value="ControlGroup(502).HasFocus + !Container(52).ListItem.IsSeeAll + !Container(52).ListItem.IsResumable"/></include>
+            <include content="RowPlot"><param name="top" value="440"/><param name="id" value="52"/><param name="shown" value="ControlGroup(502).HasFocus + !Container(52).ListItem.IsSeeAll + Container(52).ListItem.IsResumable"/></include>
+            <include content="RowPlot"><param name="top" value="421"/><param name="drop" value="57"/><param name="id" value="52"/><param name="shown" value="ControlGroup(502).HasFocus + !Container(52).ListItem.IsSeeAll + !Container(52).ListItem.IsResumable"/></include>
           </control>
         </control>
 

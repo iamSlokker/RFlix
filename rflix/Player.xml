@@ -81,8 +81,9 @@
           <top>456</top>
           <width>960</width>
           <height>350</height>
+          <visible>!Skin.HasSetting(calmpause)</visible>
           <animation type="Conditional" condition="Player.IsPaused + !Player.IsSeeking + !String.IsEqual(Player.Time,0:00)" effect="fade" start="100" end="0" delay="1700" time="400"/>
-          <animation type="Conditional" condition="Player.IsPaused + !Player.IsSeeking + !String.IsEqual(Player.Time,0:00) + [!String.IsEmpty(Window.Property(back)) | Skin.HasSetting(calmpause)]" effect="fade" start="100" end="0" time="200"/>
+          <animation type="Conditional" condition="Player.IsPaused + !Player.IsSeeking + !String.IsEqual(Player.Time,0:00) + !String.IsEmpty(Window.Property(back))" effect="fade" start="100" end="0" time="100"/>
           <include content="PlayerTitle"><param name="height" value="350"/><param name="logo" value="104"/><param name="font" value="plot"/><param name="lines" value="1"/><param name="about" value="false"/></include>
         </control>
         <!-- Paused for two seconds: what you are watching, with a few lines about it. Not at 0:00: a film that is still opening counts as paused. -->
@@ -94,7 +95,7 @@
           <visible>Player.IsPaused + !Player.IsSeeking + !String.IsEqual(Player.Time,0:00) + String.IsEmpty(Window.Property(back)) + !Skin.HasSetting(calmpause)</visible>
           <animation type="Visible" effect="fade" start="0" end="100" delay="2000" time="500"/>
           <animation type="Hidden" effect="fade" start="100" end="0" time="150"/>
-          <include content="PlayerTitle"><param name="height" value="606"/><param name="logo" value="150"/><param name="font" value="heading"/><param name="lines" value="7"/><param name="about" value="[!String.IsEmpty(Skin.String(playplot)) + String.IsEqual(Skin.String(playid),Page.Id)] + ![Skin.HasSetting(nospoil) + !String.IsEmpty(Page.Subtitle)]"/></include>
+          <include content="PlayerTitle"><param name="height" value="606"/><param name="logo" value="150"/><param name="font" value="heading"/><param name="lines" value="7"/><param name="about" value="!String.IsEmpty(Skin.String(playplot)) + String.IsEqual(Skin.String(playid),Page.Id)"/></include>
         </control>
         <!-- The same, back from a list: there at once. -->
         <control type="group">
@@ -105,7 +106,7 @@
           <visible>Player.IsPaused + !Player.IsSeeking + !String.IsEqual(Player.Time,0:00) + !String.IsEmpty(Window.Property(back)) + !Skin.HasSetting(calmpause)</visible>
           <animation type="Visible" effect="fade" start="0" end="100" time="200"/>
           <animation type="Hidden" effect="fade" start="100" end="0" time="150"/>
-          <include content="PlayerTitle"><param name="height" value="606"/><param name="logo" value="150"/><param name="font" value="heading"/><param name="lines" value="7"/><param name="about" value="[!String.IsEmpty(Skin.String(playplot)) + String.IsEqual(Skin.String(playid),Page.Id)] + ![Skin.HasSetting(nospoil) + !String.IsEmpty(Page.Subtitle)]"/></include>
+          <include content="PlayerTitle"><param name="height" value="606"/><param name="logo" value="150"/><param name="font" value="heading"/><param name="lines" value="7"/><param name="about" value="!String.IsEmpty(Skin.String(playplot)) + String.IsEqual(Skin.String(playid),Page.Id)"/></include>
         </control>
 
         <!-- X-Ray comes by itself with the pause: who is on screen, bottom right. Nothing at all if it knows nobody. -->

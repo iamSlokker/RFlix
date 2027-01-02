@@ -230,7 +230,7 @@
 
   <!-- What an opened card shows: the picture of the episode, or the film's own wide one. -->
   <variable name="OpenArt">
-    <value condition="!String.IsEmpty(ListItem.EpisodeNumber) + !String.IsEmpty(ListItem.Art(thumb)) + !Skin.HasSetting(nospoil)">$INFO[ListItem.Art(thumb)]</value>
+    <value condition="!String.IsEmpty(ListItem.EpisodeNumber) + !String.IsEmpty(ListItem.Art(thumb))">$INFO[ListItem.Art(thumb)]</value>
     <value condition="!String.IsEmpty(ListItem.Art(fanart))">$INFO[ListItem.Art(fanart)]</value>
     <value>$INFO[ListItem.Art(thumb)]</value>
   </variable>

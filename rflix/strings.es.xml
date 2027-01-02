@@ -65,11 +65,10 @@
   <string id="selspotnote">Los demás se oscurecen.</string>
   <string id="selglow">Resplandor</string>
   <string id="selglownote">Una luz suave alrededor de la imagen.</string>
-  <string id="hiddenplot">Oculto hasta que lo veas.</string>
   <string id="opttab2">Filas</string>
   <string id="opttab3">Colores</string>
   <string id="opttab4">Menú y biblioteca</string>
-  <string id="opttab5">Reproductor y episodios</string>
+  <string id="opttab5">Reproductor</string>
   <string id="optrows">Filas</string>
   <string id="optopen">Tarjeta abierta</string>
   <string id="optopennote">El póster elegido se abre en una imagen ancha.</string>
@@ -120,9 +119,6 @@
   <string id="optdetailsnote">Tras dos segundos: el título y de qué trata.</string>
   <string id="optcontrols">Solo los controles</string>
   <string id="optcontrolsnote">La imagen sigue clara, sin nada delante.</string>
-  <string id="optspoil">Sin spoilers</string>
-  <string id="optspoiloffnote">Cada episodio muestra su imagen y su descripción.</string>
-  <string id="optspoilonnote">Episodios sin ver: imagen borrosa y descripción oculta.</string>
   <string id="optbluenote">El color de las barras que muestran por dónde vas.</string>
   <string id="optgreennote">El color de las barras que muestran por dónde vas.</string>
   <string id="optgoldnote">El color de las barras que muestran por dónde vas.</string>

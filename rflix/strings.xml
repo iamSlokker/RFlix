@@ -65,11 +65,10 @@
   <string id="selspotnote">The others get darker.</string>
   <string id="selglow">Glow</string>
   <string id="selglownote">A soft light around the picture.</string>
-  <string id="hiddenplot">Hidden until you’ve watched it.</string>
   <string id="opttab2">Rows</string>
   <string id="opttab3">Colors</string>
   <string id="opttab4">Menu and Library</string>
-  <string id="opttab5">Player and Episodes</string>
+  <string id="opttab5">Player</string>
   <string id="optrows">Rows</string>
   <string id="optopen">Open Card</string>
   <string id="optopennote">The poster you’re on opens into a wide picture.</string>
@@ -120,9 +119,6 @@
   <string id="optdetailsnote">After two seconds: the title and what it’s about.</string>
   <string id="optcontrols">Only the Controls</string>
   <string id="optcontrolsnote">The picture stays bright, with nothing in front of it.</string>
-  <string id="optspoil">No Spoilers</string>
-  <string id="optspoiloffnote">Every episode shows its picture and its description.</string>
-  <string id="optspoilonnote">Episodes you haven’t watched: the picture is blurred, the description hidden.</string>
   <string id="optbluenote">The color of the bars that show how far you are.</string>
   <string id="optgreennote">The color of the bars that show how far you are.</string>
   <string id="optgoldnote">The color of the bars that show how far you are.</string>

@@ -65,11 +65,10 @@
   <string id="selspotnote">Les autres s’assombrissent.</string>
   <string id="selglow">Lueur</string>
   <string id="selglownote">Une lumière douce autour de l’image.</string>
-  <string id="hiddenplot">Masqué jusqu’à ce que vous l’ayez vu.</string>
   <string id="opttab2">Rangées</string>
   <string id="opttab3">Couleurs</string>
   <string id="opttab4">Menu et bibliothèque</string>
-  <string id="opttab5">Lecteur et épisodes</string>
+  <string id="opttab5">Lecteur</string>
   <string id="optrows">Rangées</string>
   <string id="optopen">Carte ouverte</string>
   <string id="optopennote">L’affiche choisie s’ouvre en une large image.</string>
@@ -120,9 +119,6 @@
   <string id="optdetailsnote">Après deux secondes : le titre et le résumé.</string>
   <string id="optcontrols">Seulement les commandes</string>
   <string id="optcontrolsnote">L’image reste claire, sans rien devant.</string>
-  <string id="optspoil">Sans spoilers</string>
-  <string id="optspoiloffnote">Chaque épisode montre son image et sa description.</string>
-  <string id="optspoilonnote">Épisodes non vus : image floutée, description masquée.</string>
   <string id="optbluenote">La couleur des barres qui montrent où vous en êtes.</string>
   <string id="optgreennote">La couleur des barres qui montrent où vous en êtes.</string>
   <string id="optgoldnote">La couleur des barres qui montrent où vous en êtes.</string>

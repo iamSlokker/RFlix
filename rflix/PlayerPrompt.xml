@@ -73,13 +73,7 @@
           <radius>18</radius>
           <texture>$INFO[Page.NextImage]</texture>
           <aspectratio>scale</aspectratio>
-        <visible>!Skin.HasSetting(nospoil)</visible></control>
-        <control type="image">
-          <radius>18</radius>
-          <texture>$INFO[Page.NextImage]</texture>
-          <blur>40</blur>
-          <aspectratio>scale</aspectratio>
-        <visible>Skin.HasSetting(nospoil)</visible></control>
+        </control>
         <control type="image">
           <texture>shade-next.png</texture>
         </control>

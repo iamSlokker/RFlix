@@ -14,8 +14,7 @@ A skin for RealFin on Android TV that looks and feels like a big streaming servi
   - Rows with an open card or simple posters, round, less round or square corners, and as much or as little text under them as you like.
   - A background in the film's colours, darker, or pure black for OLED. Progress bars in red, blue, green or gold.
   - The menu as words or icons, with or without the clock, and the library with or without its wall.
-  - A pause screen with only the controls.
-  - No Spoilers: episodes you haven't watched are blurred, and their description stays hidden.
+  - A player with only the controls: no logo and no text over the picture.
 - **MDBList:** with the MDBList Integration add-on turned on, its button appears on film and series pages, in the player and in the menu you get by holding OK.
 - No add-on needed. In English, French, German, Hindi, Italian, Portuguese and Spanish.
 
